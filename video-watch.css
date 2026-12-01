@@ -86,6 +86,19 @@
     line-height: 1.65;
 }
 
+.watch-service-link {
+    margin-top: 16px;
+    color: var(--kb-text);
+    line-height: 1.6;
+}
+
+.watch-service-link a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .watch-back {
     margin-top: 14px;
     justify-content: flex-start;
@@ -110,6 +123,11 @@
     margin-top: 10px;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+}
+
+.watch-original .watch-archive-note {
+    color: var(--kb-ink);
+    font-weight: 600;
 }
 
 @media (max-width: 720px) {

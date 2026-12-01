@@ -3,6 +3,7 @@ import re
 import unittest
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -44,6 +45,7 @@ class VideoLibraryTests(unittest.TestCase):
         video_entries = {node.findtext("{*}loc"): node.find("{*}video") for node in video_sitemap}
 
         watch_paths = set()
+        descriptions = set()
         for video_id, card in cards:
             with self.subTest(video=video_id):
                 links = re.findall(r'href="(videos/[^"]+\.html)"', card)
@@ -71,6 +73,46 @@ class VideoLibraryTests(unittest.TestCase):
                 self.assertEqual(video["embedUrl"], iframe["src"])
                 self.assertEqual(video["name"], iframe["title"])
                 self.assertIsNotNone(datetime.fromisoformat(video["uploadDate"]).tzinfo)
+
+                def meta_value(attribute, name):
+                    match = re.search(
+                        rf'<meta {attribute}="{re.escape(name)}" content="([^"]*)">', source
+                    )
+                    self.assertIsNotNone(match, name)
+                    return unescape(match.group(1))
+
+                description = meta_value("name", "description")
+                self.assertGreaterEqual(len(description), 120)
+                self.assertLessEqual(len(description), 170)
+                self.assertNotIn(description, descriptions)
+                descriptions.add(description)
+                self.assertEqual(meta_value("property", "og:description"), description)
+                self.assertEqual(meta_value("name", "twitter:description"), description)
+                self.assertEqual(meta_value("name", "twitter:title"), video["name"])
+                self.assertEqual(meta_value("name", "twitter:image"), video["thumbnailUrl"])
+                self.assertEqual(video["description"], description)
+
+                summary = re.search(r'<p class="watch-summary">(.*?)</p>', source, re.S)
+                self.assertIsNotNone(summary)
+                self.assertTrue(unescape(summary.group(1)).startswith(description + " "))
+                card_summary = re.search(r'<p class="kb-summary">(.*?)</p>', card, re.S)
+                self.assertIsNotNone(card_summary)
+                self.assertEqual(unescape(card_summary.group(1)), description)
+
+                service = re.findall(
+                    r'<p class="watch-service-link">Related legal service: <a href="\.\./([^"]+\.html)">([^<]+)</a>\.</p>',
+                    source,
+                )
+                self.assertEqual(len(service), 1)
+                service_path, service_label = service[0]
+                self.assertTrue((ROOT / service_path).is_file())
+                self.assertTrue(service_label.strip())
+
+                scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
+                self.assertEqual(len(scripts), 2)
+                breadcrumb = json.loads(scripts[1])
+                self.assertEqual(breadcrumb["@type"], "BreadcrumbList")
+                self.assertEqual(breadcrumb["itemListElement"][-1]["item"], expected_url)
 
                 entry = video_entries[expected_url]
                 self.assertEqual(entry.findtext("{*}player_loc"), video["embedUrl"])
