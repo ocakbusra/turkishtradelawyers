@@ -1,4 +1,4 @@
-/* Small content-fit adjustments for the September and October Monitor issues. */
+/* Small content-fit adjustments for the recent Monitor issues. */
 .monitor-new .snapshot-header {
     display: flex;
     flex-wrap: wrap;
@@ -33,6 +33,28 @@
 
 .monitor-new .monitor-calendar-more[open] summary {
     margin-bottom: 8px;
+}
+
+.monitor-nov .monitor-card-body p a {
+    color: var(--navy, #1E3A8A);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.monitor-nov .monitor-card-body p a:focus-visible {
+    outline: 2px solid var(--navy, #1E3A8A);
+    outline-offset: 2px;
+}
+
+.monitor-nov .monitor-additional {
+    margin-top: 28px;
+}
+
+.monitor-nov .monitor-additional-heading {
+    margin: 0 0 4px;
+    color: var(--monitor-ink);
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    line-height: 1.25;
 }
 
 /* The shared heading rule must not turn emphasis inside an insight into blocks. */
