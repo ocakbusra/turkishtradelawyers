@@ -195,9 +195,10 @@ function initFloatingWhatsAppButton() {
 
 function initMobileNavigation() {
     const navToggle = document.getElementById('navToggle');
-    const navMenu = document.getElementById('navMenu');
+    const navMenu = document.getElementById('navMenu') || document.querySelector('.navbar .nav-menu');
 
     if (!navToggle || !navMenu) return;
+    if (!navMenu.id) navMenu.id = 'navMenu';
 
     const setMobileNavOpen = isOpen => {
         navMenu.classList.toggle('active', isOpen);
@@ -214,10 +215,14 @@ function initMobileNavigation() {
 
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
+            if (link.closest('.nav-services')) return;
             setMobileNavOpen(false);
         });
     });
 }
+
+// The shared header menus are added after the static navigation.
+loadScriptOnce('/header-navigation.js', 'data-ttl-header-navigation');
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initMobileNavigation, { once: true });
@@ -476,10 +481,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <div class="footer-col">
                     <h4>Resources</h4>
-                    <a href="${basePath}guides.html">Guides Hub</a>
-                    <a href="${basePath}knowledge-base.html">Knowledge Base</a>
+                    <a href="${basePath}guides.html">Insights</a>
+                    <a href="${basePath}knowledge-base.html">Video Library</a>
                     <a href="${basePath}glossary.html">Legal Glossary</a>
-                    <a href="${basePath}monitor.html">Turkish Trade Monitor</a>
+                    <a href="${basePath}monitor.html">TTL Monitor</a>
                     <a href="${basePath}regions.html">Countries</a>
                     <a href="${basePath}industries.html">Industries</a>
                 </div>
@@ -519,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Breadcrumb Injection (site-wide)
 document.addEventListener('DOMContentLoaded', () => {
-    const existingBreadcrumb = document.querySelector('nav.breadcrumb, .breadcrumb-nav, .breadcrumb-inline');
+    const existingBreadcrumb = document.querySelector('nav.breadcrumb, .breadcrumb-nav, .breadcrumb-inline, nav.page-breadcrumb');
     const path = (window.location && window.location.pathname) ? window.location.pathname : '';
     const fileName = path.split('/').filter(Boolean).pop() || '';
 
@@ -551,30 +556,30 @@ document.addEventListener('DOMContentLoaded', () => {
         crumbs.push({ name: 'Industries', href: '/industries.html' });
         crumbs.push({ name: currentLabel });
     } else if (isGlossary) {
-        crumbs.push({ name: 'Glossary', href: '/glossary.html' });
+        crumbs.push({ name: 'Legal Glossary', href: '/glossary.html' });
         crumbs.push({ name: currentLabel });
     } else if (fileName === 'guides.html') {
-        crumbs.push({ name: 'Guides' });
+        crumbs.push({ name: 'Insights' });
     } else if (fileName === 'services.html') {
-        crumbs.push({ name: 'Services' });
+        crumbs.push({ name: 'Expertise' });
     } else if (isServicePage) {
-        crumbs.push({ name: 'Services', href: '/services.html' });
+        crumbs.push({ name: 'Expertise', href: '/services.html' });
         crumbs.push({ name: currentLabel });
     } else if (fileName === 'contact.html') {
         crumbs.push({ name: 'Contact' });
     } else if (fileName === 'ourexperts.html') {
-        crumbs.push({ name: 'Our Experts' });
+        crumbs.push({ name: 'Our People' });
     } else if (fileName === 'industries.html') {
         crumbs.push({ name: 'Industries' });
     } else if (fileName === 'regions.html') {
         crumbs.push({ name: 'Regions' });
     } else if (fileName === 'glossary.html') {
-        crumbs.push({ name: 'Glossary' });
+        crumbs.push({ name: 'Legal Glossary' });
     } else if (isMonitor) {
-        crumbs.push({ name: 'Monitor', href: '/monitor.html' });
+        crumbs.push({ name: 'TTL Monitor', href: '/monitor.html' });
         if (fileName !== 'monitor.html') crumbs.push({ name: currentLabel });
     } else {
-        crumbs.push({ name: 'Guides', href: '/guides.html' });
+        crumbs.push({ name: 'Insights', href: '/guides.html' });
         crumbs.push({ name: currentLabel });
     }
 

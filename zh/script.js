@@ -195,9 +195,10 @@ function initFloatingWhatsAppButton() {
 
 function initMobileNavigation() {
     const navToggle = document.getElementById('navToggle');
-    const navMenu = document.getElementById('navMenu');
+    const navMenu = document.getElementById('navMenu') || document.querySelector('.navbar .nav-menu');
 
     if (!navToggle || !navMenu) return;
+    if (!navMenu.id) navMenu.id = 'navMenu';
 
     const setMobileNavOpen = isOpen => {
         navMenu.classList.toggle('active', isOpen);
@@ -214,10 +215,14 @@ function initMobileNavigation() {
 
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
+            if (link.closest('.nav-services')) return;
             setMobileNavOpen(false);
         });
     });
 }
+
+// The shared header menus are added after the static navigation.
+loadScriptOnce('/header-navigation.js', 'data-ttl-header-navigation');
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initMobileNavigation, { once: true });
@@ -476,9 +481,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <div class="footer-col">
                     <h4>资源</h4>
-                    <a href="${basePath}guides.html">指南中心</a>
+                    <a href="${basePath}guides.html">洞察</a>
                     <a href="${basePath}glossary.html">法律术语表</a>
-                    <a href="${basePath}monitor.html">土耳其贸易动态</a>
+                    <a href="${basePath}monitor.html">TTL 动态</a>
                     <a href="${basePath}regions.html">国家</a>
                     <a href="${basePath}industries.html">行业</a>
                 </div>
@@ -518,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Breadcrumb Injection (site-wide)
 document.addEventListener('DOMContentLoaded', () => {
-    const existingBreadcrumb = document.querySelector('nav.breadcrumb, .breadcrumb-nav, .breadcrumb-inline');
+    const existingBreadcrumb = document.querySelector('nav.breadcrumb, .breadcrumb-nav, .breadcrumb-inline, nav.page-breadcrumb');
     const path = ((window.location && window.location.pathname) ? window.location.pathname : '').replace(/^\/zh(?=\/|$)/, '') || '/';
     const fileName = path.split('/').filter(Boolean).pop() || '';
 
@@ -535,7 +540,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fallbackTitle = (document.title || '').split('|')[0].trim();
     const currentLabel = (h1?.textContent || fallbackTitle || fileName.replace(/\.html$/i, '')).trim();
 
-    const crumbs = [{ name: "首页", href: '/' }];
+    const crumbs = [{ name: "首页", href: '/zh/' }];
 
     const isCountries = path.includes('/countries/');
     const isIndustries = path.includes('/industries/');
@@ -544,36 +549,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const isServicePage = Boolean(document.querySelector('.service-landing-hero'));
 
     if (isCountries) {
-        crumbs.push({ name: "地区", href: '/regions.html' });
+        crumbs.push({ name: "地区", href: '/zh/regions.html' });
         crumbs.push({ name: currentLabel });
     } else if (isIndustries) {
-        crumbs.push({ name: "行业", href: '/industries.html' });
+        crumbs.push({ name: "行业", href: '/zh/industries.html' });
         crumbs.push({ name: currentLabel });
     } else if (isGlossary) {
-        crumbs.push({ name: "术语表", href: '/glossary.html' });
+        crumbs.push({ name: "法律术语表", href: '/zh/glossary.html' });
         crumbs.push({ name: currentLabel });
     } else if (fileName === 'guides.html') {
-        crumbs.push({ name: "指南" });
+        crumbs.push({ name: "洞察" });
     } else if (fileName === 'services.html') {
-        crumbs.push({ name: "服务" });
+        crumbs.push({ name: "专业领域" });
     } else if (isServicePage) {
-        crumbs.push({ name: "服务", href: '/services.html' });
+        crumbs.push({ name: "专业领域", href: '/zh/services.html' });
         crumbs.push({ name: currentLabel });
     } else if (fileName === 'contact.html') {
         crumbs.push({ name: "联系我们" });
     } else if (fileName === 'ourexperts.html') {
-        crumbs.push({ name: "我们的专家" });
+        crumbs.push({ name: "我们的团队" });
     } else if (fileName === 'industries.html') {
         crumbs.push({ name: "行业" });
     } else if (fileName === 'regions.html') {
         crumbs.push({ name: "地区" });
     } else if (fileName === 'glossary.html') {
-        crumbs.push({ name: "术语表" });
+        crumbs.push({ name: "法律术语表" });
     } else if (isMonitor) {
-        crumbs.push({ name: "动态监测", href: '/monitor.html' });
+        crumbs.push({ name: "TTL 动态", href: '/zh/monitor.html' });
         if (fileName !== 'monitor.html') crumbs.push({ name: currentLabel });
     } else {
-        crumbs.push({ name: "指南", href: '/guides.html' });
+        crumbs.push({ name: "洞察", href: '/zh/guides.html' });
         crumbs.push({ name: currentLabel });
     }
 
