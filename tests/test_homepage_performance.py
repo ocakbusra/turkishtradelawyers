@@ -124,11 +124,11 @@ class HomepagePerformanceTests(unittest.TestCase):
         self.assertTrue(references)
         self.assertEqual(references - mapped_icons, set())
 
-    def test_homepage_critical_styles_are_inline_and_shared_css_is_nonblocking(self):
+    def test_homepage_critical_styles_are_inline_and_shared_css_loads_for_screen(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         critical = re.search(r'<style id="homepage-critical-css">(.*?)</style>', html, re.S)
         stylesheet = re.search(
-            r'<link rel="stylesheet" href="styles\.css"[^>]*>', html
+            r'<link rel="stylesheet" href="styles\.css\?v=[^"]+"[^>]*>', html
         )
 
         self.assertIsNotNone(critical)
@@ -142,10 +142,9 @@ class HomepagePerformanceTests(unittest.TestCase):
                 self.assertIn(selector, critical.group(1))
 
         self.assertIsNotNone(stylesheet)
-        self.assertIn('media="print"', stylesheet.group(0))
-        self.assertIn("onload=\"this.media='all'\"", stylesheet.group(0))
-        self.assertIn('fetchpriority="low"', stylesheet.group(0))
-        self.assertIn('<noscript><link rel="stylesheet" href="styles.css"></noscript>', html)
+        self.assertNotIn('media="print"', stylesheet.group(0))
+        self.assertNotIn('onload=', stylesheet.group(0))
+        self.assertIn('<link rel="stylesheet" href="/styles.css?v=20261202-nav-replay">', (ROOT / "zh/index.html").read_text(encoding="utf-8"))
 
     def test_homepage_hero_frame_reserves_its_responsive_square_dimensions(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
