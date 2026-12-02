@@ -904,8 +904,23 @@ iframe[title="chat widget"] {
 }
 
 
+/* Keep the hero image visible beside the copy on compact desktop screens. */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .hero {
+        padding: 120px 0 72px;
+    }
+
+    .hero-container {
+        gap: 32px;
+    }
+
+    .hero-heading {
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+    }
+}
+
 /* Responsive */
-@media (max-width: 1024px) {
+@media (max-width: 900px) {
     .hero-container {
         flex-direction: column;
         text-align: center;
