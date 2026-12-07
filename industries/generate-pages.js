@@ -1160,9 +1160,11 @@ function generateIndustryPage(industry) {
         "priceRange": "$$",
         "address": {
             "@type": "PostalAddress",
-            "addressCountry": "TR",
-            "addressLocality": "Istanbul"
-        },
+            "streetAddress": "Eclipse Maslak Business, Anka Sk. No:5, C-22",
+            "addressLocality": "Sarıyer",
+            "addressRegion": "İSTANBUL",
+            "addressCountry": "TR"
+          },
         "telephone": "+90 850 304 6995"
     }
     </script>

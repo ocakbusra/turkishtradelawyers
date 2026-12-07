@@ -14,9 +14,9 @@ const SiteConfig = {
     phone: '+90 850 304 6995',
     email: 'hi@turkishtradelawyers.com',
     address: {
-        street: 'Maslak Mah. Buyukdere Cad. No:255',
+        street: 'Eclipse Maslak Business, Anka Sk. No:5, C-22',
         city: 'Sarıyer',
-        region: 'Istanbul',
+        region: 'İSTANBUL',
         country: 'TR',
         postalCode: ''
     },
