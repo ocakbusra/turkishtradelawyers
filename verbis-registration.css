@@ -1,0 +1,379 @@
+.verbis-page {
+    --verbis-muted: #475569;
+}
+
+.verbis-page .container {
+    width: min(1200px, calc(100% - 40px));
+    padding-inline: 0;
+}
+
+.verbis-page main [id] {
+    scroll-margin-top: 100px;
+}
+
+.verbis-page main h1,
+.verbis-page main h2,
+.verbis-page main h3 {
+    color: var(--navy);
+}
+
+.verbis-page main h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+}
+
+.verbis-page main p {
+    color: var(--verbis-muted);
+}
+
+.verbis-hero {
+    padding: 118px 0 62px;
+    background: var(--light-gray);
+    border-bottom: 1px solid var(--border-gray);
+}
+
+.verbis-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+    color: var(--verbis-muted);
+    font-size: 0.875rem;
+}
+
+.verbis-breadcrumb a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.verbis-hero-layout,
+.verbis-scope-layout,
+.verbis-documents,
+.verbis-faq-layout {
+    display: grid;
+    align-items: start;
+    gap: clamp(1.6rem, 5vw, 4.5rem);
+}
+
+.verbis-hero-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+}
+
+.verbis-hero-copy h1 {
+    margin: 0 0 1.1rem;
+    font-size: clamp(2.55rem, 5.2vw, 4.55rem);
+    font-weight: 800;
+    letter-spacing: -0.057em;
+    line-height: 1.03;
+    text-wrap: balance;
+}
+
+.verbis-hero-copy p {
+    max-width: 36rem;
+    margin: 0;
+    font-size: clamp(1.03rem, 1.5vw, 1.17rem);
+    line-height: 1.62;
+}
+
+.verbis-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.2rem;
+    margin-top: 1.45rem;
+}
+
+.verbis-page .btn-primary-new {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.7rem 1.15rem;
+    border: 1px solid transparent;
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.92rem;
+    line-height: 1.35;
+}
+
+.verbis-page .btn-primary-new:hover {
+    background: var(--navy-dark);
+}
+
+.verbis-text-link {
+    color: var(--navy);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.verbis-hero-image,
+.verbis-document-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+}
+
+.verbis-section {
+    padding: clamp(2.7rem, 6vw, 5rem) 0;
+}
+
+.verbis-scope-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+}
+
+.verbis-scope p,
+.verbis-faq-layout p {
+    line-height: 1.65;
+}
+
+.verbis-scenarios {
+    margin: 1.45rem 0 0;
+}
+
+.verbis-scenarios div {
+    padding: 1rem 0;
+    border-top: 1px solid var(--border-gray);
+}
+
+.verbis-scenarios dt {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.verbis-scenarios dd {
+    margin: 0.3rem 0 0;
+    color: var(--verbis-muted);
+    line-height: 1.55;
+}
+
+.verbis-consultation {
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border: 1px solid var(--border-gray);
+    border-radius: 1rem;
+    background: var(--light-gray);
+}
+
+.verbis-page .verbis-consultation h2 {
+    margin-bottom: 0.55rem;
+    font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+}
+
+.verbis-consultation > p {
+    margin: 0 0 1rem;
+    line-height: 1.5;
+}
+
+.verbis-form,
+.verbis-field {
+    display: grid;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.verbis-field {
+    gap: 0.3rem;
+}
+
+.verbis-form-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.verbis-field label {
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.verbis-field input,
+.verbis-field textarea {
+    width: 100%;
+    padding: 0.6rem 0.65rem;
+    border: 1px solid #aeb9cb;
+    border-radius: 0.4rem;
+    background: #fff;
+    color: #17233e;
+    font: inherit;
+}
+
+.verbis-field input {
+    min-height: 44px;
+}
+
+.verbis-field textarea {
+    resize: vertical;
+}
+
+.verbis-page main :focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 3px;
+}
+
+.verbis-form-note,
+.verbis-form .form-status {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.verbis-form .form-status:empty {
+    display: none;
+}
+
+.verbis-form button {
+    justify-self: start;
+}
+
+.verbis-process {
+    border-block: 1px solid var(--border-gray);
+    background: var(--light-gray);
+}
+
+.verbis-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: verbis-step;
+}
+
+.verbis-steps li {
+    padding: 1.15rem;
+    border-top: 2px solid var(--navy);
+    background: #fff;
+    counter-increment: verbis-step;
+}
+
+.verbis-steps li::before {
+    content: counter(verbis-step, decimal-leading-zero);
+    color: var(--navy);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.verbis-steps h3 {
+    margin: 0.55rem 0 0.45rem;
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.verbis-steps p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.verbis-documents {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    align-items: center;
+}
+
+.verbis-document-list {
+    padding-inline-start: 1.25rem;
+    color: var(--verbis-muted);
+    line-height: 1.6;
+}
+
+.verbis-document-list li + li {
+    margin-top: 0.6rem;
+}
+
+.verbis-documents p {
+    margin: 1.1rem 0 0;
+}
+
+.verbis-faq {
+    border-block: 1px solid var(--border-gray);
+    background: var(--light-gray);
+}
+
+.verbis-faq-layout {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+}
+
+.verbis-faq details {
+    border-top: 1px solid var(--border-gray);
+}
+
+.verbis-faq details:last-child {
+    border-bottom: 1px solid var(--border-gray);
+}
+
+.verbis-faq details p {
+    margin: 0 0 1rem 1.2rem;
+}
+
+.verbis-faq summary {
+    padding-block: 0.9rem;
+    color: var(--navy);
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.verbis-sources {
+    padding-block: 1.8rem 2.2rem;
+}
+
+.verbis-page .verbis-sources h2 {
+    margin-bottom: 0.6rem;
+    font-size: 1.15rem;
+    letter-spacing: normal;
+}
+
+.verbis-sources ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.verbis-page main a:not(.btn) {
+    color: var(--navy);
+}
+
+@media (max-width: 1000px) {
+    .verbis-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .verbis-hero {
+        padding: 92px 0 33px;
+    }
+
+    .verbis-breadcrumb {
+        margin-bottom: 1rem;
+    }
+
+    .verbis-hero-layout,
+    .verbis-scope-layout,
+    .verbis-documents,
+    .verbis-faq-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .verbis-hero-copy h1 {
+        font-size: clamp(2.25rem, 6.7vw, 3.4rem);
+    }
+}
+
+@media (max-width: 440px) {
+    .verbis-form-pair,
+    .verbis-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
