@@ -100,26 +100,8 @@ function generatePage(item) {
     <meta name="twitter:title" content="${item.term} - Turkish Law Glossary">
     <meta name="twitter:description" content="${item.excerpt}">
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9FX7T07VPM"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-9FX7T07VPM');
-    </script>
-
     <!-- Buffsend form tracking -->
     <script async src="https://www.buffsend.com/forms/tracker.js" data-buffsend-site="site_XGR96yxc0fobgZxw-mylYrCzCuo"></script>
-
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "vv2a5uwdk0");
-    </script>
 
     <!-- Fonts & Styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
