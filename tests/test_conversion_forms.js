@@ -14,7 +14,7 @@ function harness(file){
  appendChild(){},addEventListener:(n,cb)=>(listeners[n]??=[]).push(cb),reset(){resets++}};
  security.addEventListener=()=>{};
  const document={title:'Consultation',querySelectorAll:s=>s==='form'||s==='form[data-conversion-form]'?[form]:[],createElement:()=>({})};
- const context={window:{location:{pathname:'/contact.html'}},document,gtag:(...a)=>events.push(a),FormData:class {constructor(f){assert.equal(f,form)}},fetch:(url,opts)=>{requests.push({url,opts});return new Promise(r=>resolve=r)}};
+ const context={window:{location:{pathname:'/contact.html'}},document,gtag:(...a)=>events.push(a),FormData:class extends Map {constructor(f){super();assert.equal(f,form)}},fetch:(url,opts)=>{requests.push({url,opts});return new Promise(r=>resolve=r)}};
  vm.createContext(context);
  vm.runInContext(source.slice(source.indexOf('function trackConversionEvent('),source.indexOf('function initBusinessFormContext(')),context);
  vm.runInContext(source.slice(source.indexOf('function initConversionForms('),source.indexOf('function initConversionChatBehavior(')),context);
@@ -24,6 +24,8 @@ function harness(file){
 for(const file of ['script.js','zh/script.js']){
  test(file+': one event per accepted response; concurrent submit prevented; no PII',async()=>{
  const h=harness(file);const a=h.submit();const b=h.submit();assert.equal(h.requests.length,1);assert.equal(h.button.disabled,true);h.resolve({ok:true});await Promise.all([a,b]);
+ assert.equal(h.requests[0].opts.body.get('form_id'),'test-consultation');
+ assert.equal(h.events.find(x=>x[1]==='generate_lead')[2].form_id,h.requests[0].opts.body.get('form_id'));
  assert.equal(h.events.filter(x=>x[1]==='generate_lead').length,1);assert.equal(h.resets,1);assert.equal(h.button.disabled,false);assert.match(h.status.className,/is-success/);
  for(const e of h.events)assert.deepEqual(Object.keys(e[2]).sort(),['form_id','page_path','page_title']);
  const c=h.submit();h.resolve({ok:true});await c;assert.equal(h.events.filter(x=>x[1]==='generate_lead').length,2);
