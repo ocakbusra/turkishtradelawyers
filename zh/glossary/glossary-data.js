@@ -1,7 +1,51 @@
-// Turkish Law Glossary Data - 100 FAQ-Based Entries
+// Turkish Law Glossary Data - Terms and questions
 // Each entry contains: id, term, question, excerpt, tags, relatedTerms
 
 const glossaryData = [
+    {
+        id: "business-permits-licenses",
+        term: "经营许可和执照",
+        question: "企业开业前应核对哪些许可？",
+        excerpt: "按经营活动和场所核对每项许可的主管机关。",
+        tags: ["commercial-law"],
+        relatedTerms: [],
+        sourceTerm: "Business permits and licences",
+        sourceQuestion: "What approvals should a business check before opening?",
+        sourceExcerpt: "Compare the activity, premises and authority responsible for each approval."
+    },
+    {
+        id: "exclusive-distributorship-agreement",
+        term: "独家经销协议",
+        question: "独家经销协议应涵盖哪些内容？",
+        excerpt: "核对区域、销售目标、竞争产品及协议终止条件。",
+        tags: ["contract-law"],
+        relatedTerms: [],
+        sourceTerm: "Exclusive distributorship agreement",
+        sourceQuestion: "What should an exclusive distribution agreement cover?",
+        sourceExcerpt: "Check the territory, sales targets, competing products and ending the arrangement."
+    },
+    {
+        id: "non-disclosure-agreement",
+        term: "保密协议（NDA）",
+        question: "分享保密信息前双方应明确哪些事项？",
+        excerpt: "明确受保护的信息、获准接收人及使用范围。",
+        tags: ["contract-law"],
+        relatedTerms: [],
+        sourceTerm: "Non-disclosure agreement (NDA)",
+        sourceQuestion: "What should the parties identify before sharing confidential information?",
+        sourceExcerpt: "Identify the protected information, permitted recipients and limits on use."
+    },
+    {
+        id: "penalty-clauses",
+        term: "违约金条款的含义",
+        question: "什么是违约金条款？",
+        excerpt: "了解合同义务、触发付款的情形和约定金额。",
+        tags: ["contract-law"],
+        relatedTerms: [],
+        sourceTerm: "Penalty clauses explained",
+        sourceQuestion: "What does a penalty clause cover?",
+        sourceExcerpt: "Identify the obligation, the event triggering payment and the agreed amount."
+    },
     // A
     {
         id: "anonim-sirket",
@@ -671,7 +715,6 @@ const glossaryData = [
         id: "turkish-investment-lawyer",
         term: "土耳其投资律师", sourceTerm: "Turkish Investment Lawyer",
         trTerm: "Türk Yatırım Avukatı",
-        customUrl: "turkish-investment-lawyer.html",
         question: "外国投资者在土耳其需要哪些法律支持?", sourceQuestion: "What legal support do foreign investors need in Turkey?",
         excerpt: "为外国投资者提供系统化法律路径, 涵盖准入策略、尽职调查、合同、税务衔接及争议预防.", sourceExcerpt: "A structured legal roadmap for foreign investors covering entry strategies, due diligence, contracts, tax alignment, and dispute prevention.",
         tags: ["commercial-law", "international-trade"],
@@ -1007,7 +1050,7 @@ const glossaryData = [
     },
     {
         id: "penalties-clauses",
-        term: "违约金条款", sourceTerm: "Penalty Clauses",
+        term: "商业合同中的违约金条款", sourceTerm: "Penalty Clauses",
         trTerm: "Cezai Şart",
         question: "土耳其合同中的违约金条款是否可执行?", sourceQuestion: "Are penalty clauses enforceable in Turkish contracts?",
         excerpt: "违约金条款在土耳其可执行. 法院可酌减过高的违约金. 请求违约金无须证明实际损害.", sourceExcerpt: "Penalty clauses are enforceable in Turkey. Courts can reduce excessive penalties. Penalties may be claimed without proving actual damage.",

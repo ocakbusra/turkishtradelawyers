@@ -1,7 +1,39 @@
-// Turkish Law Glossary Data - 100 FAQ-Based Entries
+// Turkish Law Glossary Data - Terms and questions
 // Each entry contains: id, term, question, excerpt, tags, relatedTerms
 
 const glossaryData = [
+    {
+        id: "business-permits-licenses",
+        term: "Business permits and licences",
+        question: "What approvals should a business check before opening?",
+        excerpt: "Compare the activity, premises and authority responsible for each approval.",
+        tags: ["commercial-law"],
+        relatedTerms: []
+    },
+    {
+        id: "exclusive-distributorship-agreement",
+        term: "Exclusive distributorship agreement",
+        question: "What should an exclusive distribution agreement cover?",
+        excerpt: "Check the territory, sales targets, competing products and ending the arrangement.",
+        tags: ["contract-law"],
+        relatedTerms: []
+    },
+    {
+        id: "non-disclosure-agreement",
+        term: "Non-disclosure agreement (NDA)",
+        question: "What should the parties identify before sharing confidential information?",
+        excerpt: "Identify the protected information, permitted recipients and limits on use.",
+        tags: ["contract-law"],
+        relatedTerms: []
+    },
+    {
+        id: "penalty-clauses",
+        term: "Penalty clauses explained",
+        question: "What does a penalty clause cover?",
+        excerpt: "Identify the obligation, the event triggering payment and the agreed amount.",
+        tags: ["contract-law"],
+        relatedTerms: []
+    },
     // A
     {
         id: "anonim-sirket",
@@ -671,7 +703,6 @@ const glossaryData = [
         id: "turkish-investment-lawyer",
         term: "Turkish Investment Lawyer",
         trTerm: "Türk Yatırım Avukatı",
-        customUrl: "turkish-investment-lawyer.html",
         question: "What legal support do foreign investors need in Turkey?",
         excerpt: "A structured legal roadmap for foreign investors covering entry strategies, due diligence, contracts, tax alignment, and dispute prevention.",
         tags: ["commercial-law", "international-trade"],
@@ -1007,7 +1038,7 @@ const glossaryData = [
     },
     {
         id: "penalties-clauses",
-        term: "Penalty Clauses",
+        term: "Penalty clauses in commercial contracts",
         trTerm: "Cezai Şart",
         question: "Are penalty clauses enforceable in Turkish contracts?",
         excerpt: "Penalty clauses are enforceable in Turkey. Courts can reduce excessive penalties. Penalties may be claimed without proving actual damage.",

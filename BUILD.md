@@ -17,3 +17,8 @@ To validate the output without changing files:
 ```sh
 python3 build.py --check
 ```
+
+After editing the English or Chinese glossary data, run
+`node glossary/build-index.js` to refresh both HTML directories. CI checks the
+generated links with `node glossary/build-index.js --check`. The country maps
+read their marker coordinates from the links in each regions page.

@@ -1,6 +1,7 @@
 import json
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -107,18 +108,36 @@ class ContentQualityTests(unittest.TestCase):
             parser.feed(path.read_text())
             parsed[path.relative_to(ROOT).as_posix()] = parser
         errors = []
+        sitemap = ET.parse(ROOT / 'sitemap.xml')
+        indexed = {urlparse(node.text).path.lstrip('/') for node in sitemap.findall('.//{*}loc')}
+        edges = {name: set() for name in parsed}
         for name, parser in parsed.items():
             base = urljoin(SITE + name, parser.base) if parser.base else SITE + name
             for link in parser.links:
                 url = urlparse(urljoin(base, link))
                 if url.netloc not in ['www.turkishtradelawyers.com', 'turkishtradelawyers.com']:
                     continue
-                dest = unquote(url.path).lstrip('/') or 'index.html'
+                dest = unquote(url.path).lstrip('/')
+                if not dest or dest.endswith('/'):
+                    dest += 'index.html'
+                if dest in parsed:
+                    edges[name].add(dest)
                 if dest.endswith('.html') and dest not in parsed:
                     errors.append((name, link, 'missing page'))
                 if dest in parsed and url.fragment and unquote(url.fragment) not in parsed[dest].ids:
                     errors.append((name, link, 'missing fragment'))
         self.assertEqual(errors, [])
+
+        # Keep every sitemap URL reachable from the bilingual home pages in plain HTML.
+        public = {path + 'index.html' if not path or path.endswith('/') else path for path in indexed}
+        reachable = {'index.html', 'zh/index.html'}
+        queue = list(reachable)
+        while queue:
+            page = queue.pop()
+            new = (edges[page] & public) - reachable
+            reachable.update(new)
+            queue.extend(new)
+        self.assertEqual(sorted(public - reachable), [])
 
     def test_treaty_approval_is_distinct_from_entry_into_force(self):
         text = (ROOT / 'turkic-states-digital-economy-partnership-agreement.html').read_text()
