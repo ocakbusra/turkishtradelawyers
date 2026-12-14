@@ -9374,3 +9374,15 @@ form[data-form-id="debt-collection-sidebar"] .sidebar-form-submit:hover {
 }
 .employer-guide .advertising-article-wide-cta .cta-btn { background: var(--navy); }
 .employer-guide .advertising-article-wide-cta .cta-btn:hover { background: var(--navy-dark); }
+
+.glossary-index-links {
+    columns: 15rem;
+    column-gap: 2rem;
+    padding-inline: 1.25rem;
+    line-height: 1.6;
+}
+.glossary-index-links li {
+    break-inside: avoid;
+    padding-block: .3rem;
+}
+.glossary-index-links a { color: var(--navy); }

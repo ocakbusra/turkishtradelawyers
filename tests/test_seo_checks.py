@@ -61,3 +61,12 @@ class SearchChecks(unittest.TestCase):
                     self.assertTrue(pair[language].startswith(domain + '/'))
                     actual = [a['href'].rstrip('/') for a in links if a.get('hreflang') == language]
                     self.assertEqual(actual, [pair[language].rstrip('/')])
+
+    def test_bilingual_directories_link_to_all_indexed_pages_without_js(self):
+        for prefix in ('', 'zh/'):
+            for folder, index in [('countries', 'regions.html'), ('glossary', 'glossary.html')]:
+                base = ROOT / prefix
+                html = (base / index).read_text(encoding='utf-8')
+                for target in (base / folder).glob('*.html'):
+                    with self.subTest(page=target.relative_to(ROOT)):
+                        self.assertIn('href="' + target.relative_to(base).as_posix() + '"', html)

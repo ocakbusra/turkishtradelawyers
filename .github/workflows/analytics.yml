@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - script.js
+      - glossary/*.js
+      - zh/glossary/*.js
       - zh/script.js
       - '**/*.html'
       - '**/*.css'
@@ -19,6 +21,8 @@ on:
     branches: [main]
     paths:
       - script.js
+      - glossary/*.js
+      - zh/glossary/*.js
       - zh/script.js
       - '**/*.html'
       - '**/*.css'
@@ -48,6 +52,7 @@ jobs:
       - run: node --check script.js
       - run: node --check zh/script.js
       - run: node --check language-selector.js
+      - run: node glossary/build-index.js --check
       - run: node --test tests/test_analytics_engagement.js tests/test_conversion_forms.js
       - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - run: python3 check_guide_times.py
