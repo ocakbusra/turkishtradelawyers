@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,3 +43,21 @@ class SearchChecks(unittest.TestCase):
                         images = re.findall(r'<meta (?:name|property)="' + key + r'" content="https://www\.turkishtradelawyers\.com/([^"]+)"', html)
                         self.assertEqual(len(images), 1)
                         self.assertTrue((ROOT / images[0]).is_file())
+    def test_paired_html_matches_sitemap_in_both_languages(self):
+        domain = 'https://www.turkishtradelawyers.com'
+        pages = {url.findtext('{*}loc'): {link.get('hreflang'): link.get('href')
+                 for link in url.findall('{*}link')} for url in ET.parse(ROOT / 'sitemap.xml').getroot()}
+        for address, pair in pages.items():
+            if 'zh-CN' not in pair:
+                continue
+            with self.subTest(page=address):
+                self.assertIn(address, pair.values())
+                self.assertEqual(pages[pair['en']], pages[pair['zh-CN']])
+                path = ROOT / address.removeprefix(domain).lstrip('/')
+                html = (path / 'index.html' if path.is_dir() else path).read_text(encoding='utf-8')
+                links = [dict(re.findall(r'(\w+)="([^"]*)"', tag))
+                         for tag in re.findall(r'<link\b[^>]*hreflang[^>]*>', html, re.I)]
+                for language in ('en', 'zh-CN'):
+                    self.assertTrue(pair[language].startswith(domain + '/'))
+                    actual = [a['href'].rstrip('/') for a in links if a.get('hreflang') == language]
+                    self.assertEqual(actual, [pair[language].rstrip('/')])
