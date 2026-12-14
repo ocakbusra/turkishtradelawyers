@@ -9347,3 +9347,30 @@ form[data-form-id="debt-collection-sidebar"] .sidebar-form-submit:hover {
         overflow-wrap: anywhere;
     }
 }
+
+/* Comparison tables in the regulatory guides */
+.guide-decision-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    line-height: 1.55;
+    color: var(--text-dark, #25344a);
+    font-size: .96rem;
+}
+.guide-decision-table th, .guide-decision-table td {
+    border-bottom: 1px solid var(--border-gray);
+    vertical-align: top;
+    padding: .8rem;
+    overflow-wrap: anywhere;
+}
+.guide-decision-table th {
+    color: var(--navy);
+    font-weight: 600;
+}
+.guide-decision-table thead th { background: var(--light-gray); }
+.guide-decision-table tbody th { width: 24%; }
+@media (max-width: 640px) {
+    .guide-decision-table { min-width: 34rem; }
+}
+.employer-guide .advertising-article-wide-cta .cta-btn { background: var(--navy); }
+.employer-guide .advertising-article-wide-cta .cta-btn:hover { background: var(--navy-dark); }

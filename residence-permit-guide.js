@@ -37,7 +37,8 @@
 
         if (typeof window.gtag === 'function') {
             window.gtag('event', 'pdf_download', {
-                event_category: 'lead',
+                event_category: 'document',
+                file_name: link.download,
                 event_label: 'Foreign Investor Residence Permits Decision 11994'
             });
         }
