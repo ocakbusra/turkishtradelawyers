@@ -9370,7 +9370,32 @@ form[data-form-id="debt-collection-sidebar"] .sidebar-form-submit:hover {
 .guide-decision-table thead th { background: var(--light-gray); }
 .guide-decision-table tbody th { width: 24%; }
 @media (max-width: 640px) {
-    .guide-decision-table { min-width: 34rem; }
+    .guide-decision-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .guide-decision-table, .guide-decision-table tbody, .guide-decision-table tr,
+    .guide-decision-table tbody th, .guide-decision-table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .guide-decision-table tbody th {
+        background: var(--light-gray);
+        font-size: 1.05rem;
+    }
+    .guide-decision-table td { border: 0; padding: .6rem .8rem; }
+    .guide-decision-table td::before {
+        display: block;
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: .15rem;
+    }
+    .guide-decision-table tr { margin-bottom: 1rem; }
 }
 .employer-guide .advertising-article-wide-cta .cta-btn { background: var(--navy); }
 .employer-guide .advertising-article-wide-cta .cta-btn:hover { background: var(--navy-dark); }

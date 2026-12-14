@@ -43,6 +43,7 @@ class SearchChecks(unittest.TestCase):
                         images = re.findall(r'<meta (?:name|property)="' + key + r'" content="https://www\.turkishtradelawyers\.com/([^"]+)"', html)
                         self.assertEqual(len(images), 1)
                         self.assertTrue((ROOT / images[0]).is_file())
+
     def test_paired_html_matches_sitemap_in_both_languages(self):
         domain = 'https://www.turkishtradelawyers.com'
         pages = {url.findtext('{*}loc'): {link.get('hreflang'): link.get('href')
@@ -70,3 +71,12 @@ class SearchChecks(unittest.TestCase):
                 for target in (base / folder).glob('*.html'):
                     with self.subTest(page=target.relative_to(ROOT)):
                         self.assertIn('href="' + target.relative_to(base).as_posix() + '"', html)
+
+    def test_investor_residence_questions_and_answers_match_schema(self):
+        path = ROOT / 'foreign-investor-residence-permits-turkiye-2026.html'
+        html = path.read_text(encoding='utf-8')
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        faq, = [data for data in map(json.loads, blocks) if data.get('@type') == 'FAQPage']
+        visible = re.findall(r'<div class="faq-item">\s*<h4>(.*?)</h4>\s*<p>(.*?)</p>', html, re.S)
+        self.assertTrue(visible)
+        self.assertEqual(visible, [(q['name'], q['acceptedAnswer']['text']) for q in faq['mainEntity']])
