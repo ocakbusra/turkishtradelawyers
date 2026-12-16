@@ -1,9 +1,10 @@
-"""Reject clock times in published guide pages and the guide index."""
+"""Check guide dates, card date display and the absence of clock times."""
 
 from __future__ import annotations
 
 import re
 import sys
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -19,19 +20,42 @@ TIME_ZONE = re.compile(r'\b(?:TRT|UTC|GMT|CET|CEST|EET|EEST|timezone|time zone)\
 CHINESE_TIME = re.compile(r'上午|下午|中午|午夜|凌晨|晚上|早上|\d{1,2}点(?:\d{1,2}分)?')
 STRUCTURED_DATE = re.compile(r'"(?:datePublished|dateModified)"\s*:\s*"([^"]+)"')
 DATE_ONLY = re.compile(r'\d{4}-\d{2}-\d{2}\Z')
+ENGLISH_MONTHS = (
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+)
+CARD_DATE = re.compile(r'(' + '|'.join(ENGLISH_MONTHS) + r') ([1-9]|[12]\d|3[01]),(\d{4})\Z')
 
 
 class GuideMetadata(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.dates: list[str] = []
+        self.language = 'en'
+        self.card_dates: list[str] = []
+        self.card_date_tag: str | None = None
+        self.card_date_parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == 'html':
+            self.language = values.get('lang') or 'en'
+        if 'guide-card-date' in (values.get('class') or '').split():
+            self.card_date_tag = tag
+            self.card_date_parts = []
         if tag == 'time' and values.get('datetime'):
             self.dates.append(values['datetime'])
         if tag == 'meta' and values.get('property') in {'article:published_time', 'article:modified_time'}:
             self.dates.append(values.get('content') or '')
+
+    def handle_data(self, data: str) -> None:
+        if self.card_date_tag:
+            self.card_date_parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == self.card_date_tag:
+            self.card_dates.append(''.join(self.card_date_parts).strip())
+            self.card_date_tag = None
 
 
 def guide_paths(root: Path = ROOT) -> list[Path]:
@@ -65,9 +89,18 @@ def violations(path: Path) -> list[str]:
             issues.append(f'{path}:{line}: {label}: {match.group()!r}')
     metadata = GuideMetadata()
     metadata.feed(content)
-    for date in metadata.dates + STRUCTURED_DATE.findall(content):
-        if not DATE_ONLY.fullmatch(date):
-            issues.append(f'{path}: guide date must be YYYY-MM-DD: {date!r}')
+    if metadata.language.lower().startswith('en'):
+        for value in metadata.card_dates:
+            match = CARD_DATE.fullmatch(value)
+            try:
+                if match is None:
+                    raise ValueError('Invalid display format')
+                date(int(match[3]), ENGLISH_MONTHS.index(match[1]) + 1, int(match[2]))
+            except ValueError:
+                issues.append(f'{path}: guide card date must use September 15,2026 format: {value!r}')
+    for date_value in metadata.dates + STRUCTURED_DATE.findall(content):
+        if not DATE_ONLY.fullmatch(date_value):
+            issues.append(f'{path}: guide date must be YYYY-MM-DD: {date_value!r}')
     return issues
 
 

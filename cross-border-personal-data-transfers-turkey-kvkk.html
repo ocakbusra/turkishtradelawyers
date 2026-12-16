@@ -37,24 +37,6 @@
     <style>
         .cross-border-kvkk-guide .article-cta .cta-btn { background: var(--navy); }
         .cross-border-kvkk-guide .article-cta .cta-btn:hover { background: var(--navy-dark); }
-        .cross-border-kvkk-guide .kvkk-table {
-            margin: 16px 0 8px;
-            overflow-x: auto;
-        }
-        .cross-border-kvkk-guide .kvkk-table table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .cross-border-kvkk-guide .kvkk-table th,
-        .cross-border-kvkk-guide .kvkk-table td {
-            padding: 12px;
-            border-bottom: 1px solid var(--border-gray);
-            text-align: left;
-            vertical-align: top;
-            overflow-wrap: anywhere;
-        }
-        .cross-border-kvkk-guide .kvkk-table th { color: var(--navy); }
-        .cross-border-kvkk-guide .kvkk-table thead th { background: var(--light-gray); }
     </style>
     <link rel="icon" href="logo-square.png" type="image/png">
     <link rel="apple-touch-icon" href="logo-square.png">
@@ -107,7 +89,7 @@
     </div></nav>
     <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-nav"><a href="index.html">Home</a><span class="separator"><i class="fas fa-chevron-right"></i></span><a href="guides.html">Insights</a><span class="separator"><i class="fas fa-chevron-right"></i></span><span class="current">Cross-Border Personal Data Transfers in Türkiye</span></div></nav>
     <main class="article-section section advertising-regulation-article">
-        <header class="container advertising-article-hero"><h1>Cross-Border Personal Data Transfers in Türkiye: A Legal Guide to KVKK Compliance</h1><div class="advertising-article-hero-meta"><span><i class="fas fa-shield-alt" aria-hidden="true"></i> Data Protection &amp; International Transfers</span><time datetime="2026-09-15"><i class="far fa-calendar-alt" aria-hidden="true"></i> 2026-09-15</time><span class="advertising-article-hero-meta-detail"><i class="far fa-clock" aria-hidden="true"></i> 17 min read</span></div></header>
+        <header class="container advertising-article-hero"><h1>Cross-Border Personal Data Transfers in Türkiye: A Legal Guide to KVKK Compliance</h1><div class="advertising-article-hero-meta"><span><i class="fas fa-shield-alt" aria-hidden="true"></i> Data Protection &amp; International Transfers</span><time datetime="2026-09-15"><i class="far fa-calendar-alt" aria-hidden="true"></i> September 15,2026</time><span class="advertising-article-hero-meta-detail"><i class="far fa-clock" aria-hidden="true"></i> 17 min read</span></div></header>
         <div class="container article-container article-layout"><article data-disable-auto-article-sections><section class="article-content">
             <p>International transfers of personal data from Türkiye are governed by <a href="https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law" target="_blank" rel="noopener noreferrer">Article 9 of the Turkish Personal Data Protection Law No. 6698</a> (KVKK) and the <a href="https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/096ebafa-0a89-4d8d-bdd8-4ab2ff9e7f8c.pdf" target="_blank" rel="noopener noreferrer">Regulation on the Procedures and Principles Regarding the Transfer of Personal Data Abroad</a>.</p>
             <p>The amendments introduced by Law No. 7499, which entered into force on 2024-06-01, substantially revised the legal framework governing international data transfers. The revised framework introduces adequacy decisions, appropriate safeguards and exceptional transfer mechanisms.</p>
@@ -143,14 +125,12 @@
             <h2 id="transfer-routes">The legal framework governing international data transfers under Article 9 of the KVKK</h2>
             <p>The revised Article 9 establishes a hierarchical framework for transferring personal data abroad.</p>
             <p>The applicable transfer mechanism depends on whether the destination benefits from an adequacy decision, whether appropriate safeguards can be established and whether the circumstances justify an exceptional transfer.</p>
-            <h3 id="transfer-framework">KVKK Article 9: International Data Transfer Framework</h3>
-            <div class="callout-box kvkk-transfer-framework">
-                <ol>
-                    <li><strong>Is there an applicable adequacy decision?</strong> If yes, confirm an Article 5 or 6 processing condition and use the <a href="#adequacy">adequacy route</a>. If no, continue to step 2.</li>
-                    <li><strong>Can an appropriate safeguard be established?</strong> If yes, confirm an Article 5 or 6 processing condition and that individuals can exercise their rights and access effective remedies in the destination country. Then use the applicable <a href="#safeguards">safeguard</a>. If no, continue to step 3.</li>
-                    <li><strong>Is the transfer occasional and covered by a statutory exception?</strong> If yes, assess the conditions for the <a href="#exceptions">exceptional transfer</a>. If no, Article 9 provides no transfer route.</li>
-                </ol>
-            </div>
+            <p id="transfer-framework" class="kvkk-transfer-framework">The assessment follows three steps:</p>
+            <ol>
+                <li>Check whether an applicable <a href="#adequacy">adequacy decision</a> exists. If it does, confirm a processing condition under Article 5 or Article 6 before relying on that route.</li>
+                <li>If no adequacy decision applies, assess whether an <a href="#safeguards">appropriate safeguard</a> can be established. A processing condition under Article 5 or Article 6 must also exist, and individuals must be able to exercise their rights and access effective remedies in the destination country.</li>
+                <li>If neither route is available, assess whether the transfer is occasional and meets a statutory <a href="#exceptions">exception</a>. If those conditions are not satisfied, Article 9 provides no transfer route.</li>
+            </ol>
             <p>For transfers based on adequacy decisions or appropriate safeguards, the relevant processing condition under Article 5 or Article 6 of the KVKK must also be satisfied.</p>
             <p>A lawful basis for processing personal data does not independently authorise its international transfer. Similarly, establishing a valid transfer mechanism does not remedy unlawful processing.</p>
             <p>Both aspects must be considered when assessing compliance.</p>
@@ -171,32 +151,17 @@
             <p>In the absence of an applicable adequacy decision, Article 9(4) permits international transfers subject to appropriate safeguards.</p>
             <p>This mechanism requires the existence of an applicable processing condition under Article 5 or Article 6 of the KVKK and the availability of enforceable data subject rights and effective legal remedies in the destination country.</p>
             <p>The KVKK recognises four categories of appropriate safeguards.</p>
-            <div class="kvkk-table" role="region" aria-labelledby="safeguards" tabindex="0">
-                <table aria-labelledby="safeguards">
-                    <thead><tr><th scope="col">Transfer mechanism</th><th scope="col">Regulatory requirement</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Standard contracts</th><td>Execution of the applicable Board-issued contract and notification to the Authority</td></tr>
-                        <tr><th scope="row">Binding corporate rules</th><td>Prior approval by the Board</td></tr>
-                        <tr><th scope="row">Written undertakings</th><td>Prior authorisation by the Board</td></tr>
-                        <tr><th scope="row">Qualifying agreements between public bodies</th><td>Prior authorisation by the Board</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <p>Standard contracts require execution of the applicable Board-issued contract and notification to the Authority. Binding corporate rules require prior approval by the Board, while written undertakings and qualifying agreements between public bodies require prior Board authorisation.</p>
             <p>For private-sector businesses, standard contracts, binding corporate rules and written undertakings constitute the principal contractual and organisational mechanisms available under Article 9(4).</p>
             <h3 id="standard-contracts">Standard contractual clauses under the KVKK</h3>
             <p>Standard contracts, commonly referred to as Turkish standard contractual clauses (Turkish SCCs), are regulated under Article 9(4)(c) of the KVKK.</p>
             <p>The Personal Data Protection Board has published <a href="https://www.kvkk.gov.tr/Icerik/7938/Standart-Sozlesmeler-ve-Baglayici-Sirket-Kurallarina-Iliskin-Dokumanlar-Hakkinda-Kamuoyu-Duyurusu" target="_blank" rel="noopener noreferrer">four standard contract templates</a> corresponding to the respective roles of the data exporter and data importer.</p>
-            <div class="kvkk-table" role="region" aria-labelledby="standard-contracts" tabindex="0">
-                <table aria-labelledby="standard-contracts">
-                    <thead><tr><th scope="col">Standard contract</th><th scope="col">Transfer relationship</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Standard Contract No. 1</th><td>Controller to controller</td></tr>
-                        <tr><th scope="row">Standard Contract No. 2</th><td>Controller to processor</td></tr>
-                        <tr><th scope="row">Standard Contract No. 3</th><td>Processor to processor</td></tr>
-                        <tr><th scope="row">Standard Contract No. 4</th><td>Processor to controller</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <ul>
+                <li><strong>Standard Contract No. 1:</strong> controller to controller.</li>
+                <li><strong>Standard Contract No. 2:</strong> controller to processor.</li>
+                <li><strong>Standard Contract No. 3:</strong> processor to processor.</li>
+                <li><strong>Standard Contract No. 4:</strong> processor to controller.</li>
+            </ul>
             <p>The applicable template must be selected according to the actual functions performed by the parties.</p>
             <p>Contractual designations alone are insufficient where they do not accurately reflect the parties&#x27; responsibilities in determining the purposes and means of processing.</p>
             <p>The standard contracts address matters including the categories of personal data, transfer purposes, recipients, security measures, data subject rights and additional safeguards for special categories of personal data.</p>
@@ -240,20 +205,13 @@
             <p>These transfers must be occasional in nature.</p>
             <p>Article 16 of the Regulation characterises occasional transfers as transfers that are irregular, occur once or a limited number of times, lack continuity and do not form part of ordinary business activities.</p>
             <p>The statutory exceptions cover the following circumstances:</p>
-            <div class="kvkk-table" role="region" aria-labelledby="exceptions" tabindex="0">
-                <table aria-labelledby="exceptions">
-                    <thead><tr><th scope="col">Exceptional circumstance</th><th scope="col">Applicable condition</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Explicit consent</th><td>The data subject must be informed of the potential risks associated with the transfer.</td></tr>
-                        <tr><th scope="row">Performance of a contract with the data subject</th><td>The transfer must be necessary for contractual performance or requested pre-contractual measures.</td></tr>
-                        <tr><th scope="row">Contract concluded in the data subject&#x27;s interests</th><td>The transfer must be necessary for the conclusion or performance of the relevant contract with another party.</td></tr>
-                        <tr><th scope="row">Overriding public interest</th><td>The transfer must be necessary for the relevant public interest.</td></tr>
-                        <tr><th scope="row">Establishment, exercise or protection of a right</th><td>The transfer must be necessary for the relevant legal right.</td></tr>
-                        <tr><th scope="row">Protection of life or physical integrity</th><td>The statutory conditions concerning the inability to provide legally valid consent must be satisfied.</td></tr>
-                        <tr><th scope="row">Transfers from qualifying registers</th><td>The relevant statutory access conditions and, where applicable, legitimate-interest requirements must be satisfied.</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <p><strong>Explicit consent.</strong> The data subject must be informed of the potential risks associated with the transfer.</p>
+            <p><strong>Performance of a contract with the data subject.</strong> The transfer must be necessary for contractual performance or requested pre-contractual measures.</p>
+            <p><strong>Contract concluded in the data subject&#x27;s interests.</strong> The transfer must be necessary for the conclusion or performance of the relevant contract with another party.</p>
+            <p><strong>Overriding public interest.</strong> The transfer must be necessary for the relevant public interest.</p>
+            <p><strong>Establishment, exercise or protection of a right.</strong> The transfer must be necessary for the relevant legal right.</p>
+            <p><strong>Protection of life or physical integrity.</strong> The statutory conditions concerning the inability to provide legally valid consent must be satisfied.</p>
+            <p><strong>Transfers from qualifying registers.</strong> The relevant statutory access conditions and, where applicable, legitimate-interest requirements must be satisfied.</p>
             <p>These exceptions must be interpreted within their statutory limits. They do not constitute general alternatives to appropriate safeguards for systematic international data transfers.</p>
             <p>The KVKK also establishes limitations concerning the reliance of public institutions on certain exceptions when exercising public powers.</p>
             <h2 id="routine-transfers">Can explicit consent authorise regular international data transfers under the KVKK?</h2>
@@ -303,20 +261,9 @@
             <p>Contractual arrangements between controllers and processors should therefore address their respective transfer responsibilities, notification obligations, security measures, subprocessor arrangements and cooperation in regulatory matters.</p>
             <h2 id="gdpr-comparison">Differences between GDPR and KVKK international data transfer requirements</h2>
             <p>Although Türkiye&#x27;s revised international transfer framework reflects certain principles found in the GDPR, the two legal regimes remain distinct.</p>
-            <div class="kvkk-table" role="region" aria-labelledby="gdpr-comparison" tabindex="0">
-                <table aria-labelledby="gdpr-comparison">
-                    <thead><tr><th scope="col">Legal requirement</th><th scope="col">Turkish KVKK</th><th scope="col">European GDPR</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Principal transfer provisions</th><td>Article 9</td><td>Articles 44–49</td></tr>
-                        <tr><th scope="row">Adequacy decisions</th><td>Turkish Personal Data Protection Board</td><td>European Commission</td></tr>
-                        <tr><th scope="row">Standard contractual clauses</th><td>Turkish Board-issued standard contracts</td><td>European Commission-approved SCCs</td></tr>
-                        <tr><th scope="row">Standard contract notification</th><td>Required within five business days</td><td>No equivalent general notification obligation</td></tr>
-                        <tr><th scope="row">Binding corporate rules</th><td>Turkish Board approval</td><td>Approval under the GDPR framework</td></tr>
-                        <tr><th scope="row">Exceptional transfers</th><td>Article 9(6)</td><td>Article 49</td></tr>
-                        <tr><th scope="row">Competent regulatory authorities</th><td>Turkish Personal Data Protection Authority and Board</td><td>Relevant European supervisory authorities</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <p>The principal transfer provisions are Article 9 of the KVKK and Articles 44–49 of the GDPR. Adequacy decisions under Turkish law are issued by the Turkish Personal Data Protection Board; under the GDPR, they are issued by the European Commission.</p>
+            <p>The contractual mechanisms are also separate. Turkish transfers rely on Board-issued standard contracts, while the GDPR framework uses European Commission-approved SCCs. Turkish standard contracts must be notified within five business days; the GDPR has no equivalent general notification obligation.</p>
+            <p>Binding corporate rules require Turkish Board approval for the KVKK framework and approval under the GDPR framework for European transfers. Exceptional transfers are governed by Article 9(6) of the KVKK and Article 49 of the GDPR. The competent regulators are the Turkish Personal Data Protection Authority and Board, and the relevant European supervisory authorities, respectively.</p>
             <p>Businesses subject to both legal regimes must determine which requirements apply to each transfer.</p>
             <p>An existing GDPR compliance programme may provide a useful foundation for Turkish compliance. However, European contractual documentation, internal policies and regulatory approvals must be reviewed against the specific requirements of Turkish law.</p>
             <h2 id="administrative-fines">Administrative fines and legal consequences of non-compliance</h2>
@@ -329,24 +276,19 @@
             <h2 id="checklist">Cross-border data transfer compliance requirements for businesses operating in Türkiye</h2>
             <p>Businesses conducting international transfers should maintain a documented assessment of their processing activities and the corresponding legal transfer mechanisms.</p>
             <p>A comprehensive compliance assessment should address the following matters:</p>
-            <div class="kvkk-table" role="region" aria-labelledby="checklist" tabindex="0">
-                <table aria-labelledby="checklist">
-                    <thead><tr><th scope="col">Compliance area</th><th scope="col">Principal consideration</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Data mapping</th><td>Identification of international transfers and foreign recipients</td></tr>
-                        <tr><th scope="row">Legal basis</th><td>Applicable processing conditions under Articles 5 and 6</td></tr>
-                        <tr><th scope="row">Party classification</th><td>Identification of controllers, processors, exporters and importers</td></tr>
-                        <tr><th scope="row">Transfer mechanism</th><td>Selection of an applicable mechanism under Article 9</td></tr>
-                        <tr><th scope="row">Contractual documentation</th><td>Execution of the required standard contracts or other safeguards</td></tr>
-                        <tr><th scope="row">Regulatory procedures</th><td>Completion of applicable notifications and approval procedures</td></tr>
-                        <tr><th scope="row">Vendor management</th><td>Assessment of foreign service providers and subprocessors</td></tr>
-                        <tr><th scope="row">Special categories of data</th><td>Implementation of additional protection measures</td></tr>
-                        <tr><th scope="row">Transparency</th><td>Accuracy of applicable privacy notices and disclosures</td></tr>
-                        <tr><th scope="row">Data security</th><td>Appropriate technical and organisational measures</td></tr>
-                        <tr><th scope="row">Sector-specific restrictions</th><td>Assessment of additional localisation and transfer requirements</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <ol>
+                <li><strong>Data mapping:</strong> identify international transfers and foreign recipients.</li>
+                <li><strong>Legal basis:</strong> establish the applicable processing conditions under Articles 5 and 6.</li>
+                <li><strong>Party classification:</strong> identify controllers, processors, exporters and importers.</li>
+                <li><strong>Transfer mechanism:</strong> select an applicable mechanism under Article 9.</li>
+                <li><strong>Contractual documentation:</strong> execute the required standard contracts or other safeguards.</li>
+                <li><strong>Regulatory procedures:</strong> complete applicable notifications and approval procedures.</li>
+                <li><strong>Vendor management:</strong> assess foreign service providers and subprocessors.</li>
+                <li><strong>Special categories of data:</strong> implement additional protection measures.</li>
+                <li><strong>Transparency:</strong> ensure the accuracy of applicable privacy notices and disclosures.</li>
+                <li><strong>Data security:</strong> implement appropriate technical and organisational measures.</li>
+                <li><strong>Sector-specific restrictions:</strong> assess additional localisation and transfer requirements.</li>
+            </ol>
             <p>The appropriate level of compliance documentation depends on the organisation&#x27;s activities, the nature of the personal data, the countries involved and the applicable regulatory framework.</p>
             <p>Businesses operating in regulated sectors must also consider whether sector-specific legislation establishes additional restrictions on the storage, processing or international transfer of personal data.</p>
             <h2 id="faq">Frequently asked questions</h2>

@@ -37,22 +37,12 @@
     <style>
         .topic-guide-page .article-cta .cta-btn { background: var(--navy); }
         .topic-guide-page .article-cta .cta-btn:hover { background: var(--navy-dark); }
-        .breach-guide .breach-guide-table { margin: 16px 0 8px; overflow-x: auto; }
-        .breach-guide .breach-guide-table table { width: 100%; border-collapse: collapse; }
-        .breach-guide .breach-guide-table--comparison table { min-width: 31rem; }
-        .breach-guide .breach-guide-table th,
-        .breach-guide .breach-guide-table td {
-            padding: 12px;
-            border-bottom: 1px solid var(--border-gray);
-            text-align: left;
-            vertical-align: top;
-            overflow-wrap: anywhere;
+        .breach-guide .article-content h2 { font-size: 1.5rem; }
+        @media (max-width: 800px) {
+            .breach-guide .article-content h2 { font-size: 1.375rem; }
         }
-        .breach-guide .breach-guide-table th { color: var(--navy); }
-        .breach-guide .breach-guide-table thead th { background: var(--light-gray); }
         .breach-guide .breach-deadline-value { display: block; color: var(--navy); font-size: 1.6rem; }
-        .breach-guide .breach-deadline ul,
-        .breach-guide .breach-response ol { margin-bottom: 0; }
+        .breach-guide .breach-deadline ul { margin-bottom: 0; }
     </style>
     <link rel="icon" href="logo-square.png" type="image/png">
     <link rel="apple-touch-icon" href="logo-square.png">
@@ -92,32 +82,19 @@
     </div></nav>
     <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-nav"><a href="index.html">Home</a><span class="separator"><i class="fas fa-chevron-right"></i></span><a href="guides.html">Insights</a><span class="separator"><i class="fas fa-chevron-right"></i></span><span class="current">Personal Data Breach Notification in Türkiye</span></div></nav>
     <main class="article-section section advertising-regulation-article">
-    <header class="container advertising-article-hero"><h1>Personal Data Breach Notification in Türkiye: A Legal Guide to KVKK Compliance</h1><div class="advertising-article-hero-meta"><span><i class="fas fa-gavel" aria-hidden="true"></i> Data Protection &amp; Regulatory Compliance</span><time datetime="2026-12-08" aria-label="Last updated 2026-12-08"><i class="far fa-calendar-alt" aria-hidden="true"></i> 2026-12-08</time><span class="advertising-article-hero-meta-detail"><i class="far fa-clock" aria-hidden="true"></i> 21 min read</span></div></header>
+    <header class="container advertising-article-hero"><h1>Personal Data Breach Notification in Türkiye: A Legal Guide to KVKK Compliance</h1><div class="advertising-article-hero-meta"><span><i class="fas fa-gavel" aria-hidden="true"></i> Data Protection &amp; Regulatory Compliance</span><time datetime="2026-12-08" aria-label="Last updated December 8,2026"><i class="far fa-calendar-alt" aria-hidden="true"></i> December 8,2026</time><span class="advertising-article-hero-meta-detail"><i class="far fa-clock" aria-hidden="true"></i> 21 min read</span></div></header>
         <div class="container article-container article-layout"><article data-disable-auto-article-sections><section class="article-content">
             <p>Under <a href="https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law" target="_blank" rel="noopener noreferrer">Article 12(5) of the Turkish Personal Data Protection Law No. 6698</a> (KVKK), data controllers must notify the Personal Data Protection Board and affected data subjects where processed personal data has been unlawfully obtained by others.</p>
             <p>The Personal Data Protection Board's <a href="https://www.kvkk.gov.tr/Icerik/5362/Veri-Ihlali-Bildirimi" target="_blank" rel="noopener noreferrer">Decision No. 2019/10 of 2019-01-24</a> establishes a maximum notification period of 72 hours from the time the data controller becomes aware of the breach. The decision also regulates breach documentation, notification procedures, data processor obligations and incident response planning.</p>
             <p>These requirements are relevant to businesses operating in Türkiye, international corporate groups, foreign technology companies, e-commerce platforms and other organisations processing personal data within the scope of Turkish data protection legislation.</p>
             <p>Compliance with the European Union's General Data Protection Regulation (GDPR) does not automatically establish compliance with Turkish data breach notification requirements. Organisations subject to both legal frameworks must assess their notification obligations independently.</p>
-            <h2 id="legal-framework-governing-personal-data-breaches-in-turkiye">Legal framework governing personal data breaches in Türkiye</h2>
+            <h2 id="legal-framework-governing-personal-data-breaches-in-turkiye">Legal framework for data breaches</h2>
             <p>The principal legal requirements concerning personal data breaches arise from Law No. 6698 and the regulatory decisions issued by the Personal Data Protection Board.</p>
-            <div class="breach-guide-table" role="region" aria-labelledby="legal-framework-governing-personal-data-breaches-in-turkiye" tabindex="0">
-                <table aria-labelledby="legal-framework-governing-personal-data-breaches-in-turkiye">
-                    <thead><tr><th scope="col">Legal authority</th><th scope="col">Regulatory scope</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Article 12(1) of the KVKK</th><td>Technical and administrative data security measures</td></tr>
-                        <tr><th scope="row">Article 12(2) of the KVKK</th><td>Data security responsibilities involving data processors</td></tr>
-                        <tr><th scope="row">Article 12(3) of the KVKK</th><td>Internal auditing and supervision</td></tr>
-                        <tr><th scope="row">Article 12(4) of the KVKK</th><td>Confidentiality obligations</td></tr>
-                        <tr><th scope="row">Article 12(5) of the KVKK</th><td>Notification of personal data breaches</td></tr>
-                        <tr><th scope="row">Board Decision No. 2019/10</th><td>Notification deadlines, procedures and incident response planning</td></tr>
-                        <tr><th scope="row">Board Decision No. 2019/271</th><td>Mandatory content of notifications to affected individuals</td></tr>
-                        <tr><th scope="row">Article 18 of the KVKK</th><td>Administrative sanctions</td></tr>
-                        <tr><th scope="row">Article 17 of the KVKK</th><td>Criminal offences concerning personal data</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <p>Article 12 of the KVKK covers technical and administrative security measures (paragraph 1), responsibilities involving data processors (paragraph 2), internal auditing and supervision (paragraph 3), confidentiality obligations (paragraph 4) and breach notification (paragraph 5).</p>
+            <p>Board Decision No. 2019/10 addresses notification deadlines, procedures and incident response planning. Decision No. 2019/271 establishes the mandatory content of notifications to affected individuals.</p>
+            <p>Article 18 governs administrative sanctions, while Article 17 concerns criminal offences relating to personal data.</p>
             <p>The notification requirement forms part of the broader statutory framework governing data security. A data controller may therefore face regulatory scrutiny concerning both the circumstances that permitted a breach and the manner in which it responded following discovery.</p>
-            <h2 id="what-constitutes-a-notifiable-personal-data-breach-under-the-kvkk">What constitutes a notifiable personal data breach under the KVKK?</h2>
+            <h2 id="what-constitutes-a-notifiable-personal-data-breach-under-the-kvkk">Which data breaches must be notified?</h2>
             <p>Article 12(5) establishes a notification obligation where processed personal data has been obtained by others through unlawful means.</p>
             <p>The statutory wording must be distinguished from the broader definition of a personal data breach under Article 4(12) of the GDPR, which expressly covers unlawful or accidental destruction, loss, alteration, disclosure and unauthorised access.</p>
             <p>Depending on the circumstances, incidents potentially falling within Article 12(5) of the KVKK include:</p>
@@ -133,7 +110,7 @@
             <p>Not every information security incident necessarily constitutes a notifiable personal data breach under Turkish law.</p>
             <p>System outages, unsuccessful cyberattacks and technical failures must be assessed according to their actual circumstances, particularly whether personal data has been unlawfully obtained by others.</p>
             <p>Nevertheless, incidents that do not trigger Article 12(5) may reveal deficiencies in the technical and administrative security measures required under Article 12(1).</p>
-            <h2 id="notification-deadline">The 72-hour data breach notification deadline in Türkiye</h2>
+            <h2 id="notification-deadline">The 72-hour notification deadline</h2>
             <p>Decision No. 2019/10 interprets the notification requirement under Article 12(5) as requiring notification to the Personal Data Protection Board without delay and no later than 72 hours after the data controller becomes aware of the breach.</p>
             <div class="callout-box breach-deadline">
                 <p><strong class="breach-deadline-value">72 hours</strong> Maximum period for reporting a qualifying breach to the Board after controller awareness.</p>
@@ -146,19 +123,19 @@
             <p>The determination of awareness is therefore legally significant. Relevant evidence may include internal incident reports, security monitoring records, communications from service providers and the findings of preliminary investigations.</p>
             <p>Internal reporting procedures should ensure that information concerning a potential personal data breach reaches the individuals responsible for regulatory assessment without unnecessary delay.</p>
             <p>The completion of a full technical or forensic investigation is not a prerequisite for submitting a notification.</p>
-            <h2 id="can-a-data-controller-notify-the-board-after-72-hours">Can a data controller notify the Board after 72 hours?</h2>
+            <h2 id="can-a-data-controller-notify-the-board-after-72-hours">Can the Board be notified after 72 hours?</h2>
             <p>Decision No. 2019/10 recognises that circumstances may prevent a data controller from notifying the Board within the prescribed period.</p>
             <p>Where notification cannot be completed within 72 hours for a justified reason, the controller must explain the reasons for the delay when submitting its notification.</p>
             <p>The existence of a delayed notification procedure does not constitute an automatic extension of the statutory deadline.</p>
             <p>Whether the circumstances justify the delay remains subject to the Board's assessment.</p>
             <p>Organisations should therefore maintain contemporaneous records demonstrating the chronology of the incident, the information available at relevant stages and the circumstances affecting the timing of the notification.</p>
-            <h2 id="can-a-data-breach-notification-be-submitted-in-stages">Can a data breach notification be submitted in stages?</h2>
+            <h2 id="can-a-data-breach-notification-be-submitted-in-stages">Can notification be submitted in stages?</h2>
             <p>Where the information required by the official notification form cannot be provided simultaneously, Decision No. 2019/10 permits the information to be submitted in stages without unnecessary delay.</p>
             <p>This procedure allows data controllers to fulfil their initial notification obligations while technical investigations remain ongoing.</p>
             <p>An initial notification may therefore identify information that has been established, matters requiring further investigation and the measures undertaken in response to the incident.</p>
             <p>Subsequent findings should be communicated to the Board as they become available. The staged procedure concerns submissions to the Board. Notices to affected people must contain the minimum information required by Decision No. 2019/271.</p>
             <p>The absence of a final determination concerning the number of affected individuals, the complete scope of compromised data or the precise cause of the breach should not automatically result in postponement of the initial notification.</p>
-            <h2 id="foreign-controllers">Do foreign companies have to report personal data breaches in Türkiye?</h2>
+            <h2 id="foreign-controllers">Notification duties of foreign companies</h2>
             <p>Decision No. 2019/10 expressly addresses personal data breaches involving data controllers established outside Türkiye.</p>
             <p>Under the decision, foreign data controllers are subject to the same notification principles where both of the following conditions are satisfied:</p>
             <ol>
@@ -169,84 +146,67 @@
             <p>This provision is particularly relevant to international software providers, digital platforms, cloud-based service providers, e-commerce businesses and companies operating centralised customer databases.</p>
             <p>The location of the security incident does not, by itself, determine whether notification to the Turkish Personal Data Protection Board is required.</p>
             <p>Foreign organisations should assess the Turkish regulatory consequences of international security incidents alongside their notification obligations in other jurisdictions.</p>
-            <h2 id="processor-responsibilities">Data controller and data processor responsibilities during a personal data breach</h2>
+            <h2 id="processor-responsibilities">Controller and processor responsibilities</h2>
             <p>Turkish data protection legislation distinguishes between the responsibilities of data controllers and data processors.</p>
             <p>The data controller determines the purposes and means of processing personal data and remains responsible for the statutory notification obligations established under Article 12(5).</p>
             <p>Where personal data held by a data processor is unlawfully obtained by others, Decision No. 2019/10 requires the processor to notify the controller without delay.</p>
-            <div class="breach-guide-table breach-guide-table--comparison" role="region" aria-labelledby="processor-responsibilities" tabindex="0">
-                <table aria-labelledby="processor-responsibilities">
-                    <thead><tr><th scope="col">Responsibility</th><th scope="col">Data controller</th><th scope="col">Data processor</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Maintaining appropriate data security measures</th><td>Required</td><td>Joint responsibility under Article 12(2), within its applicable scope</td></tr>
-                        <tr><th scope="row">Assessing the regulatory notification obligation</th><td>Principal responsibility</td><td>Must provide relevant information and assistance</td></tr>
-                        <tr><th scope="row">Notification to the Personal Data Protection Board</th><td>Required where Article 12(5) applies</td><td>No independent general notification duty solely in its capacity as processor</td></tr>
-                        <tr><th scope="row">Notification to affected data subjects</th><td>Required where Article 12(5) applies</td><td>Assistance in accordance with applicable arrangements</td></tr>
-                        <tr><th scope="row">Escalation of a processor-side breach</th><td>Must maintain appropriate reporting arrangements</td><td>Must notify the controller without delay</td></tr>
-                        <tr><th scope="row">Incident documentation</th><td>Subject to the Board's documentation requirements</td><td>Should maintain and provide relevant records</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <p><strong>Data security.</strong> Controllers must maintain appropriate security measures. Processors share responsibility under Article 12(2), within its applicable scope.</p>
+            <p><strong>Notification assessment.</strong> The controller has principal responsibility for assessing the regulatory notification obligation. The processor must provide relevant information and assistance.</p>
+            <p><strong>Notification to the Board.</strong> The controller must notify the Personal Data Protection Board where Article 12(5) applies. A processor has no independent general notification duty solely in its capacity as processor.</p>
+            <p><strong>Notification to affected individuals.</strong> The controller must notify affected data subjects where Article 12(5) applies. The processor assists in accordance with applicable arrangements.</p>
+            <p><strong>Processor-side breaches.</strong> The processor must notify the controller without delay. The controller must maintain appropriate reporting arrangements.</p>
+            <p><strong>Incident records.</strong> The controller is subject to the Board's documentation requirements. The processor should maintain and provide relevant records.</p>
             <p>Article 12(2) establishes joint responsibility between the data controller and the person processing personal data on its behalf for the implementation of the security measures required under Article 12(1).</p>
             <p>The outsourcing of processing activities does not relieve the controller of its data security responsibilities.</p>
             <p><a href="glossary/data-processing-agreement.html">Data processing agreements</a> should establish appropriate breach reporting procedures, communication channels, documentation requirements and cooperation obligations.</p>
             <p>A contractual reporting period should allow the controller sufficient time to assess and fulfil its own regulatory notification obligations.</p>
-            <h2 id="board-notification">How to report a personal data breach to the Turkish Personal Data Protection Board</h2>
+            <h2 id="board-notification">Reporting a breach to the Board</h2>
             <p>Data controllers must use the personal data breach notification form published by the Turkish Personal Data Protection Authority.</p>
             <p>The Authority provides an electronic notification system and publishes guidance concerning the completion and submission of the prescribed form.</p>
             <p>The official notification portal is available at <a href="https://ihlalbildirim.kvkk.gov.tr/" target="_blank" rel="noopener noreferrer">ihlalbildirim.kvkk.gov.tr</a>.</p>
             <p>The notification process requires the controller to provide the information requested in the applicable form and supporting documentation.</p>
             <p>Depending on the circumstances of the breach, the information may include:</p>
-            <div class="breach-guide-table" role="region" aria-labelledby="board-notification" tabindex="0">
-                <table aria-labelledby="board-notification">
-                    <thead><tr><th scope="col">Information category</th><th scope="col">Relevant details</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Data controller identification</th><td>Corporate identity and contact information</td></tr>
-                        <tr><th scope="row">Incident chronology</th><td>Occurrence, detection and notification dates</td></tr>
-                        <tr><th scope="row">Nature of the breach</th><td>Relevant circumstances and affected systems</td></tr>
-                        <tr><th scope="row">Personal data categories</th><td>Types of personal data affected, including special categories</td></tr>
-                        <tr><th scope="row">Affected data subjects</th><td>Relevant categories and estimated number of individuals</td></tr>
-                        <tr><th scope="row">Potential consequences</th><td>Identified or anticipated effects on affected individuals</td></tr>
-                        <tr><th scope="row">Security measures</th><td>Relevant technical and administrative safeguards</td></tr>
-                        <tr><th scope="row">Corrective measures</th><td>Steps undertaken to contain the incident and mitigate its consequences</td></tr>
-                        <tr><th scope="row">Data subject notification</th><td>Information concerning communications with affected individuals</td></tr>
-                        <tr><th scope="row">Delayed notification</th><td>Reasons for exceeding the applicable deadline, where relevant</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <ul>
+                <li><strong>Data controller identification:</strong> corporate identity and contact information.</li>
+                <li><strong>Incident chronology:</strong> occurrence, detection and notification dates.</li>
+                <li><strong>Nature of the breach:</strong> relevant circumstances and affected systems.</li>
+                <li><strong>Personal data categories:</strong> types of personal data affected, including special categories.</li>
+                <li><strong>Affected data subjects:</strong> relevant categories and estimated number of individuals.</li>
+                <li><strong>Potential consequences:</strong> identified or anticipated effects on affected individuals.</li>
+                <li><strong>Security measures:</strong> relevant technical and administrative safeguards.</li>
+                <li><strong>Corrective measures:</strong> steps undertaken to contain the incident and mitigate its consequences.</li>
+                <li><strong>Data subject notification:</strong> information concerning communications with affected individuals.</li>
+                <li><strong>Delayed notification:</strong> reasons for exceeding the applicable deadline, where relevant.</li>
+            </ul>
             <p>The controller should ensure that the notification accurately reflects the information available at the time of submission.</p>
             <p>Unverified technical conclusions, speculative statements and unsupported assurances concerning the absence of risk should be avoided.</p>
             <p>The submission of a breach notification does not constitute regulatory approval of the controller's security measures or confirmation that its legal obligations have been fully satisfied.</p>
-            <h2 id="data-subject-notification">Notification of affected data subjects under the KVKK</h2>
+            <h2 id="data-subject-notification">Notifying affected individuals</h2>
             <p>Article 12(5) requires notification to both the Personal Data Protection Board and the affected data subjects.</p>
             <p>The notification periods applicable to these recipients are not identical.</p>
             <p>Under Decision No. 2019/10, affected individuals must be notified as soon as reasonably possible after they have been identified.</p>
             <p>Where their contact details are available, notification must be made directly. Where direct communication is not possible because contact details cannot be obtained, appropriate alternative methods may be used, including publication on the controller's website.</p>
             <p>The notification to affected individuals constitutes an independent legal obligation. Submitting the regulatory notification does not automatically discharge this responsibility.</p>
-            <h3 id="mandatory-content-of-a-data-subject-notification">Mandatory content of a data subject notification</h3>
+            <h3 id="mandatory-content-of-a-data-subject-notification">Required notification content</h3>
             <p><a href="https://www.kvkk.gov.tr/Icerik/5547/2019-271" target="_blank" rel="noopener noreferrer">Decision No. 2019/271 of 2019-09-18</a> establishes the minimum information that must be included in notifications addressed to affected individuals.</p>
             <p>The notification must be written in clear and plain language and contain the following information:</p>
-            <div class="breach-guide-table" role="region" aria-labelledby="mandatory-content-of-a-data-subject-notification" tabindex="0">
-                <table aria-labelledby="mandatory-content-of-a-data-subject-notification">
-                    <thead><tr><th scope="col">Mandatory information</th><th scope="col">Required explanation</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Date of the breach</th><td>When the breach occurred</td></tr>
-                        <tr><th scope="row">Affected personal data</th><td>Relevant personal data categories, distinguishing ordinary and special categories of personal data</td></tr>
-                        <tr><th scope="row">Potential consequences</th><td>Possible effects of the breach on affected individuals</td></tr>
-                        <tr><th scope="row">Mitigation measures</th><td>Measures undertaken or recommended to reduce adverse consequences</td></tr>
-                        <tr><th scope="row">Contact information</th><td>Contact persons and details or other accessible communication channels</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <ul>
+                <li><strong>Date of the breach:</strong> when the breach occurred.</li>
+                <li><strong>Affected personal data:</strong> relevant personal data categories, distinguishing ordinary and special categories of personal data.</li>
+                <li><strong>Potential consequences:</strong> possible effects of the breach on affected individuals.</li>
+                <li><strong>Mitigation measures:</strong> measures undertaken or recommended to reduce adverse consequences.</li>
+                <li><strong>Contact information:</strong> contact persons and details or other accessible communication channels.</li>
+            </ul>
             <p>The communication should allow affected individuals to understand the nature of the incident, its potential consequences and the measures available to protect their interests.</p>
             <p>A general corporate announcement that does not contain the prescribed information may be insufficient to satisfy the notification requirements.</p>
-            <h2 id="data-breaches-involving-special-categories-of-personal-data">Data breaches involving special categories of personal data</h2>
+            <h2 id="data-breaches-involving-special-categories-of-personal-data">Breaches involving special categories of data</h2>
             <p>Article 6 of the KVKK establishes specific requirements for the processing of special categories of personal data.</p>
             <p>These include information concerning racial or ethnic origin, political opinions, philosophical beliefs, religion, sect or other beliefs, appearance and dress, membership of associations, foundations or trade unions, health, sexual life, criminal convictions, security measures, biometric data and genetic data.</p>
             <p>Where a personal data breach involves such information, the controller must assess the security measures applicable to the relevant processing activities and the potential consequences of the disclosure.</p>
             <p>The additional measures prescribed by the Personal Data Protection Board in <a href="https://www.kvkk.gov.tr/Icerik/4110/2018-10" target="_blank" rel="noopener noreferrer">Decision No. 2018/10</a> for the processing of special categories of personal data must also be considered.</p>
             <p>Notifications submitted to affected individuals must distinguish between ordinary personal data and special categories of personal data, as required by Decision No. 2019/271.</p>
             <p>Although the general 72-hour notification deadline remains applicable, the sensitive nature of the information may materially affect the regulatory assessment and the measures necessary to mitigate potential harm.</p>
-            <h2 id="international-transfers">Data breaches involving international data transfers and foreign service providers</h2>
+            <h2 id="international-transfers">International transfers and foreign providers</h2>
             <p>International data breaches may involve information systems operated by foreign parent companies, external cloud providers, overseas service providers or other recipients of personal data.</p>
             <p>Where the affected processing activities involve international transfers, the controller must separately consider compliance with Article 9 of the KVKK.</p>
             <p>The existence of a valid international transfer mechanism does not remove the security obligations established under Article 12.</p>
@@ -254,7 +214,7 @@
             <p>The legal assessment should distinguish between the validity of the transfer mechanism, the security arrangements governing the transferred data and the notification obligations arising from the incident.</p>
             <p>International data processing agreements and standard contracts should be reviewed to determine the contractual responsibilities of the parties in relation to breach reporting, regulatory cooperation and subsequent remedial measures.</p>
             <p>Further information concerning international transfer requirements is available in our guide on <a href="cross-border-personal-data-transfers-turkey-kvkk.html">Cross-Border Personal Data Transfers in Türkiye</a>.</p>
-            <h2 id="response-plans">Mandatory data breach response plans under Turkish law</h2>
+            <h2 id="response-plans">Mandatory breach response plans</h2>
             <p>Decision No. 2019/10 requires data controllers to prepare a data breach response plan and review it periodically.</p>
             <p>The plan must address internal reporting arrangements, responsibility for statutory notifications and the allocation of responsibility for assessing the potential consequences of a breach.</p>
             <p>A legally appropriate response plan should establish clear procedures for:</p>
@@ -270,55 +230,47 @@
             </ul>
             <p>The allocation of responsibilities should reflect the organisation's actual corporate structure and processing arrangements.</p>
             <p>For international corporate groups, a global incident response policy should be reviewed against Turkish notification requirements. Centralised reporting arrangements must not prevent Turkish regulatory obligations from being fulfilled within the applicable deadlines.</p>
-            <h2 id="legal-assessment-and-response-following-a-personal-data-breach">Legal assessment and response following a personal data breach</h2>
+            <h2 id="legal-assessment-and-response-following-a-personal-data-breach">Legal assessment and breach response</h2>
             <p>A personal data breach requires coordination between the organisation's legal, information security, management and relevant operational functions.</p>
-            <p>The following framework reflects the principal regulatory and legal considerations arising during a breach response.</p>
-            <h3 id="response-framework">Personal Data Breach Response Framework</h3>
-            <div class="callout-box breach-response" aria-labelledby="response-framework">
-                <ol>
-                    <li><strong>Detection and containment.</strong> Establish the nature of the incident, restrict unauthorised access and preserve relevant evidence.</li>
-                    <li><strong>Legal classification.</strong> Determine whether Article 12(5) applies, identify the responsible controller and record the time of awareness.</li>
-                    <li><strong>Regulatory notification.</strong> Submit the prescribed notification without delay and within 72 hours.</li>
-                    <li><strong>Data subject communication.</strong> Identify affected individuals and provide the legally required information as soon as reasonably possible.</li>
-                    <li><strong>Investigation and remediation.</strong> Establish the cause, assess security deficiencies and implement appropriate corrective measures.</li>
-                    <li><strong>Documentation and regulatory follow-up.</strong> Maintain incident records and provide supplementary information to the Board where necessary.</li>
-                </ol>
-            </div>
+            <p id="response-framework">The principal regulatory and legal considerations during a breach response are:</p>
+            <ol>
+                <li><strong>Detection and containment.</strong> Establish the nature of the incident, restrict unauthorised access and preserve relevant evidence.</li>
+                <li><strong>Legal classification.</strong> Determine whether Article 12(5) applies, identify the responsible controller and record the time of awareness.</li>
+                <li><strong>Regulatory notification.</strong> Submit the prescribed notification without delay and within 72 hours.</li>
+                <li><strong>Data subject communication.</strong> Identify affected individuals and provide the legally required information as soon as reasonably possible.</li>
+                <li><strong>Investigation and remediation.</strong> Establish the cause, assess security deficiencies and implement appropriate corrective measures.</li>
+                <li><strong>Documentation and regulatory follow-up.</strong> Maintain incident records and provide supplementary information to the Board where necessary.</li>
+            </ol>
             <p>These activities may proceed concurrently. The completion of a technical investigation must not unnecessarily delay a required regulatory notification.</p>
             <p>Containment measures should be implemented promptly to prevent continuing unauthorised access or disclosure.</p>
             <p>Relevant electronic records, access logs, internal communications and technical findings should be preserved to support the investigation and any subsequent regulatory proceedings.</p>
             <p>The response should address both the immediate consequences of the breach and any underlying security deficiencies identified during the investigation.</p>
-            <h2 id="data-security-obligations-under-article-12-of-the-kvkk">Data security obligations under Article 12 of the KVKK</h2>
+            <h2 id="data-security-obligations-under-article-12-of-the-kvkk">Data security obligations under Article 12</h2>
             <p>Article 12(1) requires data controllers to implement the technical and administrative measures necessary to achieve an appropriate level of security.</p>
             <p>The statutory objectives are to prevent unlawful processing, prevent unlawful access and ensure the protection of personal data.</p>
             <p>Depending on the nature of the processing activities and the associated risks, appropriate security arrangements may include:</p>
-            <div class="breach-guide-table" role="region" aria-labelledby="data-security-obligations-under-article-12-of-the-kvkk" tabindex="0">
-                <table aria-labelledby="data-security-obligations-under-article-12-of-the-kvkk">
-                    <thead><tr><th scope="col">Security area</th><th scope="col">Relevant measures</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Access management</th><td>Appropriate access restrictions, authentication and periodic review of permissions</td></tr>
-                        <tr><th scope="row">Information security</th><td>Encryption, system protection and vulnerability management</td></tr>
-                        <tr><th scope="row">Monitoring</th><td>Security monitoring, logging and incident detection</td></tr>
-                        <tr><th scope="row">Personnel</th><td>Confidentiality arrangements, training and internal access controls</td></tr>
-                        <tr><th scope="row">Third-party processing</th><td>Assessment and supervision of external service providers</td></tr>
-                        <tr><th scope="row">Data retention</th><td>Appropriate retention periods and secure deletion procedures</td></tr>
-                        <tr><th scope="row">Business continuity</th><td>Secure backup and recovery arrangements</td></tr>
-                        <tr><th scope="row">Internal governance</th><td>Periodic audits and documented security responsibilities</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <ul>
+                <li><strong>Access management:</strong> appropriate access restrictions, authentication and periodic review of permissions.</li>
+                <li><strong>Information security:</strong> encryption, system protection and vulnerability management.</li>
+                <li><strong>Monitoring:</strong> security monitoring, logging and incident detection.</li>
+                <li><strong>Personnel:</strong> confidentiality arrangements, training and internal access controls.</li>
+                <li><strong>Third-party processing:</strong> assessment and supervision of external service providers.</li>
+                <li><strong>Data retention:</strong> appropriate retention periods and secure deletion procedures.</li>
+                <li><strong>Business continuity:</strong> secure backup and recovery arrangements.</li>
+                <li><strong>Internal governance:</strong> periodic audits and documented security responsibilities.</li>
+            </ul>
             <p>These measures must be assessed in accordance with the organisation's processing activities, technical environment and applicable regulatory requirements.</p>
             <p>Article 12(3) also requires controllers to conduct or arrange the audits necessary to ensure compliance with the Law.</p>
             <p>The occurrence of a data breach does not, by itself, conclusively establish that every relevant security obligation has been violated. The Board may examine whether the measures implemented before the incident were appropriate and sufficient.</p>
             <p>Corrective measures introduced after a breach may reduce continuing risks, but they do not retrospectively establish that the original security arrangements were adequate.</p>
-            <h2 id="data-breach-documentation-and-record-keeping-requirements">Data breach documentation and record-keeping requirements</h2>
+            <h2 id="data-breach-documentation-and-record-keeping-requirements">Breach documentation and record-keeping</h2>
             <p>Decision No. 2019/10 requires controllers to document personal data breaches, their consequences and the measures undertaken in response.</p>
             <p>These records must remain available for examination by the Personal Data Protection Board.</p>
             <p>Incident documentation should provide a reliable account of the circumstances relevant to the controller's legal obligations, including the chronology of the incident, the notification assessment and the corrective measures implemented.</p>
             <p>Records demonstrating compliance may include regulatory submissions, evidence of delivery, communications with affected individuals, technical investigation reports, management decisions and correspondence with relevant data processors.</p>
             <p>The documentation requirement is particularly important where the scope of the breach changes during the investigation or where information is submitted to the Board in stages.</p>
             <p>The records themselves must also be maintained in accordance with applicable confidentiality, access control and personal data retention requirements.</p>
-            <h2 id="can-the-personal-data-protection-board-publish-a-data-breach-notification">Can the Personal Data Protection Board publish a data breach notification?</h2>
+            <h2 id="can-the-personal-data-protection-board-publish-a-data-breach-notification">Can the Board publish a breach notification?</h2>
             <p>Article 12(5) authorises the Personal Data Protection Board to announce a personal data breach on its website or through another method considered appropriate where publication is necessary.</p>
             <p>The Authority publishes some breach notifications. Its <a href="https://www.kvkk.gov.tr/Icerik/8595/kamuoyu-duyurusu" target="_blank" rel="noopener noreferrer">publication notice</a> identifies factors including the affected individuals, the nature of the data, the manner of the breach and whether the controller notified those affected.</p>
             <p>Such announcements may contain information about the controller, the incident chronology, affected personal data categories and the potential number of affected individuals.</p>
@@ -326,7 +278,7 @@
             <p>A published breach announcement may precede the completion of the Board's investigation.</p>
             <p>Nevertheless, publication can have material commercial and reputational consequences for the affected organisation.</p>
             <p>Regulatory submissions and public communications should therefore remain factually consistent while appropriately distinguishing verified findings from matters that remain under investigation.</p>
-            <h2 id="administrative-fines">Administrative fines for personal data breaches in Türkiye</h2>
+            <h2 id="administrative-fines">Administrative fines for data breaches</h2>
             <p>Article 18(1)(b) of the KVKK establishes administrative fines for violations of the data security obligations prescribed under Article 12.</p>
             <p>These sanctions may concern deficiencies in technical and administrative security measures as well as failures to comply with applicable data breach notification requirements.</p>
             <p>The statutory fine amounts are subject to annual revaluation.</p>
@@ -344,7 +296,7 @@
             <p>A timely notification does not exempt the controller from potential sanctions arising from inadequate security measures.</p>
             <p>Similarly, the implementation of appropriate security measures does not remove a separate obligation to notify a qualifying breach.</p>
             <p>Under Article 18(3), as amended by <a href="https://resmigazete.gov.tr/eskiler/2024/03/20240312-1.htm" target="_blank" rel="noopener noreferrer">Law No. 7499</a>, administrative fines imposed by the Board may be challenged before the administrative courts.</p>
-            <h2 id="civil-liability">Civil liability arising from personal data breaches</h2>
+            <h2 id="civil-liability">Civil liability for data breaches</h2>
             <p>A personal data breach may give rise to civil compensation claims independently of any administrative sanctions imposed by the Personal Data Protection Board.</p>
             <p>Article 11(1)(ğ) of the KVKK recognises the right of data subjects to request compensation for damage resulting from unlawful processing of their personal data.</p>
             <p>Article 14(3) preserves compensation rights under general legal provisions.</p>
@@ -352,30 +304,19 @@
             <p>Potential claims may concern financial loss, infringement of personality rights and non-pecuniary damage, subject to the applicable statutory requirements.</p>
             <p>Compensation is not automatically payable solely because a personal data breach has occurred. The relevant legal basis and conditions for liability must be established.</p>
             <p>Contractual liability may also arise between data controllers, processors and commercial service providers where the breach results from a failure to comply with contractual data protection or information security obligations.</p>
-            <h2 id="criminal-liability-relating-to-personal-data-breaches">Criminal liability relating to personal data breaches</h2>
+            <h2 id="criminal-liability-relating-to-personal-data-breaches">Criminal liability for data breaches</h2>
             <p>Article 17 of the KVKK refers to Articles 135 to 140 of the Turkish Criminal Code No. 5237 concerning offences involving personal data.</p>
             <p>Depending on the circumstances, criminal liability may arise in connection with the unlawful recording, disclosure, transfer or acquisition of personal data.</p>
             <p>Other criminal provisions concerning information systems may also be relevant where a breach results from unlawful access or interference with computer systems.</p>
             <p>The occurrence of a personal data breach does not automatically establish criminal liability on the part of the controller, its directors or its employees.</p>
             <p>Criminal responsibility must be assessed independently according to the elements of the relevant offence and the conduct attributable to the individual concerned.</p>
             <p>Where the circumstances justify criminal proceedings, reporting the incident to prosecutorial authorities does not replace any notification required under Article 12(5) of the KVKK.</p>
-            <h2 id="gdpr-comparison">Differences between KVKK and GDPR data breach notification requirements</h2>
+            <h2 id="gdpr-comparison">KVKK and GDPR notification requirements</h2>
             <p>Although both Turkish and European data protection legislation establish a 72-hour regulatory notification framework, their statutory notification conditions are not identical.</p>
-            <div class="breach-guide-table breach-guide-table--comparison" role="region" aria-labelledby="gdpr-comparison" tabindex="0">
-                <table aria-labelledby="gdpr-comparison">
-                    <thead><tr><th scope="col">Legal requirement</th><th scope="col">Turkish KVKK</th><th scope="col">European GDPR</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Principal legal provision</th><td>Article 12(5)</td><td>Articles 33 and 34</td></tr>
-                        <tr><th scope="row">Regulatory notification deadline</th><td>Without delay and within 72 hours of awareness</td><td>Without undue delay and, where feasible, within 72 hours of awareness</td></tr>
-                        <tr><th scope="row">Notification trigger</th><td>Personal data unlawfully obtained by others</td><td>Personal data breach, unless unlikely to result in a risk to individuals' rights and freedoms</td></tr>
-                        <tr><th scope="row">Data subject notification</th><td>Required following identification of affected individuals, as soon as reasonably possible</td><td>Generally required where the breach is likely to result in a high risk to individuals' rights and freedoms, subject to exceptions</td></tr>
-                        <tr><th scope="row">Processor notification</th><td>Without delay</td><td>Without undue delay</td></tr>
-                        <tr><th scope="row">Phased regulatory notification</th><td>Permitted</td><td>Permitted</td></tr>
-                        <tr><th scope="row">Breach documentation</th><td>Required under Decision No. 2019/10</td><td>Required under Article 33(5)</td></tr>
-                        <tr><th scope="row">Regulatory publication</th><td>Board may publish the breach where necessary</td><td>Subject to the applicable European regulatory framework</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <p>The principal notification provisions are Article 12(5) of the KVKK and Articles 33 and 34 of the GDPR. Under the KVKK, the notification trigger concerns personal data unlawfully obtained by others. Under the GDPR, a personal data breach must be reported unless it is unlikely to result in a risk to individuals' rights and freedoms.</p>
+            <p>Turkish regulatory notification is required without delay and within 72 hours of awareness. The GDPR requires notification without undue delay and, where feasible, within 72 hours of awareness. Processors must notify the controller without delay under the Turkish framework and without undue delay under the GDPR.</p>
+            <p>Under the KVKK, affected individuals must be notified as soon as reasonably possible following their identification. Under the GDPR, notification to individuals is generally required where the breach is likely to result in a high risk to their rights and freedoms, subject to exceptions.</p>
+            <p>Both frameworks permit phased regulatory notification. Breach documentation is required under Decision No. 2019/10 in Türkiye and Article 33(5) of the GDPR. The Turkish Board may publish a breach where necessary; publication in Europe is subject to the applicable European regulatory framework.</p>
             <p>The <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">GDPR</a> establishes express risk-based exceptions to regulatory and data subject notification requirements.</p>
             <p>Article 12(5) of the KVKK and Decision No. 2019/10 do not contain equivalent general risk-based exemptions.</p>
             <p>Consequently, an organisation should not automatically apply its GDPR notification thresholds when determining whether notification is required in Türkiye.</p>
@@ -387,29 +328,24 @@
             <p>Contractual reporting obligations towards customers, insurers and commercial counterparties may also apply.</p>
             <p>The notification of a personal data breach to the Personal Data Protection Board does not necessarily satisfy these separate requirements.</p>
             <p>Organisations operating in regulated industries should identify the applicable sectoral notification framework before a security incident occurs.</p>
-            <h2 id="international-businesses">Data breach compliance requirements for international businesses operating in Türkiye</h2>
+            <h2 id="international-businesses">Compliance for international businesses</h2>
             <p>International businesses should ensure that their existing data protection and information security arrangements adequately address the specific requirements of Turkish law.</p>
             <p>The principal compliance areas include:</p>
-            <div class="breach-guide-table" role="region" aria-labelledby="international-businesses" tabindex="0">
-                <table aria-labelledby="international-businesses">
-                    <thead><tr><th scope="col">Compliance area</th><th scope="col">Relevant legal and organisational consideration</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Regulatory scope</th><td>Assessment of the applicability of Turkish data protection legislation</td></tr>
-                        <tr><th scope="row">Incident response policy</th><td>Alignment with Decision No. 2019/10</td></tr>
-                        <tr><th scope="row">Internal reporting</th><td>Procedures supporting timely escalation and assessment</td></tr>
-                        <tr><th scope="row">Data processor agreements</th><td>Immediate breach reporting and appropriate cooperation provisions</td></tr>
-                        <tr><th scope="row">International transfers</th><td>Compliance with Article 9 and applicable contractual safeguards</td></tr>
-                        <tr><th scope="row">Regulatory notifications</th><td>Procedures for submitting the prescribed notification form</td></tr>
-                        <tr><th scope="row">Data subject communications</th><td>Compliance with Decision No. 2019/271</td></tr>
-                        <tr><th scope="row">Record-keeping</th><td>Maintenance of breach documentation and supporting evidence</td></tr>
-                        <tr><th scope="row">Corporate governance</th><td>Clear allocation of legal and management responsibilities</td></tr>
-                        <tr><th scope="row">Security supervision</th><td>Periodic assessment of technical and administrative measures</td></tr>
-                        <tr><th scope="row">Sector-specific compliance</th><td>Identification of additional regulatory notification requirements</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <ol>
+                <li><strong>Regulatory scope:</strong> assessment of the applicability of Turkish data protection legislation.</li>
+                <li><strong>Incident response policy:</strong> alignment with Decision No. 2019/10.</li>
+                <li><strong>Internal reporting:</strong> procedures supporting timely escalation and assessment.</li>
+                <li><strong>Data processor agreements:</strong> immediate breach reporting and appropriate cooperation provisions.</li>
+                <li><strong>International transfers:</strong> compliance with Article 9 and applicable contractual safeguards.</li>
+                <li><strong>Regulatory notifications:</strong> procedures for submitting the prescribed notification form.</li>
+                <li><strong>Data subject communications:</strong> compliance with Decision No. 2019/271.</li>
+                <li><strong>Record-keeping:</strong> maintenance of breach documentation and supporting evidence.</li>
+                <li><strong>Corporate governance:</strong> clear allocation of legal and management responsibilities.</li>
+                <li><strong>Security supervision:</strong> periodic assessment of technical and administrative measures.</li>
+                <li><strong>Sector-specific compliance:</strong> identification of additional regulatory notification requirements.</li>
+            </ol>
             <p>A documented and periodically reviewed response framework supports compliance with Turkish notification requirements and facilitates coordination during international security incidents. Our team advises on <a href="compliance-data-protection-services-turkey.html#incidents">KVKK data breach notification and legal assistance</a>.</p>
-            <h2 id="faq">Frequently asked questions about personal data breaches in Türkiye</h2>
+            <h2 id="faq">Frequently asked questions</h2>
             <div class="faq-item">
                 <h3>How quickly must a personal data breach be reported in Türkiye?</h3>
                 <p>Under Decision No. 2019/10, a qualifying breach must be reported to the Personal Data Protection Board without delay and no later than 72 hours after the data controller becomes aware of it.</p>
@@ -458,7 +394,7 @@
                 <h3>Can administrative fines imposed by the Personal Data Protection Board be challenged?</h3>
                 <p>Yes. Administrative fines imposed by the Board may be challenged before the competent administrative courts under Article 18(3) of the KVKK.</p>
             </div>
-            <h2 id="legal-assistance">Legal assistance with KVKK compliance and personal data breaches in Türkiye</h2>
+            <h2 id="legal-assistance">Legal assistance with KVKK and data breaches</h2>
             <p>Turkish Trade Lawyers advises domestic and international businesses on Turkish data protection legislation, personal data breach notification requirements and regulatory enforcement proceedings.</p>
             <p>Our legal services include the assessment of notification obligations, preparation of regulatory submissions, review of data subject communications, assessment of data processor responsibilities and legal assistance during investigations conducted by the Personal Data Protection Board.</p>
             <p>We also assist businesses with the preparation and review of incident response policies, international data processing arrangements and contractual provisions governing information security responsibilities.</p>

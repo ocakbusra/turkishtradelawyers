@@ -1,7 +1,7 @@
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +31,7 @@ class NavigationParser(HTMLParser):
         self.language = None
         self.menu_depth = 0
         self.menu_links = []
+        self.guide_card_links = []
         self.footer_about_links = []
         self.current_link = None
 
@@ -46,6 +47,8 @@ class NavigationParser(HTMLParser):
             elif attrs.get("id") == "navMenu":
                 self.menu_depth = 1
         if tag == "a":
+            if "guide-card" in attrs.get("class", "").split():
+                self.guide_card_links.append(attrs.get("href", ""))
             self.current_link = [attrs.get("href"), [], bool(self.menu_depth)]
 
     def handle_data(self, data):
@@ -66,6 +69,26 @@ class NavigationParser(HTMLParser):
 
 
 class NavigationTests(unittest.TestCase):
+    def test_guide_cards_open_existing_files_from_local_previews(self):
+        checked = 0
+        for relative in ("guides.html", "zh/guides.html"):
+            page = ROOT / relative
+            parser = NavigationParser()
+            parser.feed(page.read_text(encoding="utf-8"))
+            for href in parser.guide_card_links:
+                with self.subTest(page=relative, href=href):
+                    self.assertTrue(href)
+                    self.assertFalse(href.startswith("/"), "Guide cards must work with file:// previews")
+                    local = urlparse(urljoin(page.as_uri(), href))
+                    self.assertEqual(local.scheme, "file")
+                    target = Path(unquote(local.path)).resolve()
+                    self.assertTrue(target.is_relative_to(ROOT))
+                    self.assertTrue(target.is_file(), f"Missing guide: {target}")
+                    online = urljoin(urljoin(SITE_URL, relative), href)
+                    self.assertEqual(online, urljoin(SITE_URL, target.relative_to(ROOT).as_posix()))
+                    checked += 1
+        self.assertGreaterEqual(checked, 200)
+
     def test_global_menu_destinations_on_every_page(self):
         checked = {"en": 0, "zh-CN": 0}
         for path in ROOT.rglob("*.html"):

@@ -73,14 +73,23 @@ New guide pages must preserve this structure and interaction pattern:
 No guide may contain clock time or time-of-day information anywhere, whether
 visible or hidden. This applies to guide cards, body copy, FAQs, translations,
 HTML attributes, Open Graph metadata, JSON-LD `datePublished`/`dateModified`,
-and article publication/modification metadata. Use calendar dates only. Every
-guide date value must be `YYYY-MM-DD`, including the visible date's `<time
-datetime>` attribute. Remove hours, minutes, seconds, AM/PM, timezone offsets
+and article publication/modification metadata. Use calendar dates only.
+Visible article publication and modification dates must use the English month
+name format `September 15,2026` (full month name, day, comma, year, with no space
+after the comma), never the numeric `2026-09-15` format. Apply this display
+format to article headers and guide cards. Machine-readable date values must
+remain `YYYY-MM-DD`, including `<time datetime>`, Open Graph metadata and
+JSON-LD `datePublished`/`dateModified`. Remove hours, minutes, seconds, AM/PM, timezone offsets
 and labels, and spelled-out times such as noon or midnight. When a source gives
 an hour-specific legal deadline, state its calendar date and tell readers to
 verify the operative deadline with the authority; do not reproduce the hour.
 Before publishing any new or edited guide, run `python3 check_guide_times.py`.
 The CI content check must pass before merging.
+
+Guide card links must also work when the Guides page is opened directly as a
+local file. Use document-relative URLs such as `exiting-turkish-investment.html`
+in both `guides.html` and `zh/guides.html`; do not use root-relative `/...` or
+`/zh/...` card URLs. Keep canonical and structured-data URLs absolute.
 
 ### Guide post-CTA structure (non-negotiable)
 

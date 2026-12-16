@@ -221,8 +221,11 @@ function initMobileNavigation() {
     });
 }
 
+// Resolve shared header assets from this script so local file previews and nested pages work.
+const SITE_ASSET_BASE_URL = new URL('../', document.currentScript.src);
+
 // The shared header menus are added after the static navigation.
-loadScriptOnce('/header-navigation.js', 'data-ttl-header-navigation');
+loadScriptOnce(new URL('header-navigation.js', SITE_ASSET_BASE_URL).href, 'data-ttl-header-navigation');
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initMobileNavigation, { once: true });
@@ -1614,7 +1617,7 @@ document.addEventListener('DOMContentLoaded', () => {
 (() => {
     if (document.querySelector('script[data-ttl-language-selector]')) return;
     const selectorScript = document.createElement('script');
-    selectorScript.src = '/language-selector.js?v=20261023';
+    selectorScript.src = new URL('language-selector.js?v=20261023', SITE_ASSET_BASE_URL).href;
     selectorScript.setAttribute('data-ttl-language-selector', 'true');
     document.head.appendChild(selectorScript);
 })();

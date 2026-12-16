@@ -28,6 +28,19 @@ class GuideTimeTests(unittest.TestCase):
             path.write_text('<time datetime="2026-11-30">November 30, 2026</time>')
             self.assertEqual(violations(path), [])
 
+    def test_english_guide_cards_require_the_display_format_and_a_valid_date(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'guides.html'
+            for value in ('2026-09-15', 'September 15, 2026', 'September 05,2026',
+                          'June 2026', 'February 30,2026'):
+                with self.subTest(value=value):
+                    path.write_text(f'<html lang="en"><span class="guide-card-date">{value}</span></html>')
+                    self.assertTrue(violations(path))
+            path.write_text('<html lang="en"><time class="guide-card-date" datetime="2026-09-15">September 15,2026</time></html>')
+            self.assertEqual(violations(path), [])
+            path.write_text('<html lang="zh-CN"><span class="guide-card-date">2026年9月15日</span></html>')
+            self.assertEqual(violations(path), [])
+
 
 if __name__ == '__main__':
     unittest.main()
