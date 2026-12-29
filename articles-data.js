@@ -45,7 +45,7 @@ window.TTL_ARTICLES = [
   },
   {
     "url": "natural-lemon-flavouring-claim-turkish-food-labels.html",
-    "title": "Using a Named Ingredient in a Natural Flavouring Claim on Turkish Food Labels",
+    "title": "How to Calculate and Substantiate the 95% Rule for Natural Flavourings in Türkiye",
     "description": "A biscuit recipe and its supplier specification show how to calculate the proven lemon share and identify what evidence Turkish label approval still requires.",
     "primaryExpertise": "Product Registration & Compliance",
     "relatedExpertise": [],

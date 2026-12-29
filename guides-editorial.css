@@ -1939,9 +1939,9 @@ body.ttl-editorial-article .article-content li {
 body.ttl-editorial-article .article-content h2 {
     font-family: var(--ed-font-sans);
     font-size: 1.45rem !important;
-    font-weight: 300 !important;
+    font-weight: 500 !important;
     letter-spacing: -0.02em;
-    color: #111827 !important;
+    color: var(--navy, #1E3A8A) !important;
     margin: 44px 0 16px !important;
     padding-top: 24px;
     padding-bottom: 0 !important;
@@ -1983,7 +1983,7 @@ body.ttl-editorial-article .article-content .faq-item + h2 {
 
 body.ttl-editorial-article .faq-item h3 {
     margin: 0 0 8px !important;
-    color: #111827 !important;
+    color: var(--navy, #1E3A8A) !important;
     font-weight: 500 !important;
     font-size: 1.0625rem !important;
     line-height: 1.45 !important;
@@ -1991,6 +1991,39 @@ body.ttl-editorial-article .faq-item h3 {
 
 body.ttl-editorial-article .faq-item p:last-child {
     margin-bottom: 0 !important;
+}
+
+body.ttl-editorial-article .responsive-table-scroll {
+    margin: 24px 0 32px !important;
+    padding-bottom: 4px;
+    overflow-x: auto;
+}
+
+body.ttl-editorial-article .responsive-table-scroll + p {
+    margin-top: 24px !important;
+}
+
+body.ttl-editorial-article .responsive-table-scroll table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 !important;
+}
+
+body.ttl-editorial-article .responsive-table-scroll th,
+body.ttl-editorial-article .responsive-table-scroll td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+    font-size: 0.94rem;
+}
+
+body.ttl-editorial-article .responsive-table-scroll th {
+    font-weight: 500;
+    color: #111827;
+    background: #f5f7fa;
+    border-top: 1px solid #e5e7eb;
 }
 
 body.ttl-editorial-article .article-tags {
@@ -2658,7 +2691,8 @@ body.ttl-editorial-monitor-issue .ed-monitor-issue-main {
     padding: 48px 0 72px;
 }
 
-body.ttl-editorial-monitor-issue .ed-monitor-issue-wrap {
+body.ttl-editorial-monitor-issue .ed-monitor-issue-wrap,
+body.ttl-editorial-monitor-issue .ed-articles-header-inner {
     max-width: 1120px;
     margin: 0 auto;
     padding: 0 40px;
@@ -3254,7 +3288,8 @@ body.ttl-editorial-monitor-issue .legal-disclaimer a {
 }
 
 @media (max-width: 768px) {
-    body.ttl-editorial-monitor-issue .ed-monitor-issue-wrap {
+    body.ttl-editorial-monitor-issue .ed-monitor-issue-wrap,
+    body.ttl-editorial-monitor-issue .ed-articles-header-inner {
         padding: 0 20px;
     }
     body.ttl-editorial-monitor-issue .card {
