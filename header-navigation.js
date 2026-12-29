@@ -30,19 +30,19 @@
         industriesAll: '查看全部行业',
         industriesMenu: '行业菜单',
         industriesItems: [
-            '农业', '汽车', '化工', '建筑施工', '食品生产',
-            '进出口', '保险', '物流与供应链', '机械', '医疗器械',
-            '可再生能源与环境', '零售', '软件即服务 (SaaS)',
-            '纺织', '批发'
+            '农业', '汽车', '建筑材料', '化工', '化妆品',
+            '电气与电子制造', '食品与饮料', '物流与供应链', '机械', '采矿与金属',
+            '制药', '塑料', '可再生能源与环境', '软件即服务 (SaaS)', '纺织'
         ],
         insightsEyebrow: '法律资源',
         insightsTitle: '阅读与观看',
         insightsMenu: '洞察菜单',
         insightsItems: ['法律文章', 'TTL 动态', '法律术语表', '视频资料库'],
         items: [
-            '商业合同', '合规与数据保护', '债务追收', '争议解决',
-            '劳动用工与人员流动', '工业外观设计保护', '国际贸易与海关', '专利与技术保护',
-            '房地产与商业租赁', '设立企业', '税务与贸易融资协调', '商标与品牌保护'
+            '商业合同', '公司设立', '数据保护与隐私', '债务追收',
+            '争议解决', '劳动用工与人员流动', '知识产权',
+            '国际贸易与海关', '市场准入', '产品注册与合规',
+            '房地产与商业租赁', '税务与贸易融资协调'
         ]
     } : {
         expertise: 'Expertise',
@@ -58,23 +58,22 @@
         industriesAll: 'View all industries',
         industriesMenu: 'Industries menu',
         industriesItems: [
-            'Agriculture', 'Automotive', 'Chemicals', 'Construction',
-            'Food Production', 'Import & Export', 'Insurance',
-            'Logistics & Supply Chain', 'Machinery', 'Medical Devices',
-            'Renewables & Environment', 'Retail', 'SaaS', 'Textiles',
-            'Wholesale'
+            'Agriculture', 'Automotive', 'Building Materials', 'Chemicals', 'Cosmetics',
+            'Electrical & Electronic Manufacturing', 'Food & Beverages', 'Logistics & Supply Chain', 'Machinery', 'Mining & Metals',
+            'Pharmaceuticals', 'Plastics', 'Renewables & Environment', 'SaaS', 'Textiles'
         ],
         insightsEyebrow: 'RESOURCES',
         insightsTitle: 'Explore our insights',
         insightsMenu: 'Insights menu',
         insightsItems: ['Legal Articles', 'TTL Monitor', 'Legal Glossary', 'Video Library'],
         items: [
-            'Commercial Contracts', 'Compliance and Data Protection',
-            'Debt Collection', 'Dispute Resolution', 'Employment and Mobility',
-            'Industrial Design Protection', 'International Trade and Customs',
-            'Patent & Technology Protection', 'Real Estate and Commercial Leases',
-            'Setup a Business', 'Tax and Trade Finance Coordination',
-            'Trademark & Brand Protection'
+            'Commercial Contracts', 'Company Formation',
+            'Data Protection & Privacy', 'Debt Collection',
+            'Dispute Resolution', 'Employment and Mobility',
+            'Intellectual Property', 'International Trade and Customs',
+            'Market Entry', 'Product Registration and Compliance',
+            'Real Estate and Commercial Leases',
+            'Tax and Trade Finance Coordination'
         ]
     };
     servicesLink.textContent = labels.expertise;
@@ -89,17 +88,17 @@
     servicesLink.parentElement.after(industriesItem);
     const paths = [
         'commercial-contract-services-turkey.html',
+        'company-formation-in-turkey.html',
         'compliance-data-protection-services-turkey.html',
         'debt-collection-in-turkey.html',
         'dispute-resolution-in-turkey.html',
         'employment-mobility-services-turkey.html',
-        'industrial-design-lawyer-turkey.html',
+        'intellectual-property-law-services-turkey.html',
         'international-trade-customs-services-turkey.html',
-        'services/patent-services-turkey.html',
+        'market-entry-services-turkey.html',
+        'product-registration-compliance-turkey.html',
         'real-estate-commercial-lease-services-turkey.html',
-        'setup-a-business-in-turkey.html',
-        'tax-trade-finance-services-turkey.html',
-        'services/trademark-lawyer-turkey.html'
+        'tax-trade-finance-services-turkey.html'
     ];
 
     const panel = document.createElement('div');
@@ -171,12 +170,11 @@
     const industriesGrid = document.createElement('div');
     industriesGrid.className = 'nav-services-grid';
     const industriesPaths = [
-        'agriculture.html', 'automotive.html', 'chemicals.html',
-        'construction.html', 'food-production.html', 'import-export.html',
-        'insurance.html', 'logistics-supply-chain.html', 'machinery.html',
-        'medical-devices.html', 'renewables-environment.html',
-        'retail.html', 'saas-law-firm-turkey.html', 'textiles.html',
-        'wholesale.html'
+        'agriculture.html', 'automotive.html', 'building-materials.html',
+        'chemicals.html', 'cosmetics.html', 'electrical-electronic-manufacturing.html',
+        'food-beverages.html', 'logistics-supply-chain.html', 'machinery.html',
+        'mining-metals.html', 'pharmaceuticals.html', 'plastics.html',
+        'renewables-environment.html', 'saas-law-firm-turkey.html', 'textiles.html'
     ];
     labels.industriesItems.forEach((name, index) => {
         const link = document.createElement('a');

@@ -28,9 +28,11 @@
     <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261202-nav-replay">
+    <link rel="stylesheet" href="homepage-editorial.css?v=20261228-select">
+    <link rel="stylesheet" href="guides-editorial.css?v=20261228-g8">
     <link rel="icon" href="logo-square.png" type="image/png">
     <link rel="canonical" href="https://www.turkishtradelawyers.com/glossary.html">
 
@@ -103,422 +105,71 @@
     }
     </script>
 
-    <style>
-        /* Glossary Specific Styles */
-        .glossary-hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1E3A8A 100%);
-            padding: 140px 0 80px;
-            position: relative;
-            overflow: hidden;
-        }
 
-        .glossary-hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            opacity: 0.5;
-        }
-
-        .glossary-hero-content {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .glossary-hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(0, 196, 180, 0.15);
-            color: #00C4B4;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            margin-bottom: 24px;
-            border: 1px solid rgba(0, 196, 180, 0.3);
-        }
-
-        .glossary-hero h1 {
-            color: #ffffff;
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            letter-spacing: -0.03em;
-        }
-
-        .glossary-hero p {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1.25rem;
-            line-height: 1.7;
-            margin-bottom: 40px;
-        }
-
-        /* Search Box */
-        .glossary-search-container {
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .glossary-search-input {
-            width: 100%;
-            padding: 20px 60px 20px 24px;
-            font-size: 1.1rem;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .glossary-search-input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .glossary-search-input:focus {
-            outline: none;
-            border-color: #00C4B4;
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .glossary-search-icon {
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 1.25rem;
-        }
-
-        /* Stats Bar */
-        .glossary-stats {
-            display: flex;
-            justify-content: center;
-            gap: 60px;
-            margin-top: 50px;
-            padding-top: 40px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .glossary-stat {
-            text-align: center;
-        }
-
-        .glossary-stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #00C4B4;
-            display: block;
-        }
-
-        .glossary-stat-label {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.6);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* Tag Filter Section */
-        .glossary-filter-section {
-            background: #F8FAFC;
-            padding: 40px 0;
-            border-bottom: 1px solid #E4E7EC;
-        }
-
-        .glossary-tags-wrapper {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-        }
-
-        .glossary-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            background: #ffffff;
-            border: 1px solid #E4E7EC;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #475467;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .glossary-tag:hover {
-            border-color: #2D4CC8;
-            color: #2D4CC8;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(45, 76, 200, 0.1);
-        }
-
-        .glossary-tag.active {
-            background: linear-gradient(135deg, #2D4CC8 0%, #1E3A8A 100%);
-            color: #ffffff;
-            border-color: transparent;
-        }
-
-        .glossary-tag i {
-            font-size: 0.85rem;
-        }
-
-        /* Main Glossary Grid */
-        .glossary-main {
-            padding: 80px 0;
-            background: #ffffff;
-        }
-
-        .glossary-alphabet-nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 50px;
-            padding: 20px;
-            background: #F8FAFC;
-            border-radius: 16px;
-        }
-
-        .alphabet-link {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            color: #475467;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .alphabet-link:hover,
-        .alphabet-link.active {
-            background: #2D4CC8;
-            color: #ffffff;
-        }
-
-        .alphabet-link.disabled {
-            color: #CBD5E1;
-            pointer-events: none;
-        }
-
-        /* Glossary Grid */
-        /* Glossary List */
-        .glossary-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .glossary-item {
-            background: #ffffff;
-            border-bottom: 1px solid #E4E7EC;
-            padding: 24px 0;
-            transition: background-color 0.2s ease;
-        }
-
-        .glossary-item:last-child {
-            border-bottom: none;
-        }
-
-        .glossary-term-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-        }
-
-        .glossary-term {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #1a2742;
-            margin: 0;
-        }
-
-        .glossary-term-tag {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #2D4CC8;
-            background: rgba(45, 76, 200, 0.1);
-            padding: 4px 10px;
-            border-radius: 20px;
-            text-transform: uppercase;
-        }
-
-        .glossary-definition p {
-            font-size: 1.05rem;
-            line-height: 1.6;
-            color: #475467;
-            margin-bottom: 8px;
-        }
-
-        .glossary-context {
-            font-size: 0.9rem !important;
-            color: #64748b !important;
-            margin-bottom: 0 !important;
-        }
-
-        /* Letter Sections */
-        .glossary-letter-section {
-            margin-bottom: 50px;
-        }
-
-        .glossary-letter-header {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 2px solid #E4E7EC;
-        }
-
-        .glossary-letter {
-            width: 56px;
-            height: 56px;
-            background: linear-gradient(135deg, #2D4CC8 0%, #1E3A8A 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .glossary-letter-count {
-            font-size: 0.9rem;
-            color: #475467;
-        }
-
-        /* No Results */
-        .glossary-no-results {
-            text-align: center;
-            padding: 60px 20px;
-            color: #475467;
-        }
-
-        .glossary-no-results i {
-            font-size: 3rem;
-            color: #CBD5E1;
-            margin-bottom: 20px;
-        }
-
-        /* Home Link CTA */
-        .glossary-home-cta {
-            background: linear-gradient(135deg, #F0F4FF 0%, #FFFFFF 100%);
-            padding: 60px 0;
-            text-align: center;
-        }
-
-        .glossary-home-cta h3 {
-            font-size: 1.75rem;
-            color: #1a2742;
-            margin-bottom: 16px;
-        }
-
-        .glossary-home-cta p {
-            color: #475467;
-            margin-bottom: 24px;
-        }
-
-        @media (max-width: 768px) {
-            .glossary-hero h1 {
-                font-size: 2.25rem;
-            }
-
-            .glossary-stats {
-                flex-direction: column;
-                gap: 24px;
-            }
-
-            .glossary-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
     <script async src="https://www.buffsend.com/forms/tracker.js" data-buffsend-site="site_XGR96yxc0fobgZxw-mylYrCzCuo"></script>
     <link rel="alternate" hreflang="en" href="https://www.turkishtradelawyers.com/glossary.html">
     <link rel="alternate" hreflang="zh-CN" href="https://www.turkishtradelawyers.com/zh/glossary.html">
 </head>
 
-<body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+<body class="ttl-editorial-home ttl-editorial-guides ttl-editorial-glossary" data-disable-auto-breadcrumb>
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
         <div class="nav-container">
             <a href="index.html#home" class="nav-logo">
-                <img src="logo.webp" alt="Turkish Trade Lawyers Logo" class="logo-icon">
+                <img src="logo.webp" srcset="logo-128.webp 128w, logo.webp 487w" sizes="28px"
+                    width="487" height="513" alt="Turkish Trade Lawyers" class="logo-icon">
                 <span class="logo-text">
                     <span class="logo-main">Turkish Trade Lawyers</span>
-                    <span class="logo-tagline">Legal Excellence in TÜRKİYE</span>
                 </span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
             <ul class="nav-menu" id="navMenu">
                 <li><a href="index.html#home" class="nav-link">Home</a></li>
-                <li><a href="index.html#about" class="nav-link">About</a></li>
-                <li><a href="index.html#why-us" class="nav-link">Why Us</a></li>
-                <li><a href="services.html" class="nav-link">Services</a></li>
-                <li><a href="ourexperts.html" class="nav-link">Our Experts</a></li>
-                <li><a href="guides.html" class="nav-link">Guides</a></li>
-                <!-- Glossary link removed and moved to Guides page -->
+                <li><a href="services.html" class="nav-link">Expertise</a></li>
+                <li><a href="ourexperts.html" class="nav-link">Our People</a></li>
+                <li><a href="guides.html" class="nav-link">Insights</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="glossary-hero">
-        <div class="container">
-            <div class="glossary-hero-content">
-                <span class="glossary-hero-badge">
-                    <i class="fas fa-book-open"></i>
-                    Legal Knowledge Base
-                </span>
-                <h1>Turkish Law Glossary</h1>
-                <p>Your comprehensive FAQ-based guide to Turkish business law. Find clear definitions and expert
-                    explanations for B2B legal terms, regulations, and procedures.</p>
-
-                <!-- Search Box -->
-                <div class="glossary-search-container">
-                    <input type="text" id="glossarySearch" class="glossary-search-input"
-                        placeholder="Search legal terms, questions, or topics...">
-                    <i class="fas fa-search glossary-search-icon"></i>
+    <header class="ed-guides-hero">
+        <div class="ed-container">
+            <div class="ed-guides-hero-grid">
+                <div>
+                    <span class="ed-eyebrow">Legal Knowledge Base</span>
+                    <h1>Turkish Law Glossary</h1>
+                    <p class="ed-guides-lead">Your comprehensive FAQ-based guide to Turkish business law. Find clear definitions and expert explanations for B2B legal terms, regulations, and procedures.</p>
                 </div>
 
-                <!-- Stats -->
-                <div class="glossary-stats">
-                    <div class="glossary-stat">
-                        <span class="glossary-stat-number">240</span>
-                        <span class="glossary-stat-label">Legal Terms</span>
+                <div class="ed-guides-utility">
+                    <div class="ed-glossary-stats">
+                        <div>
+                            <span class="ed-glossary-stat-num">240</span>
+                            <span class="ed-glossary-stat-lbl">Legal Terms</span>
+                        </div>
+                        <div>
+                            <span class="ed-glossary-stat-num">10</span>
+                            <span class="ed-glossary-stat-lbl">Categories</span>
+                        </div>
+                        <div>
+                            <span class="ed-glossary-stat-num">B2B</span>
+                            <span class="ed-glossary-stat-lbl">Focus</span>
+                        </div>
                     </div>
-                    <div class="glossary-stat">
-                        <span class="glossary-stat-number">10</span>
-                        <span class="glossary-stat-label">Categories</span>
-                    </div>
-                    <div class="glossary-stat">
-                        <span class="glossary-stat-number">B2B</span>
-                        <span class="glossary-stat-label">Focus</span>
+                    <div class="glossary-search-container">
+                        <label for="glossarySearch" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search legal terms, questions, or topics</label>
+                        <input type="text" id="glossarySearch" class="glossary-search-input"
+                            placeholder="Search legal terms, questions, or topics...">
+                        <i class="fas fa-search glossary-search-icon" aria-hidden="true"></i>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </header>
 
     <!-- Tag Filter Section -->
     <section class="glossary-filter-section">
@@ -560,6 +211,7 @@
             </div>
         </div>
     </section>
+
 
     <!-- Main Glossary Content -->
     <main class="glossary-main">
@@ -819,29 +471,153 @@
         </div>
     </main>
 
-    <!-- Home Link CTA -->
-    <section class="glossary-home-cta">
-        <div class="container">
-            <h3>Need Expert Legal Assistance?</h3>
-            <p>Our experienced attorneys are ready to help with your Turkish business law needs.</p>
-            <a href="index.html#contact" class="btn btn-primary-new">
-                Schedule a Consultation <i class="fas fa-arrow-right"></i>
+
+    <section class="glossary-home-cta" aria-labelledby="glossary-cta-heading">
+        <div class="ed-container ed-glossary-cta-inner">
+            <div>
+                <span class="ed-eyebrow">Advisory</span>
+                <h3 id="glossary-cta-heading">Need Expert Legal Assistance?</h3>
+                <p>Our experienced attorneys are ready to help with your Turkish business law needs.</p>
+            </div>
+            <a href="contact.html" class="ed-guides-monitor-btn">
+                <span>Schedule a Consultation</span>
+                <span aria-hidden="true">→</span>
             </a>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Turkish Trade Lawyers. All rights reserved. |
-                <a href="cookie-policy.html" style="color: rgba(255,255,255,0.7);">Cookie Policy</a> |
-                <a href="disclaimer.html" style="color: rgba(255,255,255,0.7);">Disclaimer</a> |
-                <a href="privacy-notice.html" style="color: rgba(255,255,255,0.7);">Privacy</a>
-            </p>
+    <footer class="ed-footer ed-footer-istanbul">
+        <div class="ed-footer-newsletter-band">
+            <div class="ed-container ed-footer-newsletter-inner">
+                <div class="ed-footer-newsletter-copy">
+                    <h3>Stay ahead on Turkish commercial law.</h3>
+                    <p>Monthly legal and regulatory briefings from the Official Gazette covering international trade, customs, corporate law and compliance in Türkiye.</p>
+                </div>
+                <form class="ed-footer-newsletter-form" action="https://formspree.io/f/mnneobaw" method="POST"
+                    data-conversion-form data-form-id="glossary-monitor">
+                    <input type="hidden" name="_subject" value="Turkish Trade Monitor Subscription">
+                    <div class="ed-footer-newsletter-row">
+                        <label for="footer-newsletter-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Corporate email address</label>
+                        <input type="email" id="footer-newsletter-email" name="email" class="ed-footer-newsletter-input"
+                            placeholder="Your corporate email" required>
+                        <button type="submit" class="ed-footer-newsletter-btn">Subscribe</button>
+                    </div>
+                    <p class="form-status ed-footer-form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+
+        <div class="ed-container ed-footer-main">
+            <div class="ed-footer-grid" role="navigation" aria-label="Footer navigation">
+                <div class="ed-footer-brand-col">
+                    <a href="index.html#home" class="ed-footer-logo">
+                        <img src="logo.webp" srcset="logo-128.webp 128w, logo.webp 487w" sizes="42px"
+                            width="487" height="513" loading="lazy" decoding="async"
+                            alt="Turkish Trade Lawyers">
+                        <span>Turkish Trade Lawyers</span>
+                    </a>
+                    <p class="ed-footer-desc">
+                        An Istanbul-based law firm advising international companies on Turkish commercial law, market entry, cross-border transactions, regulatory compliance and dispute resolution.
+                    </p>
+                    <address class="ed-footer-address">
+                        Eclipse Maslak Business, Anka Sk. No:5, C-22<br>
+                        Maslak, Sarıyer · Istanbul, Türkiye
+                    </address>
+                    <div class="ed-footer-social" aria-label="Social media">
+                        <a href="https://www.facebook.com/turkishtradelawyers/" target="_blank" rel="noopener noreferrer" class="ed-footer-social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.8V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3h2.6v8h3.4z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/turkish-trade-lawyers" target="_blank" rel="noopener noreferrer" class="ed-footer-social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6a1.9 1.9 0 110-3.8 1.9 1.9 0 010 3.8zM5.3 19.5V10h3.2v9.5H5.3zm5.2 0V10h3.1v1.3h.1c.4-.8 1.5-1.6 3.1-1.6 3.3 0 3.9 2.2 3.9 5v4.8h-3.2v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-3.2z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@TurkishTradeLawyers" target="_blank" rel="noopener noreferrer" class="ed-footer-social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 00-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 001.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 001.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ed-footer-nav-col">
+                    <div class="ed-footer-group">
+                        <h4>Expertise</h4>
+                        <ul>
+                            <li><a href="company-formation-in-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Company Formation</span></a></li>
+                            <li><a href="commercial-contract-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Commercial Contracts</span></a></li>
+                            <li><a href="international-trade-customs-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>International Trade &amp; Customs</span></a></li>
+                            <li><a href="compliance-data-protection-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Data Protection &amp; Privacy</span></a></li>
+                            <li><a href="dispute-resolution-in-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Dispute Resolution</span></a></li>
+                            <li><a href="debt-collection-in-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Debt Collection</span></a></li>
+                            <li><a href="employment-mobility-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Employment &amp; Mobility</span></a></li>
+                            <li><a href="tax-trade-finance-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Tax &amp; Trade Finance</span></a></li>
+                            <li><a href="real-estate-commercial-lease-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Real Estate &amp; Leases</span></a></li>
+                            <li><a href="services.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>View All Expertise</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="ed-footer-nav-col">
+                    <div class="ed-footer-group">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="index.html#home"><span class="ed-footer-dot" aria-hidden="true"></span><span>Home</span></a></li>
+                            <li><a href="services.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Expertise</span></a></li>
+                            <li><a href="industries.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Industries</span></a></li>
+                            <li><a href="regions.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Countries</span></a></li>
+                            <li><a href="ourexperts.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Our People</span></a></li>
+                            <li><a href="contact.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Contact</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ed-footer-group">
+                        <h4>Insights</h4>
+                        <ul>
+                            <li><a href="guides.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Legal Articles</span></a></li>
+                            <li><a href="monitor.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>TTL Monitor</span></a></li>
+                            <li><a href="glossary.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Legal Glossary</span></a></li>
+                            <li><a href="knowledge-base.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Video Library</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="ed-footer-contact-col">
+                    <h4>Contact</h4>
+                    <div class="ed-footer-contact-card">
+                        <p>Planning business operations, a commercial transaction or dispute resolution in Türkiye? Contact our Istanbul office.</p>
+                        <a href="contact.html" class="ed-footer-card-cta">
+                            <span>Contact Our Office</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <div class="ed-footer-card-links">
+                            <a href="mailto:hi@turkishtradelawyers.com" class="ed-footer-card-link">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                    <rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/>
+                                    <path d="M3 5.5l7 5 7-5"/>
+                                </svg>
+                                <span>hi@turkishtradelawyers.com</span>
+                            </a>
+                            <a href="tel:+908503046995" class="ed-footer-card-link">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                    <path d="M4.2 3.5h2.9l1.2 3.4-1.7 1.3a10.4 10.4 0 005.2 5.2l1.3-1.7 3.4 1.2v2.9c0 .9-.7 1.6-1.6 1.6C8.3 17.4 2.6 11.7 2.6 5.1c0-.9.7-1.6 1.6-1.6z"/>
+                                </svg>
+                                <span>+90 850 304 6995</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ed-footer-bottom">
+                <p>&copy; 2026 Turkish Trade Lawyers. All rights reserved.</p>
+                <div class="ed-footer-legal-links">
+                    <a href="privacy-notice.html">Privacy Notice</a>
+                    <a href="cookie-policy.html">Cookie Notice</a>
+                    <a href="disclaimer.html">Legal Disclaimer</a>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    
+    <script defer src="script.js?v=20261223-ourexperts-v11"></script>
+    <script defer src="homepage-editorial.js?v=20261228-dp3"></script>
     <script src="glossary/glossary-data.js"></script>
     <script src="glossary/glossary-app.js"></script>
 

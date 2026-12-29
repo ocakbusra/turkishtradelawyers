@@ -68,6 +68,36 @@ New guide pages must preserve this structure and interaction pattern:
    related articles, and source links. Do not create a materially different
    page shell or sidebar design without explicit approval.
 
+### Swiss editorial article aesthetic (approved standard)
+
+`turkish-joint-stock-company-contract-signing-authority.html` paired with
+`homepage-editorial.css` and `guides-editorial.css` (`body.ttl-editorial-article`)
+is the approved Swiss minimalist visual reference for article/guide pages:
+
+1. **Header & Footer:** Use the white editorial `.navbar` (`data-disable-auto-breadcrumb`)
+   and the global `.ed-footer.ed-footer-istanbul` with the newsletter band.
+2. **Hero Band & Image Placement:** Do not place an inline `<figure>` image inside
+   `<article>`. If the article has a hero image, place it behind the top title
+   in `.ed-article-hero-band` with a light natural dark-slate gradient scrim
+   (`linear-gradient(90deg, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.36) 58%, rgba(15, 23, 42, 0.20) 100%)`),
+   left-aligned white `h1`, and high-contrast white metadata.
+3. **Typography (`index.html` standard):** Load `Inter:wght@300;400;500;600;700`
+   (`--ed-font-sans`). Use `400` Regular `Inter` (`letter-spacing: -0.02em`) for
+   `h1` and `300` Light for `h2` (`border-top: 1px solid #e5e7eb`, suppressed
+   on `.faq-item + h2` to avoid double dividers), and crisp `400` Regular `#344054`
+   (`1rem`, `line-height: 1.75`) for body paragraphs and list items.
+4. **Sticky Sidebar Form (`COMPLIANCE SUPPORT`):** Use `#f5f7fa` stone surface,
+   sharp corners (`border-radius: 0`), a single medium-light `1px solid rgba(30, 58, 138, 0.45)`
+   left vertical accent border (no icons/emojis, no skyline SVG, no numbered
+   field prefixes), `#ffffff` bordered inputs, required `Privacy Notice` consent
+   checkbox, and `#1E3A8A` primary submit button.
+5. **Post-Article Cohesion:** Style `.advertising-article-wide-cta` with the same
+   `#f5f7fa` stone surface and `1px` left navy border (horizontal layout),
+   `.legal-disclaimer` as a quiet hairline notice, `.related-articles` as a
+   `3×2` open Swiss hairline grid (`FURTHER READING` eyebrow, no `::after`
+   bars), and `.sources-box` as `3` centered links on `#f5f7fa` cards without
+   inner rounded borders or `::after` bars.
+
 ### Guide publication dates
 
 No guide may contain clock time or time-of-day information anywhere, whether

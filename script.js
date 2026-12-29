@@ -188,7 +188,7 @@ function initFloatingWhatsAppButton() {
     whatsappButton.className = 'floating-whatsapp-button';
     whatsappButton.title = 'WhatsApp Business';
     whatsappButton.setAttribute('aria-label', 'Contact us on WhatsApp Business');
-    whatsappButton.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i>';
+    whatsappButton.innerHTML = '<svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.004 3C8.824 3 3 8.824 3 16.004c0 2.52.718 4.98 2.076 7.094L3.02 29l6.08-1.99A12.94 12.94 0 0 0 16.004 29C23.184 29 29 23.176 29 16.004 29 8.824 23.184 3 16.004 3zm0 23.62c-2.176 0-4.302-.636-6.122-1.832l-.438-.278-3.608 1.18 1.21-3.516-.296-.454a10.56 10.56 0 0 1-1.636-5.716c0-5.844 4.756-10.6 10.6-10.6 5.844 0 10.6 4.756 10.6 10.6 0 5.844-4.756 10.616-10.31 10.616zm5.816-7.932c-.318-.16-1.884-.93-2.176-1.036-.292-.106-.504-.16-.716.16-.212.318-.822 1.036-1.008 1.248-.186.212-.372.238-.69.08-.318-.16-1.344-.496-2.56-1.58-.946-.844-1.584-1.886-1.77-2.204-.186-.318-.02-.49.14-.648.144-.144.318-.372.478-.558.16-.186.212-.318.318-.53.106-.212.054-.398-.026-.558-.08-.16-.716-1.724-.982-2.362-.258-.622-.522-.538-.716-.548l-.61-.01c-.212 0-.558.08-.85.398-.292.318-1.114 1.088-1.114 2.652 0 1.564 1.14 3.076 1.3 3.288.16.212 2.244 3.428 5.436 4.806.76.328 1.352.524 1.814.67.762.242 1.456.208 2.004.126.612-.092 1.884-.77 2.15-1.514.266-.744.266-1.38.186-1.514-.08-.132-.292-.212-.61-.372z"/></svg>';
 
     document.body.appendChild(whatsappButton);
 }
@@ -225,7 +225,7 @@ function initMobileNavigation() {
 const SITE_ASSET_BASE_URL = new URL('./', document.currentScript.src);
 
 // The shared header menus are added after the static navigation.
-loadScriptOnce(new URL('header-navigation.js', SITE_ASSET_BASE_URL).href, 'data-ttl-header-navigation');
+loadScriptOnce(new URL('header-navigation.js?v=20261229-ip1', SITE_ASSET_BASE_URL).href, 'data-ttl-header-navigation');
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initMobileNavigation, { once: true });
@@ -276,18 +276,32 @@ function activateNavLink() {
 
 window.addEventListener('scroll', activateNavLink);
 
-// Navbar Shadow on Scroll
+// Navbar Shadow & Rothschild-style Scroll Behavior
 const navbar = document.getElementById('navbar');
+let lastNavbarScrollY = window.scrollY;
 
 function handleNavbarScroll() {
-    if (window.scrollY > 50) {
+    if (!navbar) return;
+    const currentY = window.scrollY;
+    if (currentY > 50) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
     }
+
+    if (document.body.classList.contains('ttl-editorial-home') || document.body.classList.contains('ttl-home-roths')) {
+        const hasOpenPanel = Boolean(navbar.querySelector('.nav-services.is-open, .nav-menu.active'));
+        if (currentY > 120 && currentY > lastNavbarScrollY && !hasOpenPanel) {
+            navbar.classList.add('navbar-hidden');
+        } else {
+            navbar.classList.remove('navbar-hidden');
+        }
+    }
+    lastNavbarScrollY = currentY;
 }
 
-window.addEventListener('scroll', handleNavbarScroll);
+window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+handleNavbarScroll();
 
 // Scroll Animation for Elements
 const observerOptions = {
@@ -527,12 +541,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Breadcrumb Injection (site-wide)
 document.addEventListener('DOMContentLoaded', () => {
-    const existingBreadcrumb = document.querySelector('nav.breadcrumb, .breadcrumb-nav, .breadcrumb-inline, nav.page-breadcrumb');
+    const existingBreadcrumb = document.querySelector('nav.breadcrumb, nav.ed-articles-breadcrumb, .ed-articles-breadcrumb, .breadcrumb-nav, .breadcrumb-inline, nav.page-breadcrumb');
     const path = (window.location && window.location.pathname) ? window.location.pathname : '';
     const fileName = path.split('/').filter(Boolean).pop() || '';
 
-    const isHome = fileName === '' || fileName === 'index.html';
-    if (isHome || existingBreadcrumb) {
+    const isHome = fileName === '' || fileName === 'index.html' || fileName === '404.html' || path === '/zh' || path === '/zh/';
+    const disableAutoBreadcrumb = document.body && document.body.hasAttribute('data-disable-auto-breadcrumb');
+    if (isHome || existingBreadcrumb || disableAutoBreadcrumb) {
         // Still ensure breadcrumb schema is present when breadcrumb markup exists.
         if (existingBreadcrumb) {
             tryAddBreadcrumbSchemaFromMarkup();

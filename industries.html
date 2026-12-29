@@ -10,7 +10,6 @@
     <meta name="author" content="Turkish Trade Lawyers">
     <title>Industries We Serve | Turkish Trade Lawyers</title>
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Industries We Serve - Turkish Trade Lawyers">
     <meta property="og:description"
@@ -19,20 +18,32 @@
     <meta property="og:site_name" content="Turkish Trade Lawyers">
     <meta property="og:image" content="https://www.turkishtradelawyers.com/logo-square.png">
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Industries We Serve - Turkish Trade Lawyers">
     <meta name="twitter:description"
         content="Expert legal counsel for businesses across 30+ industries operating in Turkey.">
     <meta name="twitter:image" content="https://www.turkishtradelawyers.com/logo-square.png">
 
-    <!-- Preconnect -->
+    <!-- Analytics scripts are loaded after cookie consent via script.js -->
+    <script>
+        window.TTL_ANALYTICS_ID = "G-9FX7T07VPM";
+        window.TTL_CLARITY_ID = "vv2a5uwdk0";
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.clarity = window.clarity || function () {
+            (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="logo-square.png" type="image/png">
+    <link rel="preload" as="image" href="images/industries-hero.webp?v=20261225-plaza" fetchpriority="high">
+    <link rel="stylesheet" href="styles.css?v=20261202-nav-replay">
+    <link rel="stylesheet" href="homepage-editorial.css?v=20261224-form">
+    <link rel="icon" href="images/logo-48x48.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo-square.png">
+    <meta name="theme-color" content="#1E3A8A">
     <link rel="canonical" href="https://www.turkishtradelawyers.com/industries.html">
 
     <!-- LegalService Schema -->
@@ -80,1212 +91,425 @@
     </script>
 
     <style>
-        /* Industries Page Styles */
-        .industries-hero {
-            background: linear-gradient(135deg, #F0F4FF 0%, #FFFFFF 50%, #F8FAFC 100%);
-            padding: 160px 20px 100px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .industries-hero::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -100px;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(45, 76, 200, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
-            border-radius: 50%;
-            z-index: 0;
-        }
-
-        .industries-hero::after {
-            content: '';
-            position: absolute;
-            bottom: -100px;
-            left: -100px;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(0, 196, 180, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
-            border-radius: 50%;
-            z-index: 0;
-        }
-
-        .industries-hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 850px;
-            margin: 0 auto;
-        }
-
-        .industries-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #E0E7FF 0%, #EEF2FF 100%);
-            color: #2D4CC8;
-            padding: 10px 20px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 28px;
-            border: 1px solid rgba(45, 76, 200, 0.1);
-        }
-
-        .industries-hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 28px;
-            letter-spacing: -0.03em;
-            color: #1a2742;
-            line-height: 1.1;
-        }
-
-        .industries-hero-text {
-            font-size: 1.2rem;
-            color: #475467;
-            line-height: 1.9;
-            max-width: 750px;
-            margin: 0 auto;
-        }
-
-        /* Industry Grid Section */
-        .industries-section {
-            padding: 80px 20px;
+        .ed-dir-section {
+            padding: 84px 0 96px;
             background: #ffffff;
         }
-
-        .industries-header {
-            text-align: center;
-            margin-bottom: 50px;
+        .ed-dir-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--ed-rule, #e5e7eb);
+            margin-bottom: 8px;
         }
-
-        .industries-header h2 {
-            font-size: 2.25rem;
-            font-weight: 700;
-            color: #1a2742;
-            margin-bottom: 16px;
+        .ed-dir-header-copy {
+            max-width: 620px;
         }
-
-        .industries-header h2::after {
-            content: '';
+        .ed-dir-header-copy p {
+            margin: 14px 0 0;
+            color: #475467;
+            font-size: 1.02rem;
+            line-height: 1.65;
+        }
+        .ed-dir-filter {
+            flex: 0 1 320px;
+            width: 100%;
+        }
+        .ed-dir-filter label {
             display: block;
-            width: 60px;
-            height: 4px;
-            background: linear-gradient(90deg, #2D4CC8, #00C4B4);
-            border-radius: 2px;
-            margin: 20px auto 0;
-        }
-
-        .industries-header p {
-            color: #475467;
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .industries-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 24px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .industry-card {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 24px;
-            background: #ffffff;
-            border-radius: 16px;
-            border: 1px solid #E4E7EC;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        }
-
-        .industry-card:hover {
-            background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
-            border-color: #2D4CC8;
-            transform: translateY(-4px);
-            box-shadow: 0 16px 32px -8px rgba(45, 76, 200, 0.15);
-        }
-
-        .industry-card-icon {
-            width: 52px;
-            height: 52px;
-            background: linear-gradient(135deg, #2D4CC8 0%, #1E3A8A 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .industry-card-icon i {
-            color: #ffffff;
-            font-size: 1.35rem;
-        }
-
-        .industry-card-content {
-            flex: 1;
-        }
-
-        .industry-card-name {
+            font-size: 0.72rem;
             font-weight: 600;
-            color: #1a2742;
-            font-size: 1.05rem;
-            margin-bottom: 4px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #667085;
+            margin-bottom: 8px;
         }
-
-        .industry-card-link {
-            font-size: 0.85rem;
-            color: #2D4CC8;
-            font-weight: 500;
+        .ed-dir-filter input {
+            width: 100%;
+            border: 0;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 10px 0;
+            font-family: var(--ed-font-sans, "Inter", sans-serif);
+            font-size: 0.96rem;
+            color: #111827;
+            background: transparent;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .ed-dir-filter input:focus {
+            border-bottom-color: var(--navy, #1E3A8A);
+        }
+        .ed-dir-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0 40px;
+        }
+        .ed-dir-empty {
+            display: none;
+            padding: 36px 0;
+            color: #667085;
+            font-size: 0.98rem;
+        }
+        .ed-dir-cta {
+            background: #f5f7fa;
+            border-top: 1px solid var(--ed-rule, #e5e7eb);
+            padding: 76px 0;
+        }
+        .ed-dir-cta-inner {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 6px;
+            justify-content: space-between;
+            gap: 28px 48px;
         }
-
-        .industry-card-link i {
-            transition: transform 0.3s ease;
+        .ed-dir-cta-copy {
+            max-width: 640px;
         }
-
-        .industry-card:hover .industry-card-link i {
-            transform: translateX(4px);
+        .ed-dir-cta-copy p {
+            margin: 14px 0 0;
+            color: #475467;
+            font-size: 1.02rem;
+            line-height: 1.65;
         }
-
-        /* CTA Section */
-        .industries-cta {
-            background: linear-gradient(135deg, #1E3A8A 0%, #2D4CC8 100%);
-            padding: 80px 20px;
-            text-align: center;
-        }
-
-        .industries-cta-content {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .industries-cta h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 16px;
-        }
-
-        .industries-cta p {
-            font-size: 1.1rem;
-            color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 32px;
-            line-height: 1.7;
-        }
-
-        .industries-cta .btn {
+        .ed-dir-cta-btn {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: #ffffff;
-            color: #1E3A8A;
-            padding: 16px 36px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
+            background: var(--navy, #1E3A8A);
+            color: #ffffff;
+            padding: 15px 28px;
+            font-size: 0.95rem;
+            font-weight: 500;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: background-color 0.2s ease;
         }
-
-        .industries-cta .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        .ed-dir-cta-btn:hover,
+        .ed-dir-cta-btn:focus-visible {
+            background: var(--navy-dark, #162c6b);
+            color: #ffffff;
         }
-
-        /* Footer */
-        .footer {
-            background: #1E3A8A;
+        @media (max-width: 960px) {
+            .ed-dir-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0 28px;
+            }
         }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .industries-hero {
-                padding: 140px 20px 60px;
+        @media (max-width: 640px) {
+            .ed-dir-section {
+                padding: 56px 0 64px;
             }
-
-            .industries-hero h1 {
-                font-size: 2.25rem;
-            }
-
-            .industries-header h2 {
-                font-size: 1.75rem;
-            }
-
-            .industries-grid {
+            .ed-dir-grid {
                 grid-template-columns: 1fr;
+            }
+            .ed-dir-cta {
+                padding: 56px 0;
             }
         }
     </style>
+
     <script async src="https://www.buffsend.com/forms/tracker.js" data-buffsend-site="site_XGR96yxc0fobgZxw-mylYrCzCuo"></script>
     <link rel="alternate" hreflang="en" href="https://www.turkishtradelawyers.com/industries.html">
     <link rel="alternate" hreflang="zh-CN" href="https://www.turkishtradelawyers.com/zh/industries.html">
 </head>
 
-<body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+<body class="ttl-editorial-home" data-disable-auto-breadcrumb>
+    <!-- Preserved Editorial Navigation Bar -->
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
         <div class="nav-container">
             <a href="index.html#home" class="nav-logo">
-                <img src="logo.webp" alt="Turkish Trade Lawyers Logo" class="logo-icon">
+                <img src="logo.webp" srcset="logo-128.webp 128w, logo.webp 487w" sizes="28px"
+                    width="487" height="513" alt="Turkish Trade Lawyers" class="logo-icon">
                 <span class="logo-text">
                     <span class="logo-main">Turkish Trade Lawyers</span>
-                    <span class="logo-tagline">Legal Excellence in TÜRKİYE</span>
                 </span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
             <ul class="nav-menu" id="navMenu">
                 <li><a href="index.html#home" class="nav-link">Home</a></li>
-                <li><a href="index.html#about" class="nav-link">About</a></li>
-                <li><a href="index.html#why-us" class="nav-link">Why Us</a></li>
-                <li><a href="services.html" class="nav-link">Services</a></li>
-                <li><a href="ourexperts.html" class="nav-link">Our Experts</a></li>
-                <li><a href="guides.html" class="nav-link">Guides</a></li>
-                <!-- Glossary link removed and moved to Guides page -->
+                <li><a href="services.html" class="nav-link">Expertise</a></li>
+                <li><a href="ourexperts.html" class="nav-link">Our People</a></li>
+                <li><a href="guides.html" class="nav-link">Insights</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="industries-hero">
-        <div class="industries-hero-content">
-            <div class="industries-badge">
-                <i class="fas fa-industry"></i>
-                Sector Expertise
+    <main id="main-content">
+        <!-- HERO -->
+        <section class="ed-ind-hero" style="background-color: #1a2742; background-image: url('images/industries-hero.webp?v=20261225-plaza');" aria-labelledby="industries-hero-title">
+            <div class="ed-container">
+                <span class="ed-eyebrow">Sector Expertise</span>
+                <h1 id="industries-hero-title" class="ed-ind-hero-title">Industries We Serve</h1>
+                <div class="ed-ind-hero-lead">
+                    <p>Our legal team provides specialized counsel across more than 30 industries. We understand the unique regulatory requirements, commercial practices, and legal challenges facing businesses in each sector operating in Turkey.</p>
+                </div>
             </div>
-            <h1>Industries We Serve</h1>
-            <p class="industries-hero-text">Our legal team provides specialized counsel across more than 30 industries.
-                We understand the unique regulatory requirements, commercial practices, and legal challenges facing
-                businesses in each sector operating in Turkey.</p>
-        </div>
-    </section>
+        </section>
 
-    <!-- Industries Grid -->
-    <section class="industries-section">
-        <div class="industries-header">
-            <h2>Select Your Industry</h2>
-            <p>Click on your industry to explore tailored legal solutions for regulatory compliance, commercial
-                transactions, and business operations in Turkey.</p>
-        </div>
-        <div class="industries-grid">
-            <a href="industries/accounting.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-calculator"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Accounting</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
+        <!-- INDUSTRIES DIRECTORY -->
+        <section class="ed-dir-section" aria-labelledby="industries-directory-heading">
+            <div class="ed-container">
+                <div class="ed-dir-header-row">
+                    <div class="ed-dir-header-copy">
+                        <span class="ed-eyebrow">Directory</span>
+                        <h2 id="industries-directory-heading" class="ed-section-heading">Select Your Industry</h2>
+                        <p>Click on your industry to explore tailored legal solutions for regulatory compliance, commercial transactions, and business operations in Turkey.</p>
+                    </div>
+                    <div class="ed-dir-filter">
+                        <label for="industry-filter-input">Filter industries</label>
+                        <input type="search" id="industry-filter-input" placeholder="Search by sector name..." autocomplete="off">
+                    </div>
                 </div>
-            </a>
-            <a href="industries/agriculture.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-seedling"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Agriculture</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/airlines-aviation.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-plane"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Airlines & Aviation</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/alternative-medicine.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-leaf"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Alternative Medicine</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/animation.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-film"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Animation</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/apparel-fashion.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-tshirt"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Apparel & Fashion</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/architecture-planning.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-drafting-compass"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Architecture & Planning</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/arts-crafts.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-palette"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Arts & Crafts</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/automotive.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-car"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Automotive</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/aviation-aerospace.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-rocket"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Aviation & Aerospace</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/banking.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-university"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Banking</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/biotechnology.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-dna"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Biotechnology</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/broadcast-media.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-broadcast-tower"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Broadcast Media</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/building-materials.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-cubes"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Building Materials</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/business-supplies-equipment.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-box"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Business Supplies & Equipment</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/capital-markets.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-chart-line"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Capital Markets</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/chemicals.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-flask"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Chemicals</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/civic-social-organization.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-users"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Civic & Social Organization</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/civil-engineering.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-hard-hat"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Civil Engineering</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/commercial-real-estate.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-building"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Commercial Real Estate</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/computer-network-security.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-shield-alt"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Computer & Network Security</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/computer-games.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-gamepad"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Computer Games</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/computer-hardware.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-microchip"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Computer Hardware</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/computer-networking.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-network-wired"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Computer Networking</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/computer-software.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-code"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Computer Software</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/construction.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-hammer"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Construction</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/consumer-electronics.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-tv"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Consumer Electronics</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/consumer-goods.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-shopping-cart"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Consumer Goods</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/consumer-services.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-concierge-bell"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Consumer Services</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/cosmetics.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-spa"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Cosmetics</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/dairy.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-cheese"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Dairy</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/defense-space.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-satellite"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Defense & Space</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/design.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-pencil-ruler"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Design</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/e-learning.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-laptop"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">E-Learning</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/education-management.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-graduation-cap"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Education Management</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/electrical-electronic-manufacturing.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-bolt"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Electrical/Electronic Manufacturing</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/entertainment.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-theater-masks"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Entertainment</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/environmental-services.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-recycle"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Environmental Services</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/events-services.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-calendar-alt"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Events Services</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/farming.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-tractor"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Farming</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/financial-services.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-coins"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Financial Services</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/fine-art.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-paint-brush"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Fine Art</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/fishery.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-fish"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Fishery</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/food-beverages.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-utensils"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Food & Beverages</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/food-production.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-industry"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Food Production</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/fund-raising.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-donate"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Fund-Raising</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/furniture.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-chair"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Furniture</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/glass-ceramics-concrete.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-square"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Glass, Ceramics & Concrete</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/graphic-design.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-pen-nib"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Graphic Design</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/health-wellness-fitness.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-heartbeat"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Health, Wellness & Fitness</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/higher-education.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-university"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Higher Education</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/hospital-health-care.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-hospital"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Hospital & Health Care</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/hospitality.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-hotel"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Hospitality</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/human-resources.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-user-tie"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Human Resources</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/import-export.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-ship"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Import & Export</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/industrial-automation.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-robot"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Industrial Automation</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/information-services.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-info-circle"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Information Services</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/information-technology-services.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-server"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Information Technology & Services</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/insurance.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-file-contract"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Insurance</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/international-affairs.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-globe"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">International Affairs</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/international-trade-development.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-handshake"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">International Trade & Development</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/internet.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-wifi"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Internet</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/investment-banking.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-briefcase"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Investment Banking</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/investment-management.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-chart-pie"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Investment Management</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/leisure-travel-tourism.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-suitcase"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Leisure, Travel & Tourism</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/logistics-supply-chain.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-truck-loading"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Logistics & Supply Chain</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/luxury-goods-jewelry.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-gem"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Luxury Goods & Jewelry</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/machinery.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-cogs"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Machinery</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/management-consulting.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Management Consulting</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/maritime.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-anchor"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Maritime</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/mechanical-industrial-engineering.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-tools"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Mechanical or Industrial Engineering</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/media-production.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-video"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Media Production</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/medical-devices.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-stethoscope"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Medical Devices</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/medical-practice.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-user-md"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Medical Practice</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/mental-health-care.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-brain"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Mental Health Care</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/military.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-medal"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Military</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/mining-metals.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-gem"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Mining & Metals</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/motion-pictures-film.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-film"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Motion Pictures & Film</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/museums-institutions.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-monument"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Museums & Institutions</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/music.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-music"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Music</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/nanotechnology.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-microscope"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Nanotechnology</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/newspapers.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-newspaper"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Newspapers</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/nonprofit-organization-management.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-hands-helping"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Nonprofit Organization Management</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/oil-energy.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-oil-can"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Oil & Energy</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/online-media.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-mouse-pointer"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Online Media</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/outsourcing-offshoring.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-globe-asia"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Outsourcing/Offshoring</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/package-freight-delivery.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-shipping-fast"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Package/Freight Delivery</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/packaging-containers.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-box-open"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Packaging & Containers</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/paper-forest-products.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-tree"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Paper & Forest Products</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/performing-arts.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-mask"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Performing Arts</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/pharmaceuticals.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-pills"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Pharmaceuticals</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/photography.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-camera"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Photography</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/plastics.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-cube"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Plastics</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/political-organization.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-vote-yea"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Political Organization</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/primary-secondary-education.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-school"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Primary/Secondary Education</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/printing.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-print"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Printing</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/professional-training-coaching.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-chalkboard"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Professional Training & Coaching</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/program-development.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-laptop-code"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Program Development</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/publishing.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-book"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Publishing</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/railroad-manufacture.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-train"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Railroad Manufacture</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/ranching.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-horse-head"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Ranching</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/real-estate.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-sign"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Real Estate</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/recreational-facilities-services.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-swimmer"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Recreational Facilities & Services</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/renewables-environment.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-solar-panel"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Renewables & Environment</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/restaurants.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-utensils"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Restaurants</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/retail.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-store"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Retail</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/saas-law-firm-turkey.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-cloud"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">SaaS</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/security-investigations.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-user-secret"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Security & Investigations</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/semiconductors.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-microchip"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Semiconductors</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/shipbuilding.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-ship"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Shipbuilding</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/sporting-goods.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-basketball-ball"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Sporting Goods</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/sports.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-running"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Sports</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/staffing-recruiting.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-users"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Staffing & Recruiting</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/supermarkets.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-shopping-basket"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Supermarkets</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/telecommunications.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-satellite-dish"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Telecommunications</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/textiles.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-tshirt"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Textiles</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/translation-localization.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-language"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Translation & Localization</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/transportation-trucking-railroad.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-truck-moving"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Transportation/Trucking/Railroad</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/utilities.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-water"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Utilities</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/venture-capital-private-equity.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-money-bill-wave"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Venture Capital & Private Equity</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/veterinary.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-paw"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Veterinary</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/warehousing.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-warehouse"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Warehousing</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/wholesale.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-boxes"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Wholesale</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/wine-spirits.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-wine-bottle"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Wine & Spirits</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-            <a href="industries/wireless.html" class="industry-card">
-                <div class="industry-card-icon"><i class="fas fa-broadcast-tower"></i></div>
-                <div class="industry-card-content">
-                    <div class="industry-card-name">Wireless</div>
-                    <span class="industry-card-link">Learn More <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
 
-        </div>
-    </section>
+                <div class="ed-dir-grid" id="industries-directory-grid">
+                    <a href="industries/accounting.html" class="ed-ind-related-link ed-dir-item" data-name="accounting &amp; professional services"><span>Accounting &amp; Professional Services</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/agriculture.html" class="ed-ind-related-link ed-dir-item" data-name="agriculture"><span>Agriculture</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/airlines-aviation.html" class="ed-ind-related-link ed-dir-item" data-name="airlines &amp; aviation"><span>Airlines &amp; Aviation</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/veterinary.html" class="ed-ind-related-link ed-dir-item" data-name="animal health &amp; veterinary products"><span>Animal Health &amp; Veterinary Products</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/apparel-fashion.html" class="ed-ind-related-link ed-dir-item" data-name="apparel &amp; fashion"><span>Apparel &amp; Fashion</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/architecture-planning.html" class="ed-ind-related-link ed-dir-item" data-name="architecture &amp; engineering"><span>Architecture &amp; Engineering</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/fine-art.html" class="ed-ind-related-link ed-dir-item" data-name="art &amp; cultural property"><span>Art &amp; Cultural Property</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/automotive.html" class="ed-ind-related-link ed-dir-item" data-name="automotive"><span>Automotive</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/aviation-aerospace.html" class="ed-ind-related-link ed-dir-item" data-name="aviation &amp; aerospace"><span>Aviation &amp; Aerospace</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/banking.html" class="ed-ind-related-link ed-dir-item" data-name="banking"><span>Banking</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/biotechnology.html" class="ed-ind-related-link ed-dir-item" data-name="biotechnology"><span>Biotechnology</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/building-materials.html" class="ed-ind-related-link ed-dir-item" data-name="building materials"><span>Building Materials</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/chemicals.html" class="ed-ind-related-link ed-dir-item" data-name="chemicals"><span>Chemicals</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/commercial-real-estate.html" class="ed-ind-related-link ed-dir-item" data-name="commercial real estate"><span>Commercial Real Estate</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/computer-network-security.html" class="ed-ind-related-link ed-dir-item" data-name="computer &amp; network security"><span>Computer &amp; Network Security</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/construction.html" class="ed-ind-related-link ed-dir-item" data-name="construction"><span>Construction</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/consumer-electronics.html" class="ed-ind-related-link ed-dir-item" data-name="consumer electronics"><span>Consumer Electronics</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/consumer-goods.html" class="ed-ind-related-link ed-dir-item" data-name="consumer goods"><span>Consumer Goods</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/cosmetics.html" class="ed-ind-related-link ed-dir-item" data-name="cosmetics"><span>Cosmetics</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/defense-space.html" class="ed-ind-related-link ed-dir-item" data-name="defence &amp; security"><span>Defence &amp; Security</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/design.html" class="ed-ind-related-link ed-dir-item" data-name="design &amp; creative industries"><span>Design &amp; Creative Industries</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/higher-education.html" class="ed-ind-related-link ed-dir-item" data-name="education &amp; training"><span>Education &amp; Training</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/electrical-electronic-manufacturing.html" class="ed-ind-related-link ed-dir-item" data-name="electronics manufacturing"><span>Electronics Manufacturing</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/environmental-services.html" class="ed-ind-related-link ed-dir-item" data-name="environmental services"><span>Environmental Services</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/events-services.html" class="ed-ind-related-link ed-dir-item" data-name="exhibitions &amp; events"><span>Exhibitions &amp; Events</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/motion-pictures-film.html" class="ed-ind-related-link ed-dir-item" data-name="film, media &amp; entertainment"><span>Film, Media &amp; Entertainment</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/financial-services.html" class="ed-ind-related-link ed-dir-item" data-name="financial services &amp; capital markets"><span>Financial Services &amp; Capital Markets</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/fishery.html" class="ed-ind-related-link ed-dir-item" data-name="fishery"><span>Fishery</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/food-beverages.html" class="ed-ind-related-link ed-dir-item" data-name="food &amp; beverages"><span>Food &amp; Beverages</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/food-production.html" class="ed-ind-related-link ed-dir-item" data-name="food production"><span>Food Production</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/health-wellness-fitness.html" class="ed-ind-related-link ed-dir-item" data-name="food supplements &amp; nutraceuticals"><span>Food Supplements &amp; Nutraceuticals</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/transportation-trucking-railroad.html" class="ed-ind-related-link ed-dir-item" data-name="freight &amp; transportation"><span>Freight &amp; Transportation</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/furniture.html" class="ed-ind-related-link ed-dir-item" data-name="furniture"><span>Furniture</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/computer-games.html" class="ed-ind-related-link ed-dir-item" data-name="gaming &amp; interactive entertainment"><span>Gaming &amp; Interactive Entertainment</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/hospital-health-care.html" class="ed-ind-related-link ed-dir-item" data-name="healthcare"><span>Healthcare</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/hospitality.html" class="ed-ind-related-link ed-dir-item" data-name="hospitality &amp; tourism"><span>Hospitality &amp; Tourism</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/import-export.html" class="ed-ind-related-link ed-dir-item" data-name="import &amp; export"><span>Import &amp; Export</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/industrial-automation.html" class="ed-ind-related-link ed-dir-item" data-name="industrial engineering &amp; automation"><span>Industrial Engineering &amp; Automation</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/insurance.html" class="ed-ind-related-link ed-dir-item" data-name="insurance"><span>Insurance</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/farming.html" class="ed-ind-related-link ed-dir-item" data-name="livestock &amp; animal nutrition"><span>Livestock &amp; Animal Nutrition</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/logistics-supply-chain.html" class="ed-ind-related-link ed-dir-item" data-name="logistics &amp; supply chain"><span>Logistics &amp; Supply Chain</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/luxury-goods-jewelry.html" class="ed-ind-related-link ed-dir-item" data-name="luxury goods &amp; jewelry"><span>Luxury Goods &amp; Jewelry</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/machinery.html" class="ed-ind-related-link ed-dir-item" data-name="machinery"><span>Machinery</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/maritime.html" class="ed-ind-related-link ed-dir-item" data-name="maritime"><span>Maritime</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/medical-devices.html" class="ed-ind-related-link ed-dir-item" data-name="medical devices"><span>Medical Devices</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/mining-metals.html" class="ed-ind-related-link ed-dir-item" data-name="mining &amp; metals"><span>Mining &amp; Metals</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/nanotechnology.html" class="ed-ind-related-link ed-dir-item" data-name="nanotechnology"><span>Nanotechnology</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/oil-energy.html" class="ed-ind-related-link ed-dir-item" data-name="oil &amp; energy"><span>Oil &amp; Energy</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/packaging-containers.html" class="ed-ind-related-link ed-dir-item" data-name="packaging &amp; containers"><span>Packaging &amp; Containers</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/paper-forest-products.html" class="ed-ind-related-link ed-dir-item" data-name="paper &amp; forest products"><span>Paper &amp; Forest Products</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/pharmaceuticals.html" class="ed-ind-related-link ed-dir-item" data-name="pharmaceuticals"><span>Pharmaceuticals</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/plastics.html" class="ed-ind-related-link ed-dir-item" data-name="plastics"><span>Plastics</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/publishing.html" class="ed-ind-related-link ed-dir-item" data-name="publishing &amp; digital media"><span>Publishing &amp; Digital Media</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/railroad-manufacture.html" class="ed-ind-related-link ed-dir-item" data-name="rail &amp; transport equipment"><span>Rail &amp; Transport Equipment</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/human-resources.html" class="ed-ind-related-link ed-dir-item" data-name="recruitment &amp; staffing"><span>Recruitment &amp; Staffing</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/renewables-environment.html" class="ed-ind-related-link ed-dir-item" data-name="renewables &amp; environment"><span>Renewables &amp; Environment</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/retail.html" class="ed-ind-related-link ed-dir-item" data-name="retail"><span>Retail</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/saas-law-firm-turkey.html" class="ed-ind-related-link ed-dir-item" data-name="saas"><span>SaaS</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/semiconductors.html" class="ed-ind-related-link ed-dir-item" data-name="semiconductors"><span>Semiconductors</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/shipbuilding.html" class="ed-ind-related-link ed-dir-item" data-name="shipbuilding"><span>Shipbuilding</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/information-technology-services.html" class="ed-ind-related-link ed-dir-item" data-name="software &amp; it services"><span>Software &amp; IT Services</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/sports.html" class="ed-ind-related-link ed-dir-item" data-name="sports"><span>Sports</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/telecommunications.html" class="ed-ind-related-link ed-dir-item" data-name="telecommunications"><span>Telecommunications</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/textiles.html" class="ed-ind-related-link ed-dir-item" data-name="textiles"><span>Textiles</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/utilities.html" class="ed-ind-related-link ed-dir-item" data-name="utilities"><span>Utilities</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/venture-capital-private-equity.html" class="ed-ind-related-link ed-dir-item" data-name="venture capital &amp; private equity"><span>Venture Capital &amp; Private Equity</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/warehousing.html" class="ed-ind-related-link ed-dir-item" data-name="warehousing &amp; distribution centres"><span>Warehousing &amp; Distribution Centres</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/wholesale.html" class="ed-ind-related-link ed-dir-item" data-name="wholesale"><span>Wholesale</span><span aria-hidden="true">↗</span></a>
+                    <a href="industries/wine-spirits.html" class="ed-ind-related-link ed-dir-item" data-name="wine &amp; spirits"><span>Wine &amp; Spirits</span><span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="ed-dir-empty" id="industries-filter-empty" role="status" aria-live="polite">No matching industry found. Please contact our office to discuss your sector.</p>
+            </div>
+        </section>
 
-    <!-- CTA Section -->
-    <section class="industries-cta">
-        <div class="industries-cta-content">
-            <h2>Don't See Your Industry Listed?</h2>
-            <p>Our legal expertise extends beyond the industries shown above. Contact us to discuss how we can support
-                your specific business operations in Turkey.</p>
-            <a href="index.html#contact" class="btn">
-                Schedule a Consultation <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-    </section>
+        <!-- CONSULTATION CTA -->
+        <section class="ed-dir-cta" aria-labelledby="industries-cta-heading">
+            <div class="ed-container ed-dir-cta-inner">
+                <div class="ed-dir-cta-copy">
+                    <span class="ed-eyebrow">Consultation</span>
+                    <h2 id="industries-cta-heading" class="ed-section-heading">Don't See Your Industry Listed?</h2>
+                    <p>Our legal expertise extends beyond the industries shown above. Contact us to discuss how we can support your specific business operations in Turkey.</p>
+                </div>
+                <a href="index.html#contact" class="ed-dir-cta-btn">
+                    <span>Schedule a Consultation</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Turkish Trade Lawyers. All rights reserved. |
-                <a href="cookie-policy.html" style="color: rgba(255,255,255,0.7);">Cookie Policy</a> |
-                <a href="disclaimer.html" style="color: rgba(255,255,255,0.7);">Disclaimer</a> |
-                <a href="privacy-notice.html" style="color: rgba(255,255,255,0.7);">Privacy</a>
-            </p>
+    <!-- APPROVED ISTANBUL FOOTER -->
+    <footer class="ed-footer ed-footer-istanbul">
+        <div class="ed-footer-newsletter-band">
+            <div class="ed-container ed-footer-newsletter-inner">
+                <div class="ed-footer-newsletter-copy">
+                    <h3>Stay ahead on Turkish commercial law.</h3>
+                    <p>Monthly legal and regulatory briefings from the Official Gazette covering international trade, customs, corporate law and compliance in Türkiye.</p>
+                </div>
+                <form class="ed-footer-newsletter-form" action="https://formspree.io/f/mnneobaw" method="POST"
+                    data-conversion-form data-form-id="industries-index-monitor">
+                    <input type="hidden" name="_subject" value="Turkish Trade Monitor Subscription">
+                    <div class="ed-footer-newsletter-row">
+                        <label for="footer-newsletter-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Corporate email address</label>
+                        <input type="email" id="footer-newsletter-email" name="email" class="ed-footer-newsletter-input"
+                            placeholder="Your corporate email" required>
+                        <button type="submit" class="ed-footer-newsletter-btn">Subscribe</button>
+                    </div>
+                    <p class="form-status ed-footer-form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+
+        <div class="ed-container ed-footer-main">
+            <div class="ed-footer-grid" role="navigation" aria-label="Footer navigation">
+                <div class="ed-footer-brand-col">
+                    <a href="index.html#home" class="ed-footer-logo">
+                        <img src="logo.webp" srcset="logo-128.webp 128w, logo.webp 487w" sizes="42px"
+                            width="487" height="513" loading="lazy" decoding="async"
+                            alt="Turkish Trade Lawyers">
+                        <span>Turkish Trade Lawyers</span>
+                    </a>
+                    <p class="ed-footer-desc">
+                        An Istanbul-based law firm advising international companies on Turkish commercial law, market entry, cross-border transactions, regulatory compliance and dispute resolution.
+                    </p>
+                    <address class="ed-footer-address">
+                        Eclipse Maslak Business, Anka Sk. No:5, C-22<br>
+                        Maslak, Sarıyer · Istanbul, Türkiye
+                    </address>
+                    <div class="ed-footer-social" aria-label="Social media">
+                        <a href="https://www.facebook.com/turkishtradelawyers/" target="_blank" rel="noopener noreferrer" class="ed-footer-social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.8V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3h2.6v8h3.4z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/turkish-trade-lawyers" target="_blank" rel="noopener noreferrer" class="ed-footer-social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6a1.9 1.9 0 110-3.8 1.9 1.9 0 010 3.8zM5.3 19.5V10h3.2v9.5H5.3zm5.2 0V10h3.1v1.3h.1c.4-.8 1.5-1.6 3.1-1.6 3.3 0 3.9 2.2 3.9 5v4.8h-3.2v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-3.2z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@TurkishTradeLawyers" target="_blank" rel="noopener noreferrer" class="ed-footer-social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 00-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 001.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 001.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ed-footer-nav-col">
+                    <div class="ed-footer-group">
+                        <h4>Expertise</h4>
+                        <ul>
+                            <li><a href="company-formation-in-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Company Formation</span></a></li>
+                            <li><a href="commercial-contract-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Commercial Contracts</span></a></li>
+                            <li><a href="international-trade-customs-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>International Trade &amp; Customs</span></a></li>
+                            <li><a href="compliance-data-protection-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Data Protection &amp; Privacy</span></a></li>
+                            <li><a href="dispute-resolution-in-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Dispute Resolution</span></a></li>
+                            <li><a href="debt-collection-in-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Debt Collection</span></a></li>
+                            <li><a href="employment-mobility-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Employment &amp; Mobility</span></a></li>
+                            <li><a href="tax-trade-finance-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Tax &amp; Trade Finance</span></a></li>
+                            <li><a href="real-estate-commercial-lease-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Real Estate &amp; Leases</span></a></li>
+                            <li><a href="services.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>View All Expertise</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="ed-footer-nav-col">
+                    <div class="ed-footer-group">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="index.html#home"><span class="ed-footer-dot" aria-hidden="true"></span><span>Home</span></a></li>
+                            <li><a href="services.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Expertise</span></a></li>
+                            <li><a href="industries.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Industries</span></a></li>
+                            <li><a href="regions.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Countries</span></a></li>
+                            <li><a href="ourexperts.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Our People</span></a></li>
+                            <li><a href="contact.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Contact</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ed-footer-group">
+                        <h4>Insights</h4>
+                        <ul>
+                            <li><a href="guides.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Legal Articles</span></a></li>
+                            <li><a href="monitor.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>TTL Monitor</span></a></li>
+                            <li><a href="glossary.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Legal Glossary</span></a></li>
+                            <li><a href="knowledge-base.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Video Library</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="ed-footer-contact-col">
+                    <h4>Contact</h4>
+                    <div class="ed-footer-contact-card">
+                        <p>Planning business operations, a commercial transaction or dispute resolution in Türkiye? Contact our Istanbul office.</p>
+                        <a href="contact.html" class="ed-footer-card-cta">
+                            <span>Contact Our Office</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <div class="ed-footer-card-links">
+                            <a href="mailto:hi@turkishtradelawyers.com" class="ed-footer-card-link">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                    <rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/>
+                                    <path d="M3 5.5l7 5 7-5"/>
+                                </svg>
+                                <span>hi@turkishtradelawyers.com</span>
+                            </a>
+                            <a href="tel:+908503046995" class="ed-footer-card-link">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                    <path d="M4.2 3.5h2.9l1.2 3.4-1.7 1.3a10.4 10.4 0 005.2 5.2l1.3-1.7 3.4 1.2v2.9c0 .9-.7 1.6-1.6 1.6C8.3 17.4 2.6 11.7 2.6 5.1c0-.9.7-1.6 1.6-1.6z"/>
+                                </svg>
+                                <span>+90 850 304 6995</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ed-footer-bottom">
+                <p>&copy; 2026 Turkish Trade Lawyers. All rights reserved.</p>
+                <div class="ed-footer-legal-links">
+                    <a href="privacy-notice.html">Privacy Notice</a>
+                    <a href="cookie-policy.html">Cookie Notice</a>
+                    <a href="disclaimer.html">Legal Disclaimer</a>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script defer src="script.js?v=20261223-ourexperts-v11"></script>
+    <script defer src="homepage-editorial.js?v=20261224-scroll"></script>
+    <script>
+        (function () {
+            var input = document.getElementById("industry-filter-input");
+            var grid = document.getElementById("industries-directory-grid");
+            var empty = document.getElementById("industries-filter-empty");
+            if (!input || !grid) return;
+            var items = Array.prototype.slice.call(grid.querySelectorAll(".ed-dir-item"));
+            input.addEventListener("input", function () {
+                var q = input.value.trim().toLowerCase();
+                var visible = 0;
+                items.forEach(function (el) {
+                    var match = !q || el.getAttribute("data-name").indexOf(q) !== -1;
+                    el.style.display = match ? "" : "none";
+                    if (match) visible++;
+                });
+                if (empty) empty.style.display = visible === 0 ? "block" : "none";
+            });
+        })();
+    </script>
 
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
@@ -1298,9 +522,9 @@
         (function () {
             var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
             s1.async = true;
-            s1.src = 'https://embed.tawk.to/6943c0ff63447e19862c286a/default';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
+            s1.src = "https://embed.tawk.to/6943c0ff63447e19862c286a/default";
+            s1.charset = "UTF-8";
+            s1.setAttribute("crossorigin", "*");
             s0.parentNode.insertBefore(s1, s0);
         })();
     </script>

@@ -22,9 +22,6 @@
 <!-- Fonts & Styles -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<link href="/styles.css?v=20260721-conversion2" rel="stylesheet"/>
 <link href="/logo-square.png" rel="icon" type="image/png"/>
 <link href="https://www.turkishtradelawyers.com/zh/glossary/limited-sirket.html" rel="canonical"/>
 <!-- FAQ Schema -->
@@ -66,444 +63,47 @@
         }
     ]
 }</script>
-<style>
-        .glossary-page-hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1E3A8A 100%);
-            padding: 140px 0 60px;
-            position: relative;
-        }
-
-        .glossary-page-hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        .glossary-page-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .page-breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 24px;
-            font-size: 0.9rem;
-        }
-
-        .page-breadcrumb a {
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
-        }
-
-        .page-breadcrumb a:hover {
-            color: #2D4CC8;
-        }
-
-        .page-breadcrumb .separator {
-            color: rgba(255,255,255,0.4);
-        }
-
-        .page-breadcrumb .current {
-            color: #ffffff;
-        }
-
-        .page-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(45, 76, 200, 0.1);
-            color: #2D4CC8;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-right: 8px;
-            margin-bottom: 8px;
-            text-decoration: none;
-            border: 1px solid rgba(45, 76, 200, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .page-tag:hover {
-            background: rgba(45, 76, 200, 0.15);
-        }
-
-        .page-title {
-            color: #ffffff;
-            font-size: 2.75rem;
-            font-weight: 800;
-            margin: 16px 0;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-        }
-
-        .page-question {
-            color: rgba(255,255,255,0.85);
-            font-size: 1.25rem;
-            font-style: italic;
-            line-height: 1.6;
-            max-width: 800px;
-        }
-
-        /* Main Content */
-        .glossary-page-main {
-            padding: 60px 0 80px;
-            background: #ffffff;
-        }
-
-        .glossary-article {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .glossary-answer-box {
-            background: linear-gradient(135deg, #F0F4FF 0%, #ffffff 100%);
-            border: 1px solid #E0E7FF;
-            border-radius: 16px;
-            padding: 32px;
-            margin-bottom: 40px;
-        }
-
-        .glossary-answer-box h2 {
-            font-size: 1.1rem;
-            color: #2D4CC8;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .glossary-answer-box p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #1a2742;
-        }
-
-        .glossary-details h3 {
-            font-size: 1.5rem;
-            color: #1a2742;
-            margin: 40px 0 20px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid #E4E7EC;
-        }
-
-        .glossary-details h3:first-child {
-            margin-top: 0;
-        }
-
-        .glossary-details p {
-            font-size: 1.05rem;
-            line-height: 1.8;
-            color: #475467;
-            margin-bottom: 20px;
-        }
-
-        .glossary-details ul, .glossary-details ol {
-            margin: 20px 0;
-            padding-left: 24px;
-        }
-
-        .glossary-details li {
-            font-size: 1.05rem;
-            line-height: 1.8;
-            color: #475467;
-            margin-bottom: 12px;
-        }
-
-        .glossary-details li strong {
-            color: #1a2742;
-        }
-
-        /* Key Points Box */
-        .key-points-box {
-            background: #F8FAFC;
-            border-left: 4px solid #2D4CC8;
-            border-radius: 0 12px 12px 0;
-            padding: 24px;
-            margin: 32px 0;
-        }
-
-        .key-points-box h4 {
-            color: #1a2742;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .key-points-box ul {
-            margin: 0;
-            padding-left: 20px;
-        }
-
-        /* Related Section */
-        .glossary-related {
-            margin-top: 60px;
-            padding-top: 40px;
-            border-top: 1px solid #E4E7EC;
-        }
-
-        .glossary-related h3 {
-            font-size: 1.5rem;
-            color: #1a2742;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .related-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .related-card {
-            background: #F8FAFC;
-            border: 1px solid #E4E7EC;
-            border-radius: 12px;
-            padding: 20px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .related-card:hover {
-            transform: translateY(-4px);
-            border-color: #2D4CC8;
-            box-shadow: 0 12px 24px rgba(45, 76, 200, 0.1);
-        }
-
-        .related-tag {
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            color: #2D4CC8;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-
-        .related-card h4 {
-            font-size: 1rem;
-            color: #1a2742;
-            margin-bottom: 8px;
-            line-height: 1.4;
-        }
-
-        .related-link {
-            font-size: 0.85rem;
-            color: #2D4CC8;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .related-link i {
-            transition: transform 0.3s ease;
-        }
-
-        .related-card:hover .related-link i {
-            transform: translateX(4px);
-        }
-
-        /* CTA Box */
-        .glossary-cta {
-            background: linear-gradient(135deg, #1E3A8A 0%, #2D4CC8 100%);
-            border-radius: 16px;
-            padding: 40px;
-            margin-top: 50px;
-            text-align: center;
-        }
-
-        .glossary-cta h3 {
-            color: #ffffff;
-            font-size: 1.5rem;
-            margin-bottom: 12px;
-        }
-
-        .glossary-cta p {
-            color: rgba(255,255,255,0.8);
-            margin-bottom: 24px;
-        }
-
-        .glossary-cta .btn {
-            background: #ffffff;
-            color: #1E3A8A;
-            padding: 14px 32px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .glossary-cta .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        }
-
-        /* Back to Glossary */
-        .back-to-glossary {
-            margin-top: 40px;
-            text-align: center;
-        }
-
-        .back-to-glossary a {
-            color: #2D4CC8;
-            font-weight: 500;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .back-to-glossary a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 768px) {
-            .page-title {
-                font-size: 2rem;
-            }
-
-            .related-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .page-title,
-        .glossary-answer-box h2,
-        .glossary-details h3,
-        .key-points-box h4,
-        .glossary-related h3,
-        .related-card h4 {
-            text-transform: capitalize;
-        }
-
-        /* UI Overhaul CSS Additions */
-        .ui-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin: 24px 0; }
-        .ui-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 24px 0; }
-        .ui-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 24px 0; }
-
-        @media (max-width: 640px) {
-            .ui-grid-2,
-            .ui-grid-3,
-            .ui-grid-4 {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .ui-grid-2 > *,
-            .ui-grid-3 > *,
-            .ui-grid-4 > * {
-                min-width: 0;
-            }
-        }
-
-        .ui-card { background: #ffffff; border: 1px solid #E4E7EC; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .ui-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(45, 76, 200, 0.08); border-color: #2D4CC8; }
-        .ui-card-title { color: #1E3A8A; font-size: 1.15rem; margin-top: 0; margin-bottom: 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-
-        .ui-alert-warning { background: rgba(45, 76, 200, 0.04); border-left: 4px solid #2D4CC8; padding: 20px; border-radius: 0 12px 12px 0; margin: 24px 0; }
-        .ui-alert-success { background: #F0F4FF; border-left: 4px solid #2D4CC8; padding: 20px; border-radius: 0 12px 12px 0; margin: 24px 0; }
-        .ui-alert-info { background: #EFF6FF; border-left: 4px solid #3B82F6; padding: 20px; border-radius: 0 12px 12px 0; margin: 24px 0; }
-        .ui-alert-title { font-weight: 700; margin-bottom: 8px; margin-top: 0; display: flex; align-items: center; gap: 8px; }
-        .ui-alert-warning .ui-alert-title { color: #1E3A8A; }
-        .ui-alert-success .ui-alert-title { color: #1E3A8A; }
-        .ui-alert-info .ui-alert-title { color: #1E40AF; }
-        .ui-alert-text { margin: 0; color: #1a2742; line-height: 1.6; }
-
-        .ui-process-timeline { border-left: 2px solid #E0E7FF; padding-left: 24px; margin: 32px 0 32px 12px; position: relative; }
-        .ui-process-step { position: relative; margin-bottom: 32px; }
-        .ui-process-step:last-child { margin-bottom: 0; }
-        .ui-process-step::before { content: ''; position: absolute; left: -31px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #2D4CC8; border: 4px solid #F0F4FF; }
-        .ui-process-step-title { color: #1E3A8A; margin-top: 0; margin-bottom: 8px; font-size: 1.2rem; }
-
-        .ui-checklist { list-style: none; padding: 0; margin: 0; }
-        .ui-checklist li { position: relative; padding-left: 32px; margin-bottom: 16px; color: #1a2742; line-height: 1.6; }
-        .ui-checklist li::before { content: '058'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; top: 2px; color: #2D4CC8; font-size: 1.2rem; }
-        .ui-checklist li strong { color: #1E3A8A; }
-
-        .ui-table-container { overflow-x: auto; margin: 24px 0; border-radius: 12px; border: 1px solid #E0E7FF; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
-        .ui-table { width: 100%; border-collapse: collapse; background: #ffffff; text-align: left; }
-        .ui-table th { background: linear-gradient(135deg, #1E3A8A 0%, #2D4CC8 100%); padding: 18px 24px; color: #ffffff; font-weight: 600; border-bottom: none; }
-        .ui-table td { padding: 18px 24px; border-bottom: 1px solid #E0E7FF; color: #1a2742; }
-        .ui-table tbody tr:nth-child(even) { background-color: #F8FAFC; }
-        .ui-table tbody tr:hover { background-color: rgba(45, 76, 200, 0.04); }
-        .ui-table tbody tr:last-child td { border-bottom: none; }
-
-        .ui-formula-box { background: #1E3A8A; color: #ffffff; padding: 24px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 8px 16px rgba(30, 58, 138, 0.2); }
-        .ui-formula-title { font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: #60A5FA; }
-        .ui-formula-content { margin: 0; opacity: 0.9; line-height: 1.6; }
-        .ui-formula-content em { background: rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 4px; font-style: normal; font-family: monospace; letter-spacing: 0.5px; }
-
-        .ui-blockquote { border-left: 4px solid #2D4CC8; padding: 24px 32px; background: linear-gradient(90deg, #F0F4FF 0%, #ffffff 100%); margin: 40px 0; border-radius: 0 16px 16px 0; font-style: italic; color: #475467; font-size: 1.1rem; line-height: 1.8; position: relative; }
-        .ui-blockquote::before { content: '10d'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: 16px; left: -20px; background: #ffffff; color: #2D4CC8; border-radius: 50%; padding: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    </style>
-    <script async src="https://www.buffsend.com/forms/tracker.js" data-buffsend-site="site_XGR96yxc0fobgZxw-mylYrCzCuo"></script>
-
-    <link rel="alternate" hreflang="en" href="https://www.turkishtradelawyers.com/glossary/limited-sirket.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://www.turkishtradelawyers.com/zh/glossary/limited-sirket.html">
-    <script defer src="/zh/locale.js"></script>
-    <link rel="stylesheet" href="/zh/locale.css">
-</head>
-<body>
-<!-- Navigation -->
-<nav class="navbar" id="navbar">
+<script async="" data-buffsend-site="site_XGR96yxc0fobgZxw-mylYrCzCuo" src="https://www.buffsend.com/forms/tracker.js"></script>
+<link href="https://www.turkishtradelawyers.com/glossary/limited-sirket.html" hreflang="en" rel="alternate"/>
+<link href="https://www.turkishtradelawyers.com/zh/glossary/limited-sirket.html" hreflang="zh-CN" rel="alternate"/>
+<script defer="" src="/zh/locale.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/><link href="../../styles.css" rel="stylesheet"/><link href="../../homepage-editorial.css?v=20261229-zh1" rel="stylesheet"/><link href="../../guides-editorial.css?v=20261229-zh1" rel="stylesheet"/></head>
+<body class="ttl-editorial-home ttl-editorial-guides ttl-editorial-legal" data-disable-auto-breadcrumb=""><nav aria-label="主导航" class="navbar" id="navbar">
 <div class="nav-container">
-<a class="nav-logo" href="/zh/">
-<img alt="Turkish Trade Lawyers 标志" class="logo-icon" src="/logo.webp"/>
-<span class="logo-text">
+<a class="nav-logo" href="../index.html#home">
+<img alt="Turkish Trade Lawyers" class="logo-icon" height="513" sizes="28px" src="../../logo.webp" srcset="../../logo-128.webp 128w, ../../logo.webp 487w" width="487"/>
+<div class="logo-text">
 <span class="logo-main">Turkish Trade Lawyers</span>
-<span class="logo-tagline">卓越土耳其法律服务</span>
-</span>
+</div>
 </a>
-<button aria-label="展开或收起导航" class="nav-toggle" id="navToggle">
+<button aria-expanded="false" aria-label="切换导航菜单" class="nav-toggle" id="navToggle">
 <span></span>
 <span></span>
 <span></span>
 </button>
 <ul class="nav-menu" id="navMenu">
-<li><a class="nav-link" href="/zh/">首页</a></li>
-<li><a class="nav-link" href="/zh/#about">关于我们</a></li>
-<li><a class="nav-link" href="/zh/#why-us">选择我们的理由</a></li>
-<li><a href="/zh/services.html" class="nav-link">服务</a></li>
-<li><a class="nav-link" href="/zh/ourexperts.html">我们的专家</a></li>
-<li><a class="nav-link" href="/zh/guides.html">指南</a></li>
-<!-- Glossary link removed -->
-<li><a class="nav-link" href="/zh/contact.html">联系我们</a></li>
+<li><a class="nav-link active" href="../index.html#home">首页</a></li>
+<li><a class="nav-link" href="../services.html">专业领域</a></li>
+<li><a class="nav-link" href="../ourexperts.html">我们的团队</a></li>
+<li><a class="nav-link" href="../guides.html">洞察</a></li>
+<li><a class="nav-link" href="../contact.html">联系我们</a></li>
 </ul>
 </div>
 </nav>
-<!-- Hero -->
-<section class="glossary-page-hero">
-<div class="container">
-<div class="glossary-page-content">
-<nav class="page-breadcrumb">
-<a href="/zh/">首页</a>
-<span class="separator"><i class="fas fa-chevron-right"></i></span>
-<a href="/zh/glossary.html">法律术语表</a>
-<span class="separator"><i class="fas fa-chevron-right"></i></span>
-<span class="current">有限责任公司 (Limited Şirket, Ltd. Şti.)</span>
+<header class="ed-articles-header">
+<div class="ed-articles-header-inner">
+<nav aria-label="面包屑导航" class="ed-articles-breadcrumb">
+<a href="../index.html">首页</a>
+<span aria-hidden="true">/</span>
+<a href="../glossary.html">法律术语表</a>
+<span aria-hidden="true">/</span>
+<span>有限责任公司 (Limited Şirket, Ltd. Şti.)</span>
 </nav>
-<div class="page-tags">
-<a class="page-tag" href="/zh/glossary.html?tag=company-law">
-<i class="fas fa-building"></i> 公司法
-        </a>
+<h1>有限责任公司 (Limited Şirket, Ltd. Şti.)</h1>
 </div>
-<h1 class="page-title">有限责任公司 (Limited Şirket, Ltd. Şti.)</h1>
-<p class="page-question">“土耳其的 Limited Şirket 有哪些特点？”</p>
-</div>
-</div>
-</section>
-<!-- Main Content -->
-<main class="glossary-page-main">
+</header>
+<main class="ed-legal-doc-main">
+<div class="ed-legal-doc-wrap">
 <div class="container">
 <article class="glossary-article">
 <!-- Quick Answer -->
@@ -527,31 +127,11 @@
 </ul>
 </div>
 <h3>2. 深入了解特点、优势及责任框架</h3><div class="ui-grid-2"><div class="ui-card"><h4 class="ui-card-title"><i class="fas fa-shield-alt"></i> 有限责任的核心</h4><p>有限责任公司模式提供诸多优势，使其成为商业经营的首选。首先，根据《土耳其商法典》第 573/2 条，股东不对公司债务承担个人责任。股东仅须缴付所认缴的基本资本份额，并履行公司合同规定的任何追加出资及附随给付义务。这一坚不可摧的公司面纱，是企业主选择设立公司而非独资企业的主要原因。个人财富与公司资产之间的区分得到严格维持，使投资者及企业家安心。</p></div><div class="ui-card"><h4 class="ui-card-title"><i class="fas fa-user-tie"></i> 管理及运营</h4><p>此外，有限责任公司没有必须长期聘用独立法律顾问（律师）的严格要求，而股份公司（Anonim Şirket）则须遵守特定资本门槛下的此类要求。不过，公司必须设有股东会，并至少有一名由股东会任命的经理。经理拥有公司最终的代表及行政管理权限，甚至不必是股东，因此可由专业第三方管理公司。这种运营灵活性深受外国投资者重视，他们可能希望任命当地专业人士管理日常经营，同时在境外保留战略监督。</p></div><div class="ui-card"><h4 class="ui-card-title"><i class="fas fa-chart-line"></i> 商业灵活性</h4><p>有限责任公司产生的利润，根据公司章程规定及股东会会议作出的股息分配决定，在股东间分配。这允许灵活的财务安排。此外，公司几乎可以在任何合法商业领域经营，但由于政府机关对银行及保险等高度监管行业施加不同的监管资本及结构要求，这些行业通常不优先采用此类公司形式。另外，有限责任公司不能上市或发行债券，这一限制对于注重稳定、本地化或专业化增长的中小企业通常可以接受。</p></div><div class="ui-card"><h4 class="ui-card-title"><i class="fas fa-exclamation-triangle"></i> 经理责任</h4><p>在责任方面，虽然股东受到保护，但必须理解，公司经理（董事）承担特定责任，尤其涉及未缴税款及社会保障保险费等公共债务。如果公司无法清偿公共债务，国家可以追索经理的个人财产。因此，虽然股东责任受到严格限制，管理责任仍要求勤勉的财务治理，并严格遵守法定付款时间表。</p></div></div>
-
-
-
-
 <h3>3. 资本要求、缴付条件及冻结规则的取消</h3><div class="ui-alert-warning"><h4 class="ui-alert-title"><i class="fas fa-exclamation-circle"></i> 2026 年增资截止日期</h4><p class="ui-alert-text">资本是任何公司实体的命脉。根据《土耳其商法典》更新后的规定（TCC 第 580 条），设立有限责任公司所需的绝对最低基本资本为 50,000 土耳其里拉（TL）。必须注意，基本资本份额的面值至少为 25 TL 或其倍数（TCC 第 583/1 条）。对于在这些监管更新前设立、资本低于 50,000 TL 的公司，法律严格要求其在 2026 年年底前，将资本提高至新的 50,000 TL 门槛。未遵守这一资本要求，可能导致强制解散，或严重的法律及运营问题。</p></div><div class="ui-alert-success"><h4 class="ui-alert-title"><i class="fas fa-check-circle"></i> 冻结规则已取消</h4><p class="ui-alert-text">近年来最有利于企业的监管变化之一，是取消有限责任公司的资本冻结要求。此前，创始人在公司甚至尚未完成商业登记前，就必须开设临时银行账户，并冻结认缴资本的 25%。这通常造成办理障碍，并占用重要的初始流动资金。如今，对于普通有限责任公司，这一繁琐障碍已完全取消。根据现行规定（TCC 第 585 条），设立阶段认缴的全部现金资本，可在公司正式登记后 24 个月（两年）内缴付。该付款安排可在公司章程中明确列示，也可稍后由公司经理正式决定（TCC 第 585、481 条）。这种前所未有的财务灵活性，使初创企业可将初始资金直接用于运营费用、营销及产品开发，而非锁定在银行账户中。</p></div><div class="ui-alert-info"><h4 class="ui-alert-title"><i class="fas fa-info-circle"></i> 例外及实物出资</h4><p class="ui-alert-text">不过，必须强调一项特定例外：这一放宽不适用于专门为开展保险代理业务或作为其他高度监管金融实体而设立的有限责任公司。由于保险行业受到严格金融监管，全部认缴资本仍必须在设立阶段预先足额缴付。企业家应始终咨询其法律顾问，以确认特定行业是否存在此类例外资本规则。</p><p class="ui-alert-text">如果资本以实物（ayni sermaye）而非现金提供，规则则大不相同。实物出资指不动产、车辆或知识产权等资产。此类资产的估值必须由法院指定专家严格确定，所有权须正式转移给公司，确保公司资本由可核实且法律上无权利负担的资产支持。这可防止人为夸大公司财务状况，并保护潜在债权人。</p></div>
-
-
-
-
 <h3>4. 股东结构及法律限制</h3><div class="ui-grid-3"><div class="ui-card"><h4 class="ui-card-title"><i class="fas fa-users"></i> 人数及国籍</h4><p>有限责任公司可以作为单一股东实体（Tek Ortaklı Limited Şirket）设立，也可以有多名股东。《土耳其商法典》规定了严格上限：有限责任公司不得超过 50 名股东（TCC 第 574/1 条）。股东可以是自然人（个人）或法人（其他公司、企业或组织）。股东国籍不受限制；根据《外国直接投资法》，外国个人及外国法人实体享有与土耳其公民完全相同的权利，可以设立土耳其有限责任公司或成为其股东。这种平等做法使土耳其成为对国际商业活动及跨境合作极具吸引力的目的地。</p></div><div class="ui-card" style="border-color: #E4E7EC; background: #ffffff;"><h4 class="ui-card-title" style="color: #1a2742;"><i class="fas fa-skull-crossbones"></i> 解散风险</h4><p>如果股东人数降为零（从技术上讲这不可能，因为股份必须由某人持有，但它意味着不存在有效股东的结构性失灵），或公司的某一法定必设机关（例如经理或股东会）不再存在，公司就会面临直接的解散威胁。如果这些结构性缺陷未在合理期限内纠正，任何股东或公司债权人都有权向商事法院申请，要求正式解散并清算公司。这一机制确保缺乏适当治理结构的“僵尸公司”不会持续存在于经济环境中，对第三方造成风险。</p></div><div class="ui-card"><h4 class="ui-card-title"><i class="fas fa-user"></i> 单一股东的特殊之处</h4><p>有限责任公司只有一名股东时，法律明确要求，通常由股东会作出的所有决定都必须以书面形式记录。这是维持公司面纱、证明公司作为独立法人运作，而非仅是唯一股东另一人格的重要形式要求。妥善记录所有公司决定，无论看起来多么细小，都是单一股东有限责任公司合规的基石。</p></div></div>
-
-
-
 <h3>5. 拟定理想的商号</h3><div class="ui-grid-3"><div class="ui-card"><h4 class="ui-card-title"><i class="fas fa-signature"></i> 命名规则</h4><p>选择商号是设立过程中的关键步骤。根据《商号公报》（Ticaret Unvanları Hakkında Tebliğ 第 4/1 条），企业主在确定商号方面享有很大自由，但表示经营领域及公司类型的词语须使用土耳其语。商号必须明确包含“Limited Şirket”（或缩写“Ltd. Şti.”），并明确说明公司主要商业活动事项（例如“XYZ Teknoloji ve Yazılım Limited Şirketi”）。这一透明要求确保与公司交易的第三方能够立即了解其公司结构及主要经营行业（TCC 第 43 条）。</p></div><div class="ui-card"><h4 class="ui-card-title"><i class="fas fa-search"></i> 唯一性及人名</h4><p>如果商号包含自然人的真实姓名，表示公司类型的词语（“Limited Şirket”）必须完整写出，不能缩写或以符号替代。这样可以防止对企业性质及相关个人责任产生混淆。此外，所选商号必须唯一，不能与土耳其全国已登记的其他商号相同。强烈建议企业家在启动正式登记程序前，使用《土耳其商业登记公报》官方网站提供的在线查询系统，核实所需名称是否可用。未这样做可能导致商业登记机关驳回申请，造成代价高昂的延误。</p></div><div class="ui-card"><h4 class="ui-card-title"><i class="fas fa-code-branch"></i> 分支机构</h4><p>有限责任公司决定扩大经营并开设分支机构时，该分支机构必须使用与总部完全相同的商号，并添加明确说明其分支机构地位的后缀（例如“XYZ Teknoloji ve Yazılım Limited Şirketi - Kadıköy Şubesi”）。这既保持品牌一致，也满足有关地域识别的法律要求。</p></div></div>
-
-
-
 <h3>6. 分步设立程序（Kuruluş Aşamaları）</h3>
 <p>有限责任公司的设立是高度正式化的程序，需要细致关注各项细节。虽然比设立独资企业更复杂，但近期通过中央登记系统（MERSİS）推行的数字化举措，显著加快了工作流程，有效集中行政办理事项，并缩短从申请到具备运营条件的时间。</p><div class="ui-process-timeline"><div class="ui-process-step"><h4 class="ui-process-step-title">A. 初步准备及 MERSİS 申请</h4><p>程序从通过 MERSİS 门户提交申请开始，系统生成特定申请编号及预约。必须严格在预约时间前往商业登记局；错过预约需要重新提出申请。基础文件是一份由全体公司经理签署的正式申请书（Dilekçe）。申请书须列明公司选择的税务局，并包含所有附随文件的详细清单。此外，申请书必须明确写明公司名称、资本、总部地址、开业日期、真实经营领域及相应 NACE 代码。还必须声明所有提供信息均准确，并确认任何虚假陈述的法律责任均由签署人承担（《商业登记条例》第 24/1 条）。</p></div><div class="ui-process-step"><h4 class="ui-process-step-title">B. MERSİS 公司章程</h4><p>公司章程（Şirket Ana Sözleşmesi）是公司的基本组织文件，完全在 MERSİS 系统内起草。它规定治理规则、股份分配、公司经营范围及经理任命。根据《土耳其商法典》近期更新，如果公司合同在商业登记局授权人员面前签署，便不再严格要求公证。如果股东亲自签署合同，必须在指定预约时间亲身到商业登记机关。或者，如果通过代理人签署合同，必须出示特别授权该代理人办理公司设立的授权委托书原件或经公证副本。在这种情况下，股东无需到场；代理人出席即可。</p></div><div class="ui-process-step"><h4 class="ui-process-step-title">C. 登记后程序</h4><p>公司在商业登记机关成功登记后，正式取得法人资格。商业登记机关依职权将新公司设立情况通知相关税务局及社会保障机构（SGK）。不过，公司会计人员仍必须跟进税务局，以激活税号、取得税务登记牌（vergi levhası），并安排税务人员到公司登记地址进行实地检查（yoklama）。只有税务检查成功完成后，公司才能合法开始开具发票及开展商业交易。同时，公司必须完成当地商会登记，并根据实际营业场所性质，完成任何必要的市政许可（ruhsat）程序。</p></div></div>
-
-
-
-
-
-
 <h3>7. 设立所需文件完整清单</h3>
 <p>为避免延误及驳回，创始人须在商业登记预约前，细致准备以下文件：</p><div style="background: #F8FAFC; border: 1px solid #E0E7FF; border-radius: 12px; padding: 32px; margin: 24px 0;"><ul class="ui-checklist">
 <li><strong>1. 正式申请书（Dilekçe）：</strong> 由全体经理签署，详细列明公司具体信息及 NACE 代码。</li>
@@ -576,10 +156,6 @@
 <li>相关登记机关（例如土地登记机关、专利局）出具的正式函件，确认资产不存在权利负担。</li>
 <li>证明相关登记簿已作出将资产投入实物资本的注记（şerh）的正式文件。</li>
 </ul></div>
-
-
-
-
 <h3>8. 2026 年商业登记费、TTSG 公告费用及服务收费明细</h3>
 <p>设立及维持有限责任公司涉及各种官方费用、税项及服务收费。根据自 2026 年一月 1 日起生效的官方费率，财务义务严格分为公告费（TTSG İlan Ücretleri）、文件费（Belge Harçları）及服务费（Hizmet Ücretleri）。理解这些费用，对业务规划阶段准确预测财务至关重要。</p>
 <h4>A. 《商业登记公报》（TTSG）公告费（2026）</h4>
@@ -603,23 +179,14 @@
 <div class="ui-grid-4"><div class="ui-card" style="background: #F8FAFC;"><h4 class="ui-card-title" style="font-size: 1rem; color: #2D4CC8;"><a href="/zh/glossary/vat-turkey.html" style="color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(45, 76, 200, 0.4);"><i class="fas fa-file-invoice-dollar"></i> 增值税（KDV）</a></h4><p style="font-size: 0.9rem; color: #475467; margin: 0; line-height: 1.5;">按月申报及缴纳，根据销售收取的增值税与采购支付的增值税之差计算。有效管理增值税对现金流至关重要。</p></div><div class="ui-card" style="background: #F8FAFC;"><h4 class="ui-card-title" style="font-size: 1rem; color: #2D4CC8;"><a href="/zh/glossary/withholding-tax.html" style="color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(45, 76, 200, 0.4);"><i class="fas fa-file-invoice-dollar"></i> 预提税（Muhtasar）</a></h4><p style="font-size: 0.9rem; color: #475467; margin: 0; line-height: 1.5;">涵盖在源头扣缴的税款，包括员工工资、实体办公场所租金及专业服务（例如注册会计师、咨询及法律费用）的税款。根据员工人数，通常按月或按季度申报。</p></div><div class="ui-card" style="background: #F8FAFC;"><h4 class="ui-card-title" style="font-size: 1rem; color: #2D4CC8;"><i class="fas fa-file-invoice-dollar"></i> 企业暂缴税（Kurum Geçici Vergi）</h4><p style="font-size: 0.9rem; color: #475467; margin: 0; line-height: 1.5;">按季度申报。它根据已过去季度的累计利润预缴年度企业所得税，确保国家全年均取得收入，而非每年仅收取一次。</p></div><div class="ui-card" style="background: #F8FAFC;"><h4 class="ui-card-title" style="font-size: 1rem; color: #2D4CC8;"><a href="/zh/glossary/stamp-duty.html" style="color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(45, 76, 200, 0.4);"><i class="fas fa-file-invoice-dollar"></i> 印花税（Damga Vergisi）</a></h4><p style="font-size: 0.9rem; color: #475467; margin: 0; line-height: 1.5;">对几乎每份正式声明、合同、租赁协议及工资文件征收的固定或比例税。虽然每份文件的税额通常较小，但累计后会成为明显的运营费用。</p></div></div>
 <p>由于土耳其税法极其复杂、监管变化频繁，且不合规处罚严厉，在没有注册会计师（SMMM）的情况下处理这些义务，不仅困难，实际上几乎不可能，也极不明智。因此，与可靠、持证的会计人员签署服务合同，是在土耳其经营有限责任公司的法律要求。</p>
 <h3>10. 特别考量：居家办公模式及退休创始人</h3><div class="ui-grid-2"><div class="ui-card" style="border-top: 4px solid #1E3A8A;"><h4 class="ui-card-title"><i class="fas fa-laptop-house"></i> 居家办公模式</h4><p>现代商业环境使“居家办公”模式日益普及，尤其在电子商务（e-ticaret）、软件开发、咨询、自由设计及数字营销领域。土耳其法律完全允许以住宅地址作为法定总部设立有限责任公司，前提是经营活动不破坏物业的住宅性质（例如不得制造生产或产生大量人流）。程序需要有效的住宅租赁协议（如果由创始人所有，则提供产权证副本）。虽然这一模式显著降低商业租金及办公水电等日常开支，但必须注意，住宅租金的一部分会适用预提税（stopaj），而税务检查员可能在设立阶段到物业进行实地核实（yoklama）。</p></div><div class="ui-card" style="border-top: 4px solid #2D4CC8;"><h4 class="ui-card-title"><i class="fas fa-user-clock"></i> 退休创始人</h4><p>此外，退休人士经常询问设立有限责任公司的法律及财务影响。好消息是，退休人士设立公司完全不存在法律障碍。更重要的是，设立有限责任公司不会导致其标准退休养老金受到任何扣减或处罚。他们通常还免于缴纳强制 Bağ-Kur（4B）保险费，使创业成为希望开启第二职业或将毕生技能转化为收入的退休人士极具吸引力、风险较低的财务选择。不过，存在特定例外：领取残疾养老金（malulen emekli olanlar）、遗属／孤儿养老金（ölüm/dul aylığı alanlar），或因工伤事故领取丧失劳动能力待遇的人士，可能面临扣减，或被要求登记参加 Bağ-Kur。退休人士还可受益于 KOSGEB 等国家机构提供的各种创业补助、低息信贷支持计划及运营补贴。</p></div></div>
-
-
 <h3>11. 管理结构及 NACE 代码</h3><div class="ui-grid-2"><div class="ui-alert-info"><h4 class="ui-alert-title"><i class="fas fa-sitemap"></i> 管理角色</h4><p class="ui-alert-text">有限责任公司的运营管理主要由一名或多名经理（Müdür）负责。根据 TTK 第 623/1 条，至少任命一名股东担任经理，并赋予无限制管理权及代表权，是绝对要求。不过，也可从公司外部（非股东）任命其他经理。这使投资者能够聘用专业首席执行官或董事，代表其经营公司。一项重要结构规则是，同一人不能被任命为同时拥有无限制单独代表权（münferiden yetkili）及无限制共同代表权（müştereken yetkili）；必须明确代表权限的限制及方式，以防法律冲突及未经授权的承诺。</p></div><div class="ui-alert-warning"><h4 class="ui-alert-title"><i class="fas fa-tags"></i> NACE 代码</h4><p class="ui-alert-text">设立阶段，创始人必须谨慎选择 NACE（经济活动分类）代码。该代码正式界定公司的主要经济活动类别。NACE 代码不仅是行政标签，还具有深远影响。它决定职业健康与安全（İSG）要求下公司的工作场所危险等级（tehlike sınıfı），影响社会保障保险费率，决定公司可能符合资格的国家激励或 KOSGEB 补助类型，甚至可能影响经营所需的特定市政许可。因此，与会计人员协商选择正确的 NACE 代码，是至关重要的战略决定。</p></div></div>
-
-
 <h3>12. 股权转让：复杂程序</h3>
 <p>与股份公司（Anonim Şirketler）中通常可通过简单背书及交付印制股票完成股权转让不同，有限责任公司的股权转让是一项受到严格监管、正式且费用较高的程序。要成功转让股权，必须起草书面股权转让协议，并由土耳其公证员正式公证。随后，这项经公证的转让必须获得股东会正式决议明确批准。最后，须将获批转让提交商业登记机关并登记，随后在《商业登记公报》公布。这一程序产生显著费用，包括 3,440 TL 的股权转让服务费（截至 2026 年）、与所转股份面值成比例的较高公证费及公告费。这种复杂性旨在保护有限责任公司封闭、以股东为导向的性质，但可能妨碍寻求快速融资轮次或灵活股权重组的初创企业。</p>
 <h3>13. 公司转型：转换为股份公司（Anonim Şirket，A.Ş.）</h3>
 <p>随着企业成长、扩大市场份额并寻求机构投资者，往往发现有限责任公司架构不再满足需求。如果希望上市（IPO）、发行公司债券，或为融资轮次实现更便捷且具有税务优势的股权转让，尤其如此。在这种情况下，《土耳其商法典》（第 180-193 条）明确允许有限责任公司进行“类型转换”（Tür Değişikliği），转型为股份公司（Anonim Şirket）。这里的指导性法律原则是连续性：新形成的 A.Ş. 是原 Ltd. Şti. 的直接法律延续，不间断保留其税号、现有合同、负债及资产。</p>
 <p>转换程序严格，需要专业办理。其中包括编制详细的中期资产负债表，并取得由注册会计师（SMMM）或宣誓注册会计师（YMM）编制的净资产确定报告（Öz Varlık Tespit Raporu）。公司管理层须起草正式转换计划、转换报告（中小企业通常可获豁免），以及针对 A.Ş. 架构拟定的新公司章程。如果公司拥有不动产、车辆或知识产权等已登记实物资产，也必须由会计人员正式估值并报告。随后，股东会须召开会议，并以四分之三多数批准转换计划。获批后，转换在商业登记机关登记，并在公报公告，产生 3,440 TL 的公司类型变更服务费，以及相关公告及公证费用。</p>
 <h3>14. 有限责任公司与独资企业（Şahıs Şirketi）的比较</h3><div class="ui-grid-3"><div class="ui-card" style="grid-column: span 3; text-align: center; background: #F8FAFC;"><p>企业家经常在设立独资企业（Şahıs Şirketi）还是有限责任公司之间难以抉择。这一选择从根本上影响税务、法律责任及公司声誉。</p></div><div class="ui-card" style="border-color: #E4E7EC; background: #ffffff;"><h4 class="ui-card-title" style="color: #1a2742; justify-content: center;"><i class="fas fa-user-alt"></i> 独资企业（Şahıs Şirketi）</h4><p>独资企业的设立及解散要容易、快速且便宜得多。它没有最低资本要求，行政负担极小。不过，最关键的缺点是无限个人责任：所有人以其全部个人财富对所有经营债务承担个人责任。此外，所得税采用累进制，意味着高盈利独资企业可能面临高达 40% 的边际税率。</p></div><div class="ui-card" style="border-color: #2D4CC8; background: linear-gradient(135deg, #F0F4FF 0%, #ffffff 100%); grid-column: span 2;"><h4 class="ui-card-title" style="color: #1E3A8A; justify-content: center;"><i class="fas fa-building"></i> 有限责任公司 (Limited Şirket)</h4><p>相较之下，有限责任公司虽然设立成本更高（最低资本 50,000 TL、公证费及登记费），且日常行政维护更复杂，但提供有限责任的坚实屏障。此外，其固定企业所得税率（例如根据财政年度为 20% 或 23%）确保利润增长不会导致税档成倍提高。另外，以“LTD. ŞTİ.”名义经营显著提高品牌可信度，使获得银行贷款、赢得政府招标，以及与大型 B2B 企业客户建立信任容易得多。对于任何旨在显著增长、承担重大财务风险或计划雇用多名员工的企业，有限责任公司仍是明确更优的选择。</p></div></div>
-
-
-
 <h3>15. 结论：给拟设立公司创始人的战略建议</h3><div class="ui-blockquote"><p>在土耳其设立有限责任公司，提供无可比拟的个人资产保护、享有声誉的公司形象，以及高度灵活的管理及运营结构。虽然初始设立涉及办理详细行政程序、管理特定文件（尤其是外国股东或实物出资），以及支付强制国家及登记费用，但长期战略利益远远超过这些最初行政障碍。</p><p>无论您是采用低成本居家办公的灵活科技初创企业、希望在充满活力的土耳其市场建立稳固业务的外国投资者，还是准备使运营制度化的成熟本地企业，有限责任公司都提供法律稳健、获得国际认可的基础。不过，持续成功在很大程度上依赖细致的设立前规划、严格遵守《土耳其商法典》不断演变的细节，以及持续、积极地与经验丰富的法律顾问及注册会计师合作，以应对复杂且不断变化的企业税、SGK 义务及年度法定合规要求。通过理解成本、利用近期监管放宽（例如取消资本冻结），并从第一天起正确构建公司，企业家可以在土耳其建立有韧性、可扩展且高度成功的企业。</p></div>
-
-
 </div>
 <h3 style="margin-top: 64px; margin-bottom: 24px; color: #1E3A8A; font-size: 1.5rem;">16. 有限责任公司的会议及决议法定人数</h3>
 <p>《土耳其商法典》（TCC）根据股东会所作决定的重要程度，规定特定的表决多数及法定人数。下表全面列明这些要求。</p>
@@ -699,10 +266,10 @@
 <div style="background: linear-gradient(135deg, #F8FAFC 0%, #ffffff 100%); border: 1px solid #E0E7FF; border-radius: 16px; padding: 48px 32px; margin-top: 56px; margin-bottom: 24px; box-shadow: 0 10px 25px rgba(45, 76, 200, 0.05); text-align: center;">
 <h3 style="color: #1E3A8A; font-size: 1.8rem; margin-bottom: 16px; margin-top: 0; font-weight: 800; letter-spacing: -0.02em;">准备设立您的有限责任公司？</h3>
 <p style="color: #475467; font-size: 1.1rem; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">我们的公司法团队可指导您完成设立及商业登记程序。请提交基本信息，以便进行保密的初步审查。</p>
-<form action="https://formspree.io/f/mnneobaw" method="POST" data-conversion-form data-form-id="glossary-limited-company" style="max-width: 500px; margin: 0 auto; text-align: left; background: #ffffff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #F0F4FF;">
-<input type="hidden" name="_subject" value="Limited Şirket Glossary Inquiry">
-<input type="hidden" name="source_page" value="Limited Şirket glossary page">
-<input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" hidden>
+<form action="https://formspree.io/f/mnneobaw" data-conversion-form="" data-form-id="glossary-limited-company" method="POST" style="max-width: 500px; margin: 0 auto; text-align: left; background: #ffffff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #F0F4FF;">
+<input name="_subject" type="hidden" value="Limited Şirket Glossary Inquiry"/>
+<input name="source_page" type="hidden" value="Limited Şirket glossary page"/>
+<input autocomplete="off" class="form-honeypot" hidden="" name="_gotcha" tabindex="-1" type="text"/>
 <div style="margin-bottom: 20px;">
 <label for="name" style="display: block; color: #1a2742; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;">姓名</label>
 <input id="name" name="name" onblur="this.style.borderColor='#E4E7EC'; this.style.boxShadow='none'" onfocus="this.style.borderColor='#2D4CC8'; this.style.boxShadow='0 0 0 3px rgba(45, 76, 200, 0.1)'" placeholder="John Doe" required="" style="width: 100%; padding: 14px 16px; border: 1px solid #E4E7EC; border-radius: 8px; font-size: 1rem; color: #1a2742; outline: none; transition: border-color 0.3s ease, box-shadow 0.3s ease; box-sizing: border-box;" type="text"/>
@@ -716,11 +283,10 @@
 <textarea id="message" name="message" onblur="this.style.borderColor='#E4E7EC'; this.style.boxShadow='none'" onfocus="this.style.borderColor='#2D4CC8'; this.style.boxShadow='0 0 0 3px rgba(45, 76, 200, 0.1)'" placeholder="我想取得设立有限责任公司的报价..." required="" rows="4" style="width: 100%; padding: 14px 16px; border: 1px solid #E4E7EC; border-radius: 8px; font-size: 1rem; color: #1a2742; outline: none; transition: border-color 0.3s ease, box-shadow 0.3s ease; resize: vertical; box-sizing: border-box; font-family: inherit;"></textarea>
 </div>
 <button onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(45, 76, 200, 0.25)'" style="width: 100%; background: linear-gradient(135deg, #1E3A8A 0%, #2D4CC8 100%); color: #ffffff; padding: 16px 24px; border: none; border-radius: 8px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; text-transform: capitalize;" type="submit">发送消息并获取报价</button>
-<p class="form-disclosure">提交此表单并不使您负有委托我们的义务。请参阅我们的 <a href="/zh/privacy-notice.html" target="_blank" rel="noopener noreferrer">隐私声明</a>.</p>
-<p class="form-status" role="status" aria-live="polite"></p>
+<p class="form-disclosure">提交此表单并不使您负有委托我们的义务。请参阅我们的 <a href="/zh/privacy-notice.html" rel="noopener noreferrer" target="_blank">隐私声明</a>.</p>
+<p aria-live="polite" class="form-status" role="status"></p>
 </form>
 </div>
-
 <!-- Related Terms -->
 <section class="glossary-related">
 <h3><i class="fas fa-link"></i> 相关术语</h3>
@@ -755,7 +321,7 @@
 <div class="glossary-cta">
 <h3>计划设立有限责任公司？</h3>
 <p>请通过我们的简短公司设立表单，告知您的所有权、投资及业务计划。</p>
-<a class="btn" href="/zh/setup-a-business-in-turkey.html?source=limited-company#consultation-form" data-conversion-event="business_setup_cta_click" data-conversion-label="limited_company_glossary">
+<a class="btn" data-conversion-event="business_setup_cta_click" data-conversion-label="limited_company_glossary" href="/zh/setup-a-business-in-turkey.html?source=limited-company#consultation-form">
                         填写设立表单 <i class="fas fa-arrow-right"></i>
 </a>
 </div>
@@ -767,35 +333,138 @@
 </div>
 </article>
 </div>
-</main>
-<!-- Footer -->
-<footer class="footer">
-<div class="container">
-<p>© 2025 Turkish Trade Lawyers. 版权所有. |
-                <a href="/zh/cookie-policy.html" style="color: rgba(255,255,255,0.7);">Cookie 政策</a> |
-                <a href="/zh/disclaimer.html" style="color: rgba(255,255,255,0.7);">免责声明</a> |
-                <a href="/zh/privacy-notice.html" style="color: rgba(255,255,255,0.7);">隐私</a>
-</p>
+<section aria-label="法律咨询" class="ed-country-cta" style="margin-top:40px;">
+<div>
+<h2>需要进一步了解土耳其商业法律实务？</h2>
+<p>欢迎联系 Turkish Trade Lawyers 律师团队，获取具体案件与合规咨询。</p>
 </div>
-</footer>
-<script src="/zh/script.js?v=20260721-conversion2"></script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-        Tawk_API.autoStart = false;
-        Tawk_API.onLoad = function () {
-            Tawk_API.start();
-            Tawk_API.hideWidget();
-        };
-        (function () {
-            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-            s1.async = true;
-            s1.src = 'https://embed.tawk.to/6943c0ff63447e19862c286a/default';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
-            s0.parentNode.insertBefore(s1, s0);
-        })();
-    </script>
-
-</body>
+<a class="ed-btn-primary" href="../contact.html">联系我们 →</a>
+</section>
+</div>
+</main>
+<footer class="ed-footer ed-footer-istanbul">
+<!-- Top Briefing / Newsletter Band -->
+<div class="ed-footer-newsletter-band">
+<div class="ed-container ed-footer-newsletter-inner">
+<div class="ed-footer-newsletter-copy">
+<h3>随时掌握土耳其商法最新动态。</h3>
+<p>每月精选土耳其《官方公报》发布的国际贸易、海关、公司法与合规监管法律简报。</p>
+</div>
+<form action="https://formspree.io/f/mnneobaw" class="ed-footer-newsletter-form" data-conversion-form="" data-form-id="homepage-footer-monitor-zh" method="POST">
+<input name="_subject" type="hidden" value="Turkish Trade Monitor Subscription (ZH)"/>
+<div class="ed-footer-newsletter-row">
+<label class="sr-only" for="footer-newsletter-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">企业电子邮箱</label>
+<input class="ed-footer-newsletter-input" id="footer-newsletter-email" name="email" placeholder="您的企业电子邮箱" required="" type="email"/>
+<button class="ed-footer-newsletter-btn" type="submit">订阅</button>
+</div>
+<p aria-live="polite" class="form-status ed-footer-form-status" role="status"></p>
+</form>
+</div>
+</div>
+<!-- Main 12-Column Footer Content & Bottom Legal Bar -->
+<div class="ed-container ed-footer-main">
+<div aria-label="页脚导航" class="ed-footer-grid" role="navigation">
+<!-- Col 1 (span 4): Brand & Institutional Description -->
+<div class="ed-footer-brand-col">
+<a class="ed-footer-logo" href="../index.html#home">
+<img alt="Turkish Trade Lawyers" decoding="async" height="513" loading="lazy" sizes="42px" src="../../logo.webp" srcset="../../logo-128.webp 128w, ../../logo.webp 487w" width="487"/>
+<span>Turkish Trade Lawyers</span>
+</a>
+<p class="ed-footer-desc">
+                        总部位于伊斯坦布尔的商事律师事务所，为国际企业提供土耳其商法、市场准入、跨境交易、合规监管及争议解决法律服务。
+                    </p>
+<address class="ed-footer-address">
+                        Eclipse Maslak Business, Anka Sk. No:5, C-22<br/>
+                        Maslak, Sarıyer · 伊斯坦布尔, 土耳其
+                    </address>
+<div aria-label="社交媒体" class="ed-footer-social">
+<a aria-label="Facebook" class="ed-footer-social-link" href="https://www.facebook.com/turkishtradelawyers/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.8V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3h2.6v8h3.4z"></path></svg>
+</a>
+<a aria-label="LinkedIn" class="ed-footer-social-link" href="https://www.linkedin.com/company/turkish-trade-lawyers" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M6.9 8.6a1.9 1.9 0 110-3.8 1.9 1.9 0 010 3.8zM5.3 19.5V10h3.2v9.5H5.3zm5.2 0V10h3.1v1.3h.1c.4-.8 1.5-1.6 3.1-1.6 3.3 0 3.9 2.2 3.9 5v4.8h-3.2v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-3.2z"></path></svg>
+</a>
+<a aria-label="YouTube" class="ed-footer-social-link" href="https://www.youtube.com/@TurkishTradeLawyers" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 00-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 001.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 001.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"></path></svg>
+</a>
+</div>
+</div>
+<!-- Col 2 (span 2): Expertise (Matches Header) -->
+<div class="ed-footer-nav-col">
+<div class="ed-footer-group">
+<h4>专业领域</h4>
+<ul>
+<li><a href="../setup-a-business-in-turkey.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>设立企业</span></a></li>
+<li><a href="../commercial-contract-services-turkey.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>商业合同</span></a></li>
+<li><a href="../international-trade-customs-services-turkey.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>国际贸易与海关</span></a></li>
+<li><a href="../compliance-data-protection-services-turkey.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>合规与数据保护</span></a></li>
+<li><a href="../dispute-resolution-in-turkey.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>争议解决</span></a></li>
+<li><a href="../debt-collection-in-turkey.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>债务追收</span></a></li>
+<li><a href="../employment-mobility-services-turkey.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>劳动用工与人员流动</span></a></li>
+<li><a href="../tax-trade-finance-services-turkey.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>税务与贸易融资协调</span></a></li>
+<li><a href="../real-estate-commercial-lease-services-turkey.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>房地产与商业租赁</span></a></li>
+<li><a href="../services.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>查看全部服务</span></a></li>
+</ul>
+</div>
+</div>
+<!-- Col 3 (span 2): Navigation & Insights (Matches Header) -->
+<div class="ed-footer-nav-col">
+<div class="ed-footer-group">
+<h4>网站导航</h4>
+<ul>
+<li><a href="../index.html#home"><span aria-hidden="true" class="ed-footer-dot"></span><span>首页</span></a></li>
+<li><a href="../services.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>专业领域</span></a></li>
+<li><a href="../industries.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>行业</span></a></li>
+<li><a href="../regions.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>国家与地区</span></a></li>
+<li><a href="../ourexperts.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>我们的团队</span></a></li>
+<li><a href="../contact.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>联系我们</span></a></li>
+</ul>
+</div>
+<div class="ed-footer-group">
+<h4>洞察</h4>
+<ul>
+<li><a href="../guides.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>法律文章</span></a></li>
+<li><a href="../monitor.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>TTL 动态</span></a></li>
+<li><a href="../glossary.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>法律术语表</span></a></li>
+<li><a href="/knowledge-base.html"><span aria-hidden="true" class="ed-footer-dot"></span><span>视频资料库</span></a></li>
+</ul>
+</div>
+</div>
+<!-- Col 4 (span 4): Contact Glass Card -->
+<div class="ed-footer-contact-col">
+<h4>联系方式</h4>
+<div class="ed-footer-contact-card">
+<p>计划在土耳其开展商业运营、跨境交易或处理商事争议？欢迎联系我们的伊斯坦布尔办公室。</p>
+<a class="ed-footer-card-cta" href="../contact.html">
+<span>联系伊斯坦布尔办公室</span>
+<span aria-hidden="true">→</span>
+</a>
+<div class="ed-footer-card-links">
+<a class="ed-footer-card-link" href="mailto:hi@turkishtradelawyers.com">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 20 20">
+<rect height="11" rx="1.8" width="15" x="2.5" y="4.5"></rect>
+<path d="M3 5.5l7 5 7-5"></path>
+</svg>
+<span>hi@turkishtradelawyers.com</span>
+</a>
+<a class="ed-footer-card-link" href="tel:+908503046995">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 20 20">
+<path d="M4.2 3.5h2.9l1.2 3.4-1.7 1.3a10.4 10.4 0 005.2 5.2l1.3-1.7 3.4 1.2v2.9c0 .9-.7 1.6-1.6 1.6C8.3 17.4 2.6 11.7 2.6 5.1c0-.9.7-1.6 1.6-1.6z"></path>
+</svg>
+<span>+90 850 304 6995</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="ed-footer-bottom">
+<p>© 2026 Turkish Trade Lawyers. 保留所有权利。</p>
+<div class="ed-footer-legal-links">
+<a href="../privacy-notice.html">隐私声明</a>
+<a href="../cookie-policy.html">Cookie 政策</a>
+<a href="../disclaimer.html">免责声明</a>
+</div>
+</div>
+</div>
+</footer><script src="../../script.js?v=20261223-ourexperts-v11"></script><script src="../../homepage-editorial.js?v=20261228-dp3"></script></body>
 </html>

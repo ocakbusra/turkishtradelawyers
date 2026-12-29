@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Meet the legal experts at Turkish Trade Lawyers. Our team of experienced lawyers is dedicated to helping your business succeed in Turkey.">
+        content="Meet the legal experts at Turkish Trade Lawyers. Our team of experienced lawyers is dedicated to helping your business succeed in Türkiye.">
     <meta name="robots" content="index, follow">
     <title>Our People - Turkish Trade Lawyers</title>
 
@@ -21,6 +21,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Our People - Turkish Trade Lawyers">
+
     <!-- Analytics scripts are loaded after cookie consent via script.js -->
     <script>
         window.TTL_ANALYTICS_ID = "G-9FX7T07VPM";
@@ -34,9 +35,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="logo-square.png" type="image/png">
+    <link rel="preload" as="image" href="images/our-people-editorial-hero.webp" fetchpriority="high">
+    <link rel="stylesheet" href="styles.css?v=20261202-nav-replay">
+    <link rel="stylesheet" href="homepage-editorial.css?v=20261223-drawer-solid">
+    <link rel="icon" href="images/logo-48x48.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo-square.png">
+    <meta name="theme-color" content="#1E3A8A">
     <link rel="canonical" href="https://www.turkishtradelawyers.com/ourexperts.html">
 
     <!-- Person Schema for Co-Founders -->
@@ -55,7 +59,10 @@
             "@type": "LegalService",
             "name": "Turkish Trade Lawyers"
           },
-          "alumniOf": "Ankara University Faculty of Law",
+          "alumniOf": [
+            "Marmara University",
+            "Ankara University Faculty of Law"
+          ],
           "knowsAbout": [
             "Contract Law",
             "GDPR/KVKK Compliance",
@@ -86,165 +93,300 @@
       ]
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.turkishtradelawyers.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Our People",
+          "item": "https://www.turkishtradelawyers.com/ourexperts.html"
+        }
+      ]
+    }
+    </script>
     <script async src="https://www.buffsend.com/forms/tracker.js" data-buffsend-site="site_XGR96yxc0fobgZxw-mylYrCzCuo"></script>
     <link rel="alternate" hreflang="en" href="https://www.turkishtradelawyers.com/ourexperts.html">
     <link rel="alternate" hreflang="zh-CN" href="https://www.turkishtradelawyers.com/zh/ourexperts.html">
 </head>
 
-<body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+<body class="ttl-editorial-home" data-disable-auto-breadcrumb>
+    <!-- Preserved Editorial Navigation Bar -->
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
         <div class="nav-container">
             <a href="index.html#home" class="nav-logo">
-                <img src="logo.webp" alt="Turkish Trade Lawyers Logo" class="logo-icon">
+                <img src="logo.webp" srcset="logo-128.webp 128w, logo.webp 487w" sizes="28px"
+                    width="487" height="513" alt="Turkish Trade Lawyers" class="logo-icon">
                 <span class="logo-text">
                     <span class="logo-main">Turkish Trade Lawyers</span>
-                    <span class="logo-tagline">Legal Excellence in TÜRKİYE</span>
                 </span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
             <ul class="nav-menu" id="navMenu">
                 <li><a href="index.html#home" class="nav-link">Home</a></li>
-                <li><a href="index.html#about" class="nav-link">About</a></li>
-                <li><a href="index.html#why-us" class="nav-link">Why Us</a></li>
-                <li><a href="services.html" class="nav-link">Services</a></li>
-                <li><a href="ourexperts.html" class="nav-link">Our Experts</a></li>
-                <li><a href="guides.html" class="nav-link">Guides</a></li>
-                <!-- Glossary link removed and moved to Guides page -->
+                <li><a href="services.html" class="nav-link">Expertise</a></li>
+                <li><a href="ourexperts.html" class="nav-link active">Our People</a></li>
+                <li><a href="guides.html" class="nav-link">Insights</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Team Content V2 -->
-    <div class="team-page-v2">
-        <!-- Hero Section -->
-        <section class="team-hero">
-            <div class="container team-hero-content">
-                <div class="team-hero-icon">
-                    <i class="fas fa-users-viewfinder"></i>
-                </div>
-                <h1>Our People</h1>
-                <p>Meet our team of lawyers providing legal counsel and representation in Turkish law</p>
+    <main id="main-content">
+        <!-- Corporate Plaza Photo Hero -->
+        <section class="ed-people-photo-hero" aria-labelledby="our-people-title">
+            <div class="ed-container">
+                <h1 id="our-people-title" class="ed-page-title">Our People</h1>
+                <p class="ed-people-hero-sub">Our team brings together legal expertise and practical experience in international business.</p>
             </div>
         </section>
 
-        <!-- Founders Section -->
-        <section class="founders-section">
-            <div class="container">
-                <div class="section-label-wrapper">
-                    <span class="section-label">Leadership</span>
-                </div>
-                <h2 class="section-headline">Co-Founders</h2>
-                <div class="section-underline"></div>
+        <!-- Equal-Width Side-by-Side Founding Partners Spread -->
+        <section class="ed-founders-spread" aria-label="Founding partners">
+            <div class="ed-container">
 
-                <div class="founders-grid">
+                <div class="ed-founders-grid">
                     <!-- Büşra Ocak -->
-                    <div class="founder-card">
-                        <div class="founder-image-container">
-                            <img src="busraocak.png" alt="Büşra Ocak - Co-Founder">
+                    <article class="ed-founder-article" id="busra-ocak" aria-labelledby="profile-busra-name" data-disable-auto-article-sections>
+                        <div class="ed-founder-portrait ed-founder-portrait--busra">
+                            <picture>
+                                <source srcset="images/busraocak.webp" type="image/webp">
+                                <img src="busraocak.png" width="856" height="720" decoding="async" fetchpriority="high"
+                                    alt="Büşra Ocak">
+                            </picture>
                         </div>
-                        <div class="founder-content">
-                            <div class="founder-header">
-                                <div class="founder-names">
-                                    <h3>Büşra Ocak</h3>
-                                    <span class="role">Co-Founder & Managing Partner</span>
-                                </div>
-                                <div class="founder-badge">
-                                    <i class="fas fa-star"></i>
-                                </div>
-                            </div>
-                            <div class="founder-bio founder-bio-extended">
-                                <p>Büşra Ocak, as the third generation of a family business in trade and manufacturing,
-                                    gained early entrepreneurial exposure before pursuing law. She specializes in
-                                    contract law, GDPR/KVKK compliance, employment disputes, and commercial litigation.
-                                </p>
-                                <p>Büşra has provided comprehensive legal counsel to leading companies across
-                                    e-commerce, textile, energy, telecommunications, and education sectors. Her
-                                    expertise includes drafting and auditing commercial agreements, managing enforcement
-                                    and debt collection proceedings, implementing data protection frameworks, and
-                                    completing VERBİS registration processes for corporate clients.</p>
-                                <p>She has successfully handled complex contractual disputes and preventive legal
-                                    strategies for businesses navigating regulatory challenges.</p>
-                                <p>She specializes in contract law, employment disputes, commercial litigation, and data protection compliance across Türkiye.</p>
-                            </div>
-                            <div class="founder-details">
-                                <div class="detail-item">
-                                    <i class="fas fa-graduation-cap"></i>
-                                    <span>LL.B. Faculty of Law, Ankara University</span>
-                                </div>
-                                <div class="detail-item">
-                                    <i class="fas fa-briefcase"></i>
-                                    <span>Certified by Turkish Competition & Energy Authorities</span>
-                                </div>
-                                <div class="detail-item">
-                                    <i class="fas fa-gavel"></i>
-                                    <span>Union of Turkish Bar Associations & Istanbul Bar Association</span>
-                                </div>
-                            </div>
+                        <h3 id="profile-busra-name" class="ed-founder-name">Büşra Ocak</h3>
+                        <p class="ed-founder-role">Co-Founder &amp; Managing Partner</p>
 
+                        <div class="ed-bio-body">
+                            <p>Büşra Ocak, as the third generation of a family business in trade and manufacturing, gained early entrepreneurial exposure before pursuing law. She specializes in contract law, GDPR/KVKK compliance, employment disputes, and commercial litigation.</p>
+                            <p>Büşra has provided comprehensive legal counsel to leading companies across e-commerce, textile, energy, telecommunications, and education sectors. Her expertise includes drafting and auditing commercial agreements, managing enforcement and debt collection proceedings, implementing data protection frameworks, and completing VERBİS registration processes for corporate clients.</p>
+                            <p>She has successfully handled complex contractual disputes and preventive legal strategies for businesses navigating regulatory challenges.</p>
+                            <p>She specializes in contract law, employment disputes, commercial litigation, and data protection compliance across Türkiye.</p>
                         </div>
-                    </div>
+
+                        <dl class="ed-credentials">
+                            <div class="ed-credential-item">
+                                <dt>Bar memberships</dt>
+                                <dd>Union of Turkish Bar Associations &amp; Istanbul Bar Association</dd>
+                            </div>
+                            <div class="ed-credential-item">
+                                <dt>Education</dt>
+                                <dd>LL.M. in Private Law, Marmara University<br>LL.B. Faculty of Law, Ankara University</dd>
+                            </div>
+                            <div class="ed-credential-item">
+                                <dt>Certifications</dt>
+                                <dd>Certified by Turkish Competition &amp; Energy Authorities</dd>
+                            </div>
+                        </dl>
+
+                        <div class="ed-founder-actions">
+                            <a href="https://www.linkedin.com/in/ocakbusra/" target="_blank" rel="noopener noreferrer" class="ed-founder-linkedin" aria-label="Büşra Ocak LinkedIn profile">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6a1.9 1.9 0 110-3.8 1.9 1.9 0 010 3.8zM5.3 19.5V10h3.2v9.5H5.3zm5.2 0V10h3.1v1.3h.1c.4-.8 1.5-1.6 3.1-1.6 3.3 0 3.9 2.2 3.9 5v4.8h-3.2v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-3.2z"/></svg>
+                            </a>
+                            <a href="mailto:hi@turkishtradelawyers.com" class="ed-founder-email" aria-label="Email hi@turkishtradelawyers.com">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M3 5.5l7 5 7-5"/></svg>
+                            </a>
+                        </div>
+                    </article>
 
                     <!-- Başak Çavuşoğulları -->
-                    <div class="founder-card">
-                        <div class="founder-image-container">
-                            <img src="basakcavusogullari.png" alt="Başak Çavuşoğulları - Co-Founder">
+                    <article class="ed-founder-article" id="basak-cavusogullari" aria-labelledby="profile-basak-name" data-disable-auto-article-sections>
+                        <div class="ed-founder-portrait ed-founder-portrait--basak">
+                            <picture>
+                                <source srcset="images/basakcavusogullari.webp" type="image/webp">
+                                <img src="basakcavusogullari.png" width="958" height="786" decoding="async" fetchpriority="high"
+                                    alt="Başak Çavuşoğulları">
+                            </picture>
                         </div>
-                        <div class="founder-content">
-                            <div class="founder-header">
-                                <div class="founder-names">
-                                    <h3>Başak Çavuşoğulları</h3>
-                                    <span class="role">Co-Founder & Senior Partner</span>
-                                </div>
-                                <div class="founder-badge">
-                                    <i class="fas fa-star"></i>
-                                </div>
-                            </div>
-                            <div class="founder-bio founder-bio-extended">
-                                <p>Başak Çavuşoğulları handles commercial law, regulatory compliance, and cross-border transactions for European companies expanding into Turkiye. Her approach to managing corporate risk is shaped by her background in international arbitration from her time at Istanbul University Faculty of Law, which helps her draft commercial agreements and structure business operations to prevent disputes before they arise.</p>
-                                <p>She focuses closely on the distinct legal needs of the manufacturing, construction, and machinery sectors. Through this industry experience, she ensures that foreign investments are safely aligned with local corporate regulations and that operational steps are fully protected from day one.</p>
-                                <p>She also manages the firm’s Immigration and Corporate Services practice, where she provides direct guidance to foreign investors and multinationals. In this role, she handles the entire process for company formation, work permits, and corporate residency pathways.</p>
-                            </div>
-                            <div class="founder-details">
-                                <div class="detail-item">
-                                    <i class="fas fa-graduation-cap"></i>
-                                    <span>LL.B. Faculty of Law, Istanbul University</span>
-                                </div>
-                                <div class="detail-item">
-                                    <i class="fas fa-briefcase"></i>
-                                    <span>Member of Young ITOTAM</span>
-                                </div>
-                                <div class="detail-item">
-                                    <i class="fas fa-gavel"></i>
-                                    <span>Union of Turkish Bar Associations & Bursa Bar Association </span>
-                                </div>
-                            </div>
+                        <h3 id="profile-basak-name" class="ed-founder-name">Başak Çavuşoğulları</h3>
+                        <p class="ed-founder-role">Co-Founder &amp; Senior Partner</p>
 
+                        <div class="ed-bio-body">
+                            <p>Başak Çavuşoğulları handles commercial law, regulatory compliance, and cross-border transactions for European companies expanding into Turkiye. Her approach to managing corporate risk is shaped by her background in international arbitration from her time at Istanbul University Faculty of Law, which helps her draft commercial agreements and structure business operations to prevent disputes before they arise.</p>
+                            <p>She focuses closely on the distinct legal needs of the manufacturing, construction, and machinery sectors. Through this industry experience, she ensures that foreign investments are safely aligned with local corporate regulations and that operational steps are fully protected from day one.</p>
+                            <p>She also manages the firm’s Immigration and Corporate Services practice, where she provides direct guidance to foreign investors and multinationals. In this role, she handles the entire process for company formation, work permits, and corporate residency pathways.</p>
                         </div>
-                    </div>
 
+                        <dl class="ed-credentials">
+                            <div class="ed-credential-item">
+                                <dt>Bar memberships</dt>
+                                <dd>Union of Turkish Bar Associations &amp; Bursa Bar Association</dd>
+                            </div>
+                            <div class="ed-credential-item">
+                                <dt>Education</dt>
+                                <dd>LL.B. Faculty of Law, Istanbul University</dd>
+                            </div>
+                            <div class="ed-credential-item">
+                                <dt>Professional memberships</dt>
+                                <dd>Member of Young ITOTAM</dd>
+                            </div>
+                        </dl>
 
+                        <div class="ed-founder-actions">
+                            <a href="https://www.linkedin.com/in/basak-c-b86814398/" target="_blank" rel="noopener noreferrer" class="ed-founder-linkedin" aria-label="Başak Çavuşoğulları LinkedIn profile">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6a1.9 1.9 0 110-3.8 1.9 1.9 0 010 3.8zM5.3 19.5V10h3.2v9.5H5.3zm5.2 0V10h3.1v1.3h.1c.4-.8 1.5-1.6 3.1-1.6 3.3 0 3.9 2.2 3.9 5v4.8h-3.2v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-3.2z"/></svg>
+                            </a>
+                            <a href="mailto:hi@turkishtradelawyers.com" class="ed-founder-email" aria-label="Email hi@turkishtradelawyers.com">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M3 5.5l7 5 7-5"/></svg>
+                            </a>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
+    </main>
 
+    <!-- Preserved Expandia-Inspired Istanbul Landscape Footer -->
+    <footer class="ed-footer ed-footer-istanbul">
+        <!-- Top Briefing / Newsletter Band -->
+        <div class="ed-footer-newsletter-band">
+            <div class="ed-container ed-footer-newsletter-inner">
+                <div class="ed-footer-newsletter-copy">
+                    <h3>Stay ahead on Turkish commercial law.</h3>
+                    <p>Monthly legal and regulatory briefings from the Official Gazette covering international trade, customs, corporate law and compliance in Türkiye.</p>
+                </div>
+                <form class="ed-footer-newsletter-form" action="https://formspree.io/f/mnneobaw" method="POST"
+                    data-conversion-form data-form-id="ourexperts-footer-monitor">
+                    <input type="hidden" name="_subject" value="Turkish Trade Monitor Subscription">
+                    <div class="ed-footer-newsletter-row">
+                        <label for="footer-newsletter-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Corporate email address</label>
+                        <input type="email" id="footer-newsletter-email" name="email" class="ed-footer-newsletter-input"
+                            placeholder="Your corporate email" required>
+                        <button type="submit" class="ed-footer-newsletter-btn">Subscribe</button>
+                    </div>
+                    <p class="form-status ed-footer-form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
 
-    </div>
+        <!-- Main 12-Column Footer Content & Bottom Legal Bar -->
+        <div class="ed-container ed-footer-main">
+            <div class="ed-footer-grid" role="navigation" aria-label="Footer navigation">
+                <!-- Col 1 (span 4): Brand & Institutional Description -->
+                <div class="ed-footer-brand-col">
+                    <a href="index.html#home" class="ed-footer-logo">
+                        <img src="logo.webp" srcset="logo-128.webp 128w, logo.webp 487w" sizes="42px"
+                            width="487" height="513" loading="lazy" decoding="async"
+                            alt="Turkish Trade Lawyers">
+                        <span>Turkish Trade Lawyers</span>
+                    </a>
+                    <p class="ed-footer-desc">
+                        An Istanbul-based law firm advising international companies on Turkish commercial law, market entry, cross-border transactions, regulatory compliance and dispute resolution.
+                    </p>
+                    <address class="ed-footer-address">
+                        Eclipse Maslak Business, Anka Sk. No:5, C-22<br>
+                        Maslak, Sarıyer · Istanbul, Türkiye
+                    </address>
+                    <div class="ed-footer-social" aria-label="Social media">
+                        <a href="https://www.facebook.com/turkishtradelawyers/" target="_blank" rel="noopener noreferrer" class="ed-footer-social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.8V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3h2.6v8h3.4z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/turkish-trade-lawyers" target="_blank" rel="noopener noreferrer" class="ed-footer-social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6a1.9 1.9 0 110-3.8 1.9 1.9 0 010 3.8zM5.3 19.5V10h3.2v9.5H5.3zm5.2 0V10h3.1v1.3h.1c.4-.8 1.5-1.6 3.1-1.6 3.3 0 3.9 2.2 3.9 5v4.8h-3.2v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-3.2z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@TurkishTradeLawyers" target="_blank" rel="noopener noreferrer" class="ed-footer-social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 00-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 001.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 001.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Turkish Trade Lawyers. All rights reserved. | <a href="cookie-policy.html"
-                    style="color: rgba(255,255,255,0.7); text-decoration: none;">Cookie Policy</a></p>
+                <!-- Col 2 (span 2): Expertise (Matches Header) -->
+                <div class="ed-footer-nav-col">
+                    <div class="ed-footer-group">
+                        <h4>Expertise</h4>
+                        <ul>
+                            <li><a href="company-formation-in-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Company Formation</span></a></li>
+                            <li><a href="commercial-contract-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Commercial Contracts</span></a></li>
+                            <li><a href="international-trade-customs-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>International Trade &amp; Customs</span></a></li>
+                            <li><a href="compliance-data-protection-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Data Protection &amp; Privacy</span></a></li>
+                            <li><a href="dispute-resolution-in-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Dispute Resolution</span></a></li>
+                            <li><a href="debt-collection-in-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Debt Collection</span></a></li>
+                            <li><a href="employment-mobility-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Employment &amp; Mobility</span></a></li>
+                            <li><a href="tax-trade-finance-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Tax &amp; Trade Finance</span></a></li>
+                            <li><a href="real-estate-commercial-lease-services-turkey.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Real Estate &amp; Leases</span></a></li>
+                            <li><a href="services.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>View All Expertise</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Col 3 (span 2): Navigation & Insights (Matches Header) -->
+                <div class="ed-footer-nav-col">
+                    <div class="ed-footer-group">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="index.html#home"><span class="ed-footer-dot" aria-hidden="true"></span><span>Home</span></a></li>
+                            <li><a href="services.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Expertise</span></a></li>
+                            <li><a href="industries.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Industries</span></a></li>
+                            <li><a href="regions.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Countries</span></a></li>
+                            <li><a href="ourexperts.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Our People</span></a></li>
+                            <li><a href="contact.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Contact</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ed-footer-group">
+                        <h4>Insights</h4>
+                        <ul>
+                            <li><a href="guides.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Legal Articles</span></a></li>
+                            <li><a href="monitor.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>TTL Monitor</span></a></li>
+                            <li><a href="glossary.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Legal Glossary</span></a></li>
+                            <li><a href="knowledge-base.html"><span class="ed-footer-dot" aria-hidden="true"></span><span>Video Library</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Col 4 (span 4): Contact Glass Card -->
+                <div class="ed-footer-contact-col">
+                    <h4>Contact</h4>
+                    <div class="ed-footer-contact-card">
+                        <p>Planning business operations, a commercial transaction or dispute resolution in Türkiye? Contact our Istanbul office.</p>
+                        <a href="contact.html" class="ed-footer-card-cta">
+                            <span>Contact Our Office</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <div class="ed-footer-card-links">
+                            <a href="mailto:hi@turkishtradelawyers.com" class="ed-footer-card-link">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                    <rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/>
+                                    <path d="M3 5.5l7 5 7-5"/>
+                                </svg>
+                                <span>hi@turkishtradelawyers.com</span>
+                            </a>
+                            <a href="tel:+908503046995" class="ed-footer-card-link">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                    <path d="M4.2 3.5h2.9l1.2 3.4-1.7 1.3a10.4 10.4 0 005.2 5.2l1.3-1.7 3.4 1.2v2.9c0 .9-.7 1.6-1.6 1.6C8.3 17.4 2.6 11.7 2.6 5.1c0-.9.7-1.6 1.6-1.6z"/>
+                                </svg>
+                                <span>+90 850 304 6995</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ed-footer-bottom">
+                <p>&copy; 2026 Turkish Trade Lawyers. All rights reserved.</p>
+                <div class="ed-footer-legal-links">
+                    <a href="privacy-notice.html">Privacy Notice</a>
+                    <a href="cookie-policy.html">Cookie Notice</a>
+                    <a href="disclaimer.html">Legal Disclaimer</a>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script defer src="script.js?v=20261223-ourexperts-v11"></script>
+    <script defer src="homepage-editorial.js?v=20261223-ourexperts-v12"></script>
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
         var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
