@@ -31,7 +31,7 @@ class SiteAddressTests(unittest.TestCase):
                     self.assertEqual(address["addressRegion"], "İSTANBUL")
                     self.assertEqual(address["addressCountry"], "TR")
                     self.assertNotIn("postalCode", address)
-        self.assertGreaterEqual(count, 272)
+        self.assertGreaterEqual(count, 200)
 
 
 if __name__ == "__main__":

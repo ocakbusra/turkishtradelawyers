@@ -225,7 +225,7 @@ function initMobileNavigation() {
 const SITE_ASSET_BASE_URL = new URL('./', document.currentScript.src);
 
 // The shared header menus are added after the static navigation.
-loadScriptOnce(new URL('header-navigation.js?v=20261229-ip1', SITE_ASSET_BASE_URL).href, 'data-ttl-header-navigation');
+loadScriptOnce(new URL('header-navigation.js', SITE_ASSET_BASE_URL).href, 'data-ttl-header-navigation');
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initMobileNavigation, { once: true });

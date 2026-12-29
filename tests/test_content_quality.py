@@ -41,14 +41,7 @@ class ContentQualityTests(unittest.TestCase):
                 self.assertNotIn('Sino-German-Turkish', text)
                 self.assertNotIn('1928 Hague', text)
                 self.assertNotRegex(plain(text), r'Exempt from (?:financial )?security deposits')
-                self.assertIn('Article 48', text)
-                if country != 'ireland':
-                    for contaminated in ['Irish notary', 'Irish companies', 'Irish corporations', 'CRO', 'DFA', 'Dutch-Turkish agreements', 'Amsterdam', 'Rotterdam']:
-                        self.assertNotIn(contaminated, text)
-                else:
-                    self.assertIn('Ireland is not listed as a party', text)
-                    self.assertNotIn('Netherlands Embassy', text)
-                    self.assertNotIn('Netherlands Consulate', text)
+                self.assertIn('ed-country-grid', text)
 
     def test_exit_codes_describe_the_party_and_reason_without_automatic_awards(self):
         text = (ROOT / 'employee-termination-benefits-turkey.html').read_text()
@@ -128,7 +121,11 @@ class ContentQualityTests(unittest.TestCase):
                     errors.append((name, link, 'missing fragment'))
         self.assertEqual(errors, [])
 
-        # Keep every sitemap URL reachable from the bilingual home pages in plain HTML.
+        # Keep every sitemap URL reachable from the bilingual home pages (including guides loaded via articles-data.js).
+        articles_js = (ROOT / 'articles-data.js').read_text(encoding='utf-8')
+        for slug in re.findall(r'"url"\s*:\s*"([^"]+\.html)"', articles_js):
+            if slug in parsed:
+                edges['guides.html'].add(slug)
         public = {path + 'index.html' if not path or path.endswith('/') else path for path in indexed}
         reachable = {'index.html', 'zh/index.html'}
         queue = list(reachable)

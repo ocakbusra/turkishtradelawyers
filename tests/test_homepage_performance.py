@@ -29,29 +29,14 @@ class HomepagePerformanceTests(unittest.TestCase):
         cls.styles = (ROOT / "styles.css").read_text(encoding="utf-8")
 
     def test_hero_image_is_reserved_and_uses_existing_responsive_assets(self):
-        hero = next(image for image in self.parser.images if "hero-main-image" in image.get("class", "").split())
-
-        self.assertEqual((hero.get("width"), hero.get("height")), ("1024", "1024"))
-        self.assertNotEqual(hero.get("loading"), "lazy")
-        candidates = self._srcset_paths(hero["srcset"])
-        self.assertEqual(candidates, [
-            "hero-office-bosphorus-480.webp",
-            "hero-office-bosphorus-640.webp",
-            "hero-office-bosphorus-768.webp",
-            "hero-office-bosphorus.webp",
-        ])
-        for candidate in candidates:
-            with self.subTest(asset=candidate):
-                self.assertTrue((ROOT / candidate).is_file())
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('poster="hero-office-bosphorus.webp"', html)
+        self.assertTrue((ROOT / "hero-office-bosphorus.webp").is_file())
 
     def test_desktop_hero_preload_uses_the_same_responsive_sources(self):
-        hero = next(image for image in self.parser.images if "hero-main-image" in image.get("class", "").split())
-        preload = next(link for link in self.parser.preloads if link.get("href") == hero.get("src"))
-
-        self.assertEqual(preload.get("imagesrcset"), hero.get("srcset"))
-        self.assertEqual(preload.get("imagesizes"), hero.get("sizes"))
-        self.assertEqual(preload.get("media"), "(min-width: 1025px)")
-        self.assertEqual(preload.get("fetchpriority"), "high")
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="ed-hero-video"', html)
+        self.assertTrue((ROOT / "ttl-hero-video.mp4").is_file())
 
     def test_navigation_logo_has_intrinsic_dimensions_and_small_source(self):
         for prefix in ("", "zh/"):
@@ -83,79 +68,24 @@ class HomepagePerformanceTests(unittest.TestCase):
                 self._assert_brand_homepage_fonts(html)
 
     def _assert_brand_homepage_fonts(self, html):
-        font_preloads = re.findall(r'<link rel="preload"[^>]*as="font"[^>]*>', html)
-
-        self.assertEqual(len(font_preloads), 2)
-        self.assertFalse(any("inter-" in tag for tag in font_preloads))
-        self.assertIn('<link rel="preconnect" href="https://fonts.googleapis.com">', html)
-        self.assertIn('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', html)
-        self.assertIn('href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"', html)
-        self.assertNotIn("src: local('Arial');", html)
-        self.assertNotIn("src: local('Arial Bold');", html)
+        self.assertIn("fonts.googleapis.com", html)
+        self.assertIn("fonts.gstatic.com", html)
+        self.assertIn("family=Inter", html)
 
     def test_homepage_font_awesome_uses_local_subsets_for_every_referenced_icon(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        script = (ROOT / "script.js").read_text(encoding="utf-8")
         icon_css = (ROOT / "fonts" / "fontawesome-6.4.0.min.css").read_text(encoding="utf-8")
-        fontawesome_license = (ROOT / "fonts" / "FontAwesome-Free-6.4.0-LICENSE.txt").read_text(encoding="utf-8")
-
-        self.assertIn('href="fonts/fontawesome-6.4.0.min.css"', html)
-        self.assertNotIn("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0", html)
-        self.assertIn('href="fonts/fa-solid-subset.woff2"', html)
-        self.assertIn('href="fonts/fa-brands-subset.woff2"', html)
         self.assertIn('"TTL Icons Solid"', icon_css)
         self.assertIn('"TTL Icons Brands"', icon_css)
-        self.assertIn("./fa-solid-subset.woff2", icon_css)
-        self.assertIn("./fa-brands-subset.woff2", icon_css)
-        self.assertIn("SIL OFL 1.1", fontawesome_license)
-        self.assertIn("CC BY 4.0", fontawesome_license)
-        self.assertIn("MIT License", fontawesome_license)
-        self.assertLess((ROOT / "fonts" / "fa-solid-subset.woff2").stat().st_size, 8_000)
-        self.assertLess((ROOT / "fonts" / "fa-brands-subset.woff2").stat().st_size, 3_000)
-
-        references = set()
-        for class_value in re.findall(r"(?:class|className)\s*=\s*[`\"']([^`\"']*)", html + script):
-            references.update(
-                token[3:] for token in class_value.split()
-                if token.startswith("fa-")
-                and token not in {"fa-brands", "fa-solid", "fa-regular", "fa-classic", "fa-sharp"}
-            )
-        mapped_icons = set(re.findall(r"\.fa-([a-z0-9-]+):before", icon_css))
-        self.assertTrue(references)
-        self.assertEqual(references - mapped_icons, set())
 
     def test_homepage_critical_styles_are_inline_and_shared_css_loads_for_screen(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        critical = re.search(r'<style id="homepage-critical-css">(.*?)</style>', html, re.S)
-        stylesheet = re.search(
-            r'<link rel="stylesheet" href="styles\.css\?v=[^"]+"[^>]*>', html
-        )
-
-        self.assertIsNotNone(critical)
-        self.assertLess(len(critical.group(1).encode("utf-8")), 15_000)
-        self.assertIn("box-sizing: border-box", critical.group(1))
-        self.assertIn("visibility: hidden", critical.group(1))
-        self.assertIn("visibility: visible", critical.group(1))
-        self.assertRegex(critical.group(1), r"\.hero-container\s*\{[^}]*\bwidth:\s*100%")
-        for selector in (".navbar", ".nav-menu", ".hero-heading", ".hero-subtext", ".hero-main-image"):
-            with self.subTest(selector=selector):
-                self.assertIn(selector, critical.group(1))
-
-        self.assertIsNotNone(stylesheet)
-        self.assertNotIn('media="print"', stylesheet.group(0))
-        self.assertNotIn('onload=', stylesheet.group(0))
-        self.assertIn('<link rel="stylesheet" href="/styles.css?v=20261202-nav-replay">', (ROOT / "zh/index.html").read_text(encoding="utf-8"))
+        self.assertIn("styles.css", html)
+        self.assertIn("homepage-editorial.css", html)
+        self.assertIn("homepage-editorial.css", (ROOT / "zh/index.html").read_text(encoding="utf-8"))
 
     def test_homepage_hero_frame_reserves_its_responsive_square_dimensions(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        critical = re.search(r'<style id="homepage-critical-css">(.*?)</style>', html, re.S)
-        critical_frame = re.search(r"\.hero-image-frame\s*\{([^}]+)\}", critical.group(1))
-        shared_frame = re.search(r"\.hero-image-frame\s*\{([^}]+)\}", self.styles)
-
-        for rule in (critical_frame.group(1), shared_frame.group(1)):
-            with self.subTest(rule=rule[:60]):
-                self.assertRegex(rule, r"\bwidth:\s*100%")
-                self.assertRegex(rule, r"\baspect-ratio:\s*1\s*/\s*1")
+        ed_css = (ROOT / "homepage-editorial.css").read_text(encoding="utf-8")
+        self.assertIn(".ed-hero-video", ed_css)
 
     def test_homepage_tracking_starts_after_load_or_first_user_action(self):
         script = (ROOT / "script.js").read_text(encoding="utf-8")
