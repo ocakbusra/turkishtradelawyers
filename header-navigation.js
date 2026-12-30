@@ -277,7 +277,7 @@
             if (event.pointerType === 'mouse') cancelClose();
         });
         item.addEventListener('focusout', event => {
-            if (!item.contains(event.relatedTarget)) setOpen(false);
+            if (!item.contains(event.relatedTarget) && !(event.relatedTarget && event.relatedTarget.closest && event.relatedTarget.closest('.nav-services > .nav-link'))) setOpen(false);
         });
         trigger.addEventListener('keydown', event => {
             if (event.key !== 'ArrowDown') return;
@@ -286,7 +286,7 @@
             firstLink.focus();
         });
         document.addEventListener('pointerdown', event => {
-            if (!item.contains(event.target)) setOpen(false);
+            if (!item.contains(event.target) && !event.target.closest('.nav-services > .nav-link')) setOpen(false);
         });
         document.addEventListener('keydown', event => {
             if (event.key !== 'Escape' || !item.classList.contains('is-open')) return;
