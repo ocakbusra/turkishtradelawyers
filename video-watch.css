@@ -1,5 +1,46 @@
-.watch-page {
+body.watch-page {
     --watch-width: 1080px;
+    background: #ffffff;
+}
+
+body.watch-page .navbar {
+    background: #ffffff !important;
+    background-image: none !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    box-shadow: none !important;
+    color: #1a2742 !important;
+}
+
+body.watch-page .navbar .logo-icon {
+    filter: none !important;
+}
+
+body.watch-page .navbar .logo-main,
+body.watch-page .navbar .nav-link {
+    color: #1a2742 !important;
+}
+
+body.watch-page .navbar .nav-link:hover {
+    color: var(--navy, #1E3A8A) !important;
+}
+
+body.watch-page .navbar .ttl-language-selector button,
+body.watch-page .navbar .ttl-language-selector a,
+body.watch-page .navbar .ttl-language-selector select,
+body.watch-page .navbar .ttl-lang-btn {
+    color: #17243b !important;
+    border-color: rgba(23, 36, 59, 0.25) !important;
+    background-color: transparent !important;
+}
+
+body.watch-page .navbar .nav-toggle span {
+    background: #1a2742 !important;
+}
+
+.watch-page .breadcrumb {
+    padding: 96px 0 14px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
 }
 
 .watch-page .breadcrumb-nav {
@@ -8,41 +49,59 @@
 
 .watch-main {
     max-width: var(--watch-width);
-    padding-block: clamp(22px, 3vw, 44px) clamp(45px, 7vw, 96px);
+    padding-block: clamp(28px, 3.5vw, 48px) clamp(56px, 7vw, 96px);
     scroll-margin-top: 72px;
 }
 
 .watch-header {
-    max-width: 46rem;
-    margin-bottom: clamp(18px, 2.8vw, 32px);
+    max-width: 52rem;
+    margin-bottom: clamp(20px, 3vw, 34px);
+}
+
+body.watch-page .kb-eyebrow {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    min-height: 0;
+    margin: 0 0 12px;
+    font-family: var(--ed-font-sans, "Inter", sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy, #1E3A8A);
+}
+
+body.watch-page .kb-eyebrow i {
+    display: none;
 }
 
 .watch-header h1 {
-    color: var(--kb-ink);
-    font-family: Manrope, Inter, sans-serif;
-    font-size: clamp(1.65rem, 4.2vw, 3.15rem);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -.045em;
+    color: #111827;
+    font-family: var(--ed-font-sans, "Inter", sans-serif);
+    font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
     overflow-wrap: anywhere;
+    margin: 0;
 }
 
 .watch-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr);
     align-items: start;
-    gap: clamp(20px, 3.5vw, 48px);
+    gap: clamp(24px, 3.5vw, 48px);
 }
 
 .watch-stage {
     display: grid;
     justify-items: center;
-    padding: clamp(12px, 2vw, 22px);
-    border: 1px solid #152753;
-    border-radius: 20px;
-    background:
-        radial-gradient(ellipse at 50% 0%, #253f79, transparent 75%),
-        #111c34;
+    padding: clamp(16px, 2vw, 24px);
+    border: 1px solid #e5e7eb;
+    border-radius: 0;
+    background: #0f172a;
 }
 
 .watch-stage iframe {
@@ -51,17 +110,18 @@
     height: auto;
     aspect-ratio: 9 / 16;
     border: 0;
-    border-radius: 11px;
+    border-radius: 0;
     background: #0b1223;
-    box-shadow: 0 0 0 1px #ffffff30, 0 14px 36px #080f2455;
+    box-shadow: none;
 }
 
 .watch-description {
     min-width: 0;
-    padding: clamp(17px, 2.3vw, 30px);
-    border: 1px solid var(--kb-line);
-    border-radius: 16px;
-    background: #fff;
+    padding: clamp(20px, 2.6vw, 32px);
+    border: 1px solid #e5e7eb;
+    border-left: 2px solid var(--navy, #1E3A8A);
+    border-radius: 0;
+    background: #ffffff;
 }
 
 .watch-meta {
@@ -70,52 +130,81 @@
     align-items: center;
     gap: 7px 12px;
     margin-bottom: 14px;
-    color: var(--kb-text);
-    font-size: .79rem;
+    color: #667085;
+    font-size: 0.78rem;
     line-height: 1.4;
 }
 
+body.watch-page .kb-topic {
+    color: var(--navy, #1E3A8A);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 .watch-description h2 {
-    color: var(--kb-ink);
-    font-size: 1.3rem;
+    color: #111827;
+    font-family: var(--ed-font-sans, "Inter", sans-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    margin: 0;
 }
 
 .watch-summary {
-    margin-top: 8px;
-    color: var(--kb-text);
+    margin-top: 12px;
+    color: #344054;
+    font-size: 0.96rem;
+    line-height: 1.7;
+}
+
+.watch-takeaways {
+    margin: 14px 0 0;
+    padding-left: 18px;
+    color: #344054;
+    font-size: 0.93rem;
     line-height: 1.65;
 }
 
+.watch-takeaways li + li {
+    margin-top: 6px;
+}
+
 .watch-service-link {
-    margin-top: 16px;
-    color: var(--kb-text);
-    line-height: 1.6;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    color: #475467;
+    font-size: 0.92rem;
+    line-height: 1.65;
 }
 
 .watch-service-link a {
-    color: var(--navy);
-    font-weight: 700;
+    color: var(--navy, #1E3A8A);
+    font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .watch-back {
-    margin-top: 14px;
+    margin-top: 18px;
     justify-content: flex-start;
+    color: var(--navy, #1E3A8A);
 }
 
 .watch-original {
-    margin-top: 18px;
-    padding-top: 15px;
-    border-top: 1px solid var(--kb-line);
-    color: var(--kb-text);
-    font-size: .875rem;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    color: #475467;
+    font-size: 0.875rem;
 }
 
 .watch-original summary {
     width: fit-content;
-    color: var(--navy);
-    font-weight: 700;
+    color: var(--navy, #1E3A8A);
+    font-weight: 600;
     cursor: pointer;
 }
 
@@ -123,10 +212,11 @@
     margin-top: 10px;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+    line-height: 1.65;
 }
 
 .watch-original .watch-archive-note {
-    color: var(--kb-ink);
+    color: #111827;
     font-weight: 600;
 }
 
@@ -136,6 +226,10 @@
     }
 
     .watch-stage {
-        padding: 11px;
+        padding: 12px;
+    }
+
+    .watch-description {
+        padding: 20px 18px;
     }
 }

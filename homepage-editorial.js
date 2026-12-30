@@ -198,7 +198,10 @@
             matched.forEach(function (el, idx) {
                 el.setAttribute('data-ed-reveal', '');
                 if (group.stagger && idx > 0) {
-                    el.style.setProperty('--ed-delay', (idx * group.stagger) + 'ms');
+                    var delay = el.classList.contains('ed-dir-item')
+                        ? (idx % 3) * 45
+                        : Math.min(idx * group.stagger, 360);
+                    el.style.setProperty('--ed-delay', delay + 'ms');
                 }
                 elements.push(el);
             });
@@ -219,8 +222,8 @@
                 }
             });
         }, {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
+            threshold: 0.05,
+            rootMargin: '0px 0px -10px 0px'
         });
 
         elements.forEach(function (el) {
