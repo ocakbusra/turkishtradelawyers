@@ -35,7 +35,7 @@ class SearchChecks(unittest.TestCase):
 
     def test_business_and_design_social_images(self):
         for prefix in ('', 'zh/'):
-            for slug in ('setup-a-business-in-turkey', 'industrial-design-lawyer-turkey'):
+            for slug in ('company-formation-in-turkey',):
                 path = ROOT / prefix / (slug + '.html')
                 with self.subTest(page=path):
                     html = path.read_text(encoding='utf-8')

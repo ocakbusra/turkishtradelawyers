@@ -474,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="footer-grid" role="navigation" aria-label="页脚">
                 <div class="footer-col">
                     <h4>服务</h4>
-                    <a href="${basePath}setup-a-business-in-turkey.html">在土耳其设立企业</a>
+                    <a href="${basePath}company-formation-in-turkey.html">在土耳其设立企业</a>
                     <a href="${basePath}international-trade-customs-services-turkey.html">土耳其国际贸易与海关服务</a>
                     <a href="${basePath}commercial-contract-services-turkey.html">土耳其商业合同服务</a>
                     <a href="${basePath}compliance-data-protection-services-turkey.html">土耳其合规与数据保护服务</a>
