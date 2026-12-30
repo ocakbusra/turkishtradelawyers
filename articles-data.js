@@ -1,6 +1,21 @@
 // Structured article archive metadata for Turkish Trade Lawyers
 window.TTL_ARTICLES = [
   {
+    "url": "turkish-customer-concordat-foreign-creditor-claim.html",
+    "title": "A Turkish Customer Files for Concordat: What Should a Foreign Creditor Do First?",
+    "description": "How a foreign supplier can verify a Turkish concordat order, distinguish the two notice periods and document an invoice claim for the commissioner.",
+    "primaryExpertise": "Debt Collection",
+    "relatedExpertise": [
+      "Dispute Resolution"
+    ],
+    "industry": "General Cross-Industry",
+    "date": "2026-12-30",
+    "dateDisplay": "December 30,2026",
+    "year": "2026",
+    "image": "images/guides/concordat-creditor-delivery-receipt-court-file.webp",
+    "featured": false
+  },
+  {
     "url": "changing-employee-workplace-turkey-team-relocation.html",
     "title": "Changing an Employee’s Workplace in Turkey: Moving a Team to Another Site",
     "description": "When a Turkish employer moves a team, the contract, the new commute and each employee’s written response determine whether it can require attendance.",
