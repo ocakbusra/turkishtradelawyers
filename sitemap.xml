@@ -2,6 +2,15 @@
 <urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.turkishtradelawyers.com/eu-turkiye-aeo-mutual-recognition.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.turkishtradelawyers.com/eu-turkiye-aeo-mutual-recognition.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.turkishtradelawyers.com/zh/eu-turkiye-aeo-mutual-recognition.html" />
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.turkishtradelawyers.com/zh/eu-turkiye-aeo-mutual-recognition.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.turkishtradelawyers.com/eu-turkiye-aeo-mutual-recognition.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.turkishtradelawyers.com/zh/eu-turkiye-aeo-mutual-recognition.html" />
     <lastmod>2026-12-30</lastmod>
     <priority>0.8</priority>
   </url>

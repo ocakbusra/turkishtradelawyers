@@ -112,7 +112,186 @@
 <link href="https://www.turkishtradelawyers.com/kvkk-compliance-checklist.html" hreflang="en" rel="alternate"/>
 <link href="https://www.turkishtradelawyers.com/zh/kvkk-compliance-checklist.html" hreflang="zh-CN" rel="alternate"/>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/><link href="../styles.css" rel="stylesheet"/><link href="../homepage-editorial.css?v=20261229-zh1" rel="stylesheet"/><link href="../guides-editorial.css?v=20261229-zh1" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/><link href="../styles.css" rel="stylesheet"/><link href="../homepage-editorial.css?v=20261229-zh1" rel="stylesheet"/><link href="../guides-editorial.css?v=20261229-zh1" rel="stylesheet"/>
+<style>
+        body.ttl-editorial-article .article-content .kvkk-checklist {
+            width: 100%;
+            box-sizing: border-box;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-left: 2px solid var(--navy, #1E3A8A);
+            border-radius: 0;
+            box-shadow: none;
+            margin: 0 0 8px;
+        }
+        body.ttl-editorial-article .article-content .checklist-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 24px;
+            background: #f5f7fa;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+        }
+        body.ttl-editorial-article .article-content .checklist-eyebrow {
+            font-family: var(--ed-font-sans, 'Inter', sans-serif);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--navy, #1E3A8A);
+        }
+        body.ttl-editorial-article .article-content .checklist-meta-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        body.ttl-editorial-article .article-content .checklist-progress-text {
+            font-family: var(--ed-font-sans, 'Inter', sans-serif);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #475467;
+            font-variant-numeric: tabular-nums;
+        }
+        body.ttl-editorial-article .article-content .checklist-reset-btn {
+            appearance: none;
+            background: transparent;
+            border: 1px solid #d0d5dd;
+            border-radius: 0;
+            padding: 4px 10px;
+            font-family: var(--ed-font-sans, 'Inter', sans-serif);
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: #475467;
+            cursor: pointer;
+        }
+        body.ttl-editorial-article .article-content .checklist-reset-btn:hover {
+            border-color: var(--navy, #1E3A8A);
+            color: var(--navy, #1E3A8A);
+            background: #ffffff;
+        }
+        body.ttl-editorial-article .article-content .checklist-reset-btn[hidden] {
+            display: none;
+        }
+        body.ttl-editorial-article .article-content .checklist-progress-track {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: transparent;
+        }
+        body.ttl-editorial-article .article-content .checklist-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--navy, #1E3A8A);
+            transition: width 0.25s ease;
+        }
+        body.ttl-editorial-article .article-content .checklist-body {
+            padding: 0;
+            background: #ffffff;
+        }
+        body.ttl-editorial-article .article-content .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin: 0;
+            padding: 18px 24px;
+            border-bottom: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            user-select: none;
+        }
+        body.ttl-editorial-article .article-content .checklist-item:last-child {
+            border-bottom: none;
+        }
+        body.ttl-editorial-article .article-content .checklist-item:hover {
+            background: #f9fafb;
+        }
+        body.ttl-editorial-article .article-content .checklist-item.is-checked {
+            background: #f8fafc;
+        }
+        body.ttl-editorial-article .article-content .checklist-input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            pointer-events: none;
+        }
+        body.ttl-editorial-article .article-content .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            border-radius: 0;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+            position: relative;
+        }
+        body.ttl-editorial-article .article-content .checklist-item:hover .custom-checkbox {
+            border-color: var(--navy, #1E3A8A);
+        }
+        body.ttl-editorial-article .article-content .checklist-item.is-checked .custom-checkbox {
+            background: var(--navy, #1E3A8A);
+            border-color: var(--navy, #1E3A8A);
+        }
+        body.ttl-editorial-article .article-content .checklist-item.is-checked .custom-checkbox::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid #ffffff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        body.ttl-editorial-article .article-content .item-content {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        body.ttl-editorial-article .article-content .kvkk-checklist .item-content h2 {
+            background: transparent !important;
+            border: none !important;
+            border-top: none !important;
+            padding: 0 !important;
+            margin: 0 0 4px 0 !important;
+            font-family: var(--ed-font-sans, 'Inter', sans-serif) !important;
+            font-size: 1rem !important;
+            font-weight: 500 !important;
+            line-height: 1.45 !important;
+            color: #111827 !important;
+        }
+        body.ttl-editorial-article .article-content .checklist-item.is-checked .item-content h2 {
+            color: #667085 !important;
+            text-decoration: line-through;
+            text-decoration-color: #98a2b3;
+        }
+        body.ttl-editorial-article .article-content .kvkk-checklist .item-content p {
+            margin: 0 !important;
+            color: #475467;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+        body.ttl-editorial-article .article-content .kvkk-checklist .item-content a {
+            color: var(--navy, #1E3A8A);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        @media (max-width: 768px) {
+            body.ttl-editorial-article .article-content .checklist-toolbar {
+                padding: 14px 16px;
+            }
+            body.ttl-editorial-article .article-content .checklist-item {
+                padding: 16px;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
 <body class="ttl-editorial-home ttl-editorial-guides ttl-editorial-article" data-disable-auto-breadcrumb=""><nav aria-label="主导航" class="navbar" id="navbar">
 <div class="nav-container">
 <a class="nav-logo" href="index.html#home">
@@ -151,88 +330,84 @@
 </div>
 <main class="article-section advertising-regulation-article">
 <div class="container article-container article-layout">
-<article data-disable-auto-article-sections="">
-<a class="return-link" href="/zh/guides.html"><i class="fas fa-arrow-left"></i> 返回指南</a>
- KVKK Checklist 
-<div class="kvkk-checklist">
-<div class="checklist-header">
-
-<p class="subtitle">酒店身份证件复印禁令——第2025/2120号决定</p>
+<article data-disable-auto-article-sections=""><section class="article-content"><div class="guide-body">
+<div class="kvkk-checklist" id="zhKvkkChecklist">
+<div class="checklist-toolbar">
+<span class="checklist-eyebrow">需要立即采取的行动 · 第2025/2120号决定</span>
+<div class="checklist-meta-actions">
+<span aria-live="polite" class="checklist-progress-text" id="zhChecklistProgressText">0 / 8 已完成</span>
+<button class="checklist-reset-btn" hidden="" id="zhChecklistResetBtn" type="button">重置</button>
 </div>
-<div class="checklist-banner">
-                需要立即采取的行动
-            </div>
+<div aria-hidden="true" class="checklist-progress-track"><div class="checklist-progress-bar" id="zhChecklistProgressBar"></div></div>
+</div>
 <div class="checklist-body">
-<!-- Item 1 -->
-<div class="checklist-item">
-<div class="custom-checkbox"></div>
+<label class="checklist-item" for="zh-kvkk-step-1">
+<input class="checklist-input" data-step="1" id="zh-kvkk-step-1" type="checkbox"/>
+<span aria-hidden="true" class="custom-checkbox"></span>
 <div class="item-content">
 <h2>停止复印身份证件</h2>
-<p>立即停止在入住登记处复印/扫描任何身份证及护照。有关基础规则，请参阅我们的 <a href="/zh/no-more-id-photocopies-at-hotels-turkey-aligns-with-eu.html">土耳其酒店护照复印规则指南</a>.</p>
+<p>立即停止在入住登记处复印/扫描任何身份证及护照。有关基础规则，请参阅我们的 <a href="no-more-id-photocopies-at-hotels-turkey-aligns-with-eu.html">土耳其酒店护照复印规则指南</a>。</p>
 </div>
-</div>
-<!-- Item 2 -->
-<div class="checklist-item">
-<div class="custom-checkbox"></div>
+</label>
+<label class="checklist-item" for="zh-kvkk-step-2">
+<input class="checklist-input" data-step="2" id="zh-kvkk-step-2" type="checkbox"/>
+<span aria-hidden="true" class="custom-checkbox"></span>
 <div class="item-content">
 <h2>查明现有档案</h2>
 <p>在实物及数字存储系统中查找此前收集的全部身份证件复印件。</p>
 </div>
-</div>
-<!-- Item 3 -->
-<div class="checklist-item">
-<div class="custom-checkbox"></div>
+</label>
+<label class="checklist-item" for="zh-kvkk-step-3">
+<input class="checklist-input" data-step="3" id="zh-kvkk-step-3" type="checkbox"/>
+<span aria-hidden="true" class="custom-checkbox"></span>
 <div class="item-content">
 <h2>销毁存档副本</h2>
 <p>按照KVKK第7条指引，妥善处理全部身份证件复印件。记录销毁过程。</p>
 </div>
-</div>
-<!-- Item 4 -->
-<div class="checklist-item">
-<div class="custom-checkbox"></div>
+</label>
+<label class="checklist-item" for="zh-kvkk-step-4">
+<input class="checklist-input" data-step="4" id="zh-kvkk-step-4" type="checkbox"/>
+<span aria-hidden="true" class="custom-checkbox"></span>
 <div class="item-content">
 <h2>更新入住登记程序</h2>
 <p>将登记流程调整为仅进行目视核验。工作人员查看身份证件，手动输入所需数据。</p>
 </div>
-</div>
-<!-- Item 5 -->
-<div class="checklist-item">
-<div class="custom-checkbox"></div>
+</label>
+<label class="checklist-item" for="zh-kvkk-step-5">
+<input class="checklist-input" data-step="5" id="zh-kvkk-step-5" type="checkbox"/>
+<span aria-hidden="true" class="custom-checkbox"></span>
 <div class="item-content">
 <h2>培训前台人员</h2>
 <p>确保所有人员了解新要求，并能够在客人询问时作出解释。</p>
 </div>
-</div>
-<!-- Item 6 -->
-<div class="checklist-item">
-<div class="custom-checkbox"></div>
+</label>
+<label class="checklist-item" for="zh-kvkk-step-6">
+<input class="checklist-input" data-step="6" id="zh-kvkk-step-6" type="checkbox"/>
+<span aria-hidden="true" class="custom-checkbox"></span>
 <div class="item-content">
 <h2>审查IT系统</h2>
 <p>检查酒店管理软件、云存储及备份系统中存储的身份证件图像。</p>
 </div>
-</div>
-<!-- Item 7 -->
-<div class="checklist-item">
-<div class="custom-checkbox"></div>
+</label>
+<label class="checklist-item" for="zh-kvkk-step-7">
+<input class="checklist-input" data-step="7" id="zh-kvkk-step-7" type="checkbox"/>
+<span aria-hidden="true" class="custom-checkbox"></span>
 <div class="item-content">
 <h2>更新隐私告知</h2>
 <p>修订您的KVKK告知文本（aydınlatma metni），以反映当前数据处理实践。</p>
 </div>
-</div>
-<!-- Item 8 -->
-<div class="checklist-item">
-<div class="custom-checkbox"></div>
+</label>
+<label class="checklist-item" for="zh-kvkk-step-8">
+<input class="checklist-input" data-step="8" id="zh-kvkk-step-8" type="checkbox"/>
+<span aria-hidden="true" class="custom-checkbox"></span>
 <div class="item-content">
 <h2>记录合规情况</h2>
 <p>保存政策变更、员工培训及销毁程序记录，以备可能的审计。</p>
 </div>
+</label>
 </div>
 </div>
-</div>
-<div style="text-align: center; margin-bottom: 40px;">
-<p style="color: #64748B; font-size: 0.9em; margin-top: 20px;">本核查清单仅供参考，不构成法律意见。</p>
-</div>
-</article>
+</div></section></article>
 <aside aria-label="合规支持" class="advertising-article-sidebar">
 <div class="advertising-sidebar-stack">
 <section aria-labelledby="sidebar-form-title" class="advertising-sidebar-form-card advertising-sidebar-cta-form advertising-sidebar-cta-form--variant-b">
@@ -404,5 +579,44 @@
 </div>
 </div>
 </div>
-</footer><script src="../script.js?v=20261223-ourexperts-v11"></script><script src="../homepage-editorial.js?v=20261228-dp3"></script></body>
+</footer>
+<script>
+(function () {
+    const root = document.getElementById('zhKvkkChecklist');
+    if (!root) return;
+    const STORAGE_KEY = 'ttl_zh_kvkk_hotel_checklist_v1';
+    const inputs = Array.from(root.querySelectorAll('.checklist-input'));
+    const progressText = document.getElementById('zhChecklistProgressText');
+    const progressBar = document.getElementById('zhChecklistProgressBar');
+    const resetBtn = document.getElementById('zhChecklistResetBtn');
+    function loadState() {
+        try { const raw = window.localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; }
+    }
+    function saveState(state) {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function render() {
+        let done = 0;
+        const state = {};
+        inputs.forEach(input => {
+            const row = input.closest('.checklist-item');
+            if (row) row.classList.toggle('is-checked', input.checked);
+            if (input.checked) { done += 1; state[input.dataset.step] = true; }
+        });
+        if (progressText) progressText.textContent = done + ' / ' + inputs.length + ' 已完成';
+        if (progressBar) progressBar.style.width = Math.round((done / inputs.length) * 100) + '%';
+        if (resetBtn) resetBtn.hidden = done === 0;
+        saveState(state);
+    }
+    const saved = loadState();
+    inputs.forEach(input => {
+        if (saved[input.dataset.step]) input.checked = true;
+        input.addEventListener('change', render);
+    });
+    root.querySelectorAll('.item-content a').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
+    if (resetBtn) resetBtn.addEventListener('click', () => { inputs.forEach(i => { i.checked = false; }); render(); });
+    render();
+})();
+</script>
+<script src="../script.js?v=20261223-ourexperts-v11"></script><script src="../homepage-editorial.js?v=20261228-dp3"></script></body>
 </html>
