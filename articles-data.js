@@ -1,6 +1,21 @@
 // Structured article archive metadata for Turkish Trade Lawyers
 window.TTL_ARTICLES = [
   {
+    "url": "eu-turkiye-aeo-mutual-recognition.html",
+    "title": "EU–Türkiye AEO mutual recognition for importers and exporters",
+    "description": "EU–Türkiye AEO mutual recognition for importers and exporters, covering eligible operators, customs controls, examination priority and data-sharing consent.",
+    "primaryExpertise": "International Trade & Customs",
+    "relatedExpertise": [
+      "Commercial Contracts"
+    ],
+    "industry": "Logistics & Supply Chain",
+    "date": "2026-12-30",
+    "dateDisplay": "December 30,2026",
+    "year": "2026",
+    "image": "images/guides/eu-turkiye-aeo-mutual-recognition.webp",
+    "featured": false
+  },
+  {
     "url": "turkish-customer-concordat-foreign-creditor-claim.html",
     "title": "A Turkish Customer Files for Concordat: What Should a Foreign Creditor Do First?",
     "description": "How a foreign supplier can verify a Turkish concordat order, distinguish the two notice periods and document an invoice claim for the commissioner.",
