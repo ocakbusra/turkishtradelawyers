@@ -1846,7 +1846,7 @@ window.TTL_ARTICLES = [
   {
     "url": "data-controller-representative-checklist.html",
     "title": "Does Your Company Need a Data Controller Representative in Türkiye?",
-    "description": "Find out whether your foreign company needs a data controller representative in Türkiye under KVKK Law No. 6698, complete the interactive self-assessment, and download the PDF checklist.",
+    "description": "Find out whether your foreign company needs a data controller representative in Türkiye under KVKK Law No. 6698 and download our 9-point PDF self-assessment checklist.",
     "primaryExpertise": "Data Protection & Privacy",
     "relatedExpertise": [
       "Company Formation"
