@@ -1,6 +1,36 @@
 // Structured article archive metadata for Turkish Trade Lawyers
 window.TTL_ARTICLES = [
   {
+    "url": "foreign-corporate-shareholder-turkey-inconsistent-formation-documents.html",
+    "title": "Registering a Foreign Corporate Shareholder in Turkey: When the Parent’s Documents Do Not Match",
+    "description": "How to reconcile a foreign founder’s registered name, board approval and signing authority in the incorporation file for a Turkish limited liability company.",
+    "primaryExpertise": "Company Formation",
+    "relatedExpertise": [
+      "Commercial Contracts"
+    ],
+    "industry": "General Cross-Industry",
+    "date": "2026-12-31",
+    "dateDisplay": "December 31,2026",
+    "year": "2026",
+    "image": "images/guides/foreign-founder-registry-extract-resolution-signature.webp",
+    "featured": false
+  },
+  {
+    "url": "tareks-model-number-mismatch-importer-test-report.html",
+    "title": "A Model Number Mismatch in TAREKS: How Should the Turkish Importer Respond?",
+    "description": "How a Turkish importer can distinguish an incorrect TAREKS model entry from a test report that does not cover the electrical appliance presented for inspection.",
+    "primaryExpertise": "International Trade & Customs",
+    "relatedExpertise": [
+      "Product Registration & Compliance"
+    ],
+    "industry": "General Cross-Industry",
+    "date": "2026-12-31",
+    "dateDisplay": "December 31,2026",
+    "year": "2026",
+    "image": "images/guides/tareks-kettle-model-plate-test-report.webp",
+    "featured": false
+  },
+  {
     "url": "eu-turkiye-aeo-mutual-recognition.html",
     "title": "EU–Türkiye AEO mutual recognition for importers and exporters",
     "description": "EU–Türkiye AEO mutual recognition for importers and exporters, covering eligible operators, customs controls, examination priority and data-sharing consent.",
