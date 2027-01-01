@@ -1,6 +1,36 @@
 // Structured article archive metadata for Turkish Trade Lawyers
 window.TTL_ARTICLES = [
   {
+    "url": "buying-property-turkey-residence-citizenship-checks.html",
+    "title": "Buying Property in Turkey: Which Checks Differ for Residence and Citizenship Applications?",
+    "description": "Compare the title, acquisition value and family evidence a foreign buyer needs before buying the same Turkish apartment for residence or investment citizenship.",
+    "primaryExpertise": "Real Estate & Commercial Leases",
+    "relatedExpertise": [
+      "Market Entry"
+    ],
+    "industry": "Real Estate",
+    "date": "2027-01-01",
+    "dateDisplay": "January 1,2027",
+    "year": "2027",
+    "image": "images/guides/istanbul-apartment-keys-title-plan.webp",
+    "featured": false
+  },
+  {
+    "url": "turkish-supply-contract-istac-court-clause.html",
+    "title": "When a Turkish Supply Contract Names Both ISTAC and a Court",
+    "description": "Which forum hears an invoice claim when a Turkish supply framework selects ISTAC arbitration and a purchase order gives a court exclusive jurisdiction?",
+    "primaryExpertise": "Dispute Resolution",
+    "relatedExpertise": [
+      "Commercial Contracts"
+    ],
+    "industry": "General Cross-Industry",
+    "date": "2027-01-01",
+    "dateDisplay": "January 1,2027",
+    "year": "2027",
+    "image": "images/guides/supply-framework-order-machined-flange.webp",
+    "featured": false
+  },
+  {
     "url": "foreign-corporate-shareholder-turkey-inconsistent-formation-documents.html",
     "title": "Registering a Foreign Corporate Shareholder in Turkey: When the Parent’s Documents Do Not Match",
     "description": "How to reconcile a foreign founder’s registered name, board approval and signing authority in the incorporation file for a Turkish limited liability company.",
