@@ -1,6 +1,36 @@
 // Structured article archive metadata for Turkish Trade Lawyers
 window.TTL_ARTICLES = [
   {
+    "url": "ai-recruitment-turkey-automated-hiring-decisions.html",
+    "title": "AI Recruitment in Turkey and Challenges to Automated Hiring Decisions",
+    "description": "How Turkish employers can assess a candidate’s objection to automated shortlisting, examine the recruiter’s role and obtain the relevant records from the provider.",
+    "primaryExpertise": "Data Protection & Privacy",
+    "relatedExpertise": [
+      "Employment & Mobility"
+    ],
+    "industry": "General Cross-Industry",
+    "date": "2027-01-02",
+    "dateDisplay": "January 2, 2027",
+    "year": "2027",
+    "image": "images/guides/recruiter-reviewing-cv-and-automated-shortlist.webp",
+    "featured": false
+  },
+  {
+    "url": "turkish-property-foreign-company-local-subsidiary.html",
+    "title": "Can a Foreign Company Buy the Same Turkish Property as Its Local Subsidiary?",
+    "description": "Compare the legal basis, corporate documents and parcel-specific permissions for a foreign parent and its Turkish subsidiary buying the same commercial property.",
+    "primaryExpertise": "Real Estate & Commercial Leases",
+    "relatedExpertise": [
+      "Market Entry"
+    ],
+    "industry": "Real Estate",
+    "date": "2027-01-02",
+    "dateDisplay": "January 2, 2027",
+    "year": "2027",
+    "image": "images/guides/turkish-warehouse-parcel-corporate-acquisition.webp",
+    "featured": false
+  },
+  {
     "url": "buying-property-turkey-residence-citizenship-checks.html",
     "title": "Buying Property in Turkey: Which Checks Differ for Residence and Citizenship Applications?",
     "description": "Compare the title, acquisition value and family evidence a foreign buyer needs before buying the same Turkish apartment for residence or investment citizenship.",
